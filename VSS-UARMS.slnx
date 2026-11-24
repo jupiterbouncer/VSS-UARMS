@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Archx86" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="UARMS.vcxproj">
+    <Platform Solution="*|Archx86" Project="Win32" />
+    <Platform Solution="Debug|x64" Project="Win32" />
+  </Project>
+</Solution>
