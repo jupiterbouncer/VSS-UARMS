@@ -33,6 +33,9 @@
     <ClInclude Include="DBConnection.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="frmStudentDashboard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="frmLogIn.resx">
@@ -50,6 +53,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="VSSUARMS.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmStudentDashboard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
