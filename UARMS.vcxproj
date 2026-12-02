@@ -167,6 +167,12 @@
     <ClInclude Include="frmStudents.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="UserSession.h" />
+    <ClInclude Include="AuthService.h" />
+    <ClInclude Include="FacultyData.h" />
+    <ClInclude Include="frmFacultyDashboard.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="frmEnrollment.resx">
@@ -183,6 +189,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmCourses.resx">
       <DependentUpon>frmCourses.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFacultyDashboard.resx">
+      <DependentUpon>frmFacultyDashboard.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
