@@ -33,16 +33,7 @@
     <ClInclude Include="DBConnection.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="UserSession.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="AuthService.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="FacultyData.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="frmFacultyDashboard.h">
+    <ClInclude Include="frmStudentDashboard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -62,12 +53,12 @@
     <EmbeddedResource Include="frmCourses.resx">
       <Filter>Resource Files</Filter>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmFacultyDashboard.resx">
-      <Filter>Resource Files</Filter>
-    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="VSSUARMS.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmStudentDashboard.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
