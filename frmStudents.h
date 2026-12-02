@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "DBConnection.h"
 
 using namespace System;
@@ -14,80 +14,150 @@ namespace VSSUARMS {
             InitializeComponent();
         }
 
+    protected:
+        ~frmStudents() {
+            if (components) {
+                delete components;
+            }
+        }
+
     private:
+        System::ComponentModel::Container^ components;
         System::Windows::Forms::Label^ lblFName;
-        System::Windows::Forms::Label^ lblLName;
-        System::Windows::Forms::Label^ lblDOB;
-        System::Windows::Forms::Label^ lblProgram;
-        System::Windows::Forms::Label^ lblEmail;
         System::Windows::Forms::TextBox^ txtFName;
+        System::Windows::Forms::Label^ lblLName;
         System::Windows::Forms::TextBox^ txtLName;
+        System::Windows::Forms::Label^ lblDOB;
         System::Windows::Forms::DateTimePicker^ dtpDOB;
+        System::Windows::Forms::Label^ lblProgram;
         System::Windows::Forms::ComboBox^ cmbProgram;
+        System::Windows::Forms::Label^ lblEmail;
         System::Windows::Forms::TextBox^ txtEmail;
         System::Windows::Forms::Button^ btnSave;
         System::Windows::Forms::DataGridView^ dataGridView1;
 
-        void InitializeComponent() {
-            this->lblFName = gcnew Label();
-            this->lblLName = gcnew Label();
-            this->lblDOB = gcnew Label();
-            this->lblProgram = gcnew Label();
-            this->lblEmail = gcnew Label();
-            this->txtFName = gcnew TextBox();
-            this->txtLName = gcnew TextBox();
-            this->dtpDOB = gcnew DateTimePicker();
-            this->cmbProgram = gcnew ComboBox();
-            this->txtEmail = gcnew TextBox();
-            this->btnSave = gcnew Button();
-            this->dataGridView1 = gcnew DataGridView();
-
+#pragma region Windows Form Designer generated code
+        void InitializeComponent(void) {
+            this->lblFName = (gcnew System::Windows::Forms::Label());
+            this->txtFName = (gcnew System::Windows::Forms::TextBox());
+            this->lblLName = (gcnew System::Windows::Forms::Label());
+            this->txtLName = (gcnew System::Windows::Forms::TextBox());
+            this->lblDOB = (gcnew System::Windows::Forms::Label());
+            this->dtpDOB = (gcnew System::Windows::Forms::DateTimePicker());
+            this->lblProgram = (gcnew System::Windows::Forms::Label());
+            this->cmbProgram = (gcnew System::Windows::Forms::ComboBox());
+            this->lblEmail = (gcnew System::Windows::Forms::Label());
+            this->txtEmail = (gcnew System::Windows::Forms::TextBox());
+            this->btnSave = (gcnew System::Windows::Forms::Button());
+            this->dataGridView1 = (gcnew System::Windows::Forms::DataGridView());
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->BeginInit();
+            this->SuspendLayout();
+            //
+            // lblFName
+            //
             this->lblFName->Text = "First Name:";
-            this->lblFName->Location = Point(20, 20);
-            this->txtFName->Location = Point(140, 20);
-
+            this->lblFName->Location = System::Drawing::Point(20, 20);
+            this->lblFName->Name = L"lblFName";
+            this->lblFName->TabIndex = 0;
+            //
+            // txtFName
+            //
+            this->txtFName->Location = System::Drawing::Point(140, 20);
+            this->txtFName->Name = L"txtFName";
+            this->txtFName->TabIndex = 1;
+            //
+            // lblLName
+            //
             this->lblLName->Text = "Last Name:";
-            this->lblLName->Location = Point(20, 55);
-            this->txtLName->Location = Point(140, 55);
-
+            this->lblLName->Location = System::Drawing::Point(20, 55);
+            this->lblLName->Name = L"lblLName";
+            this->lblLName->TabIndex = 2;
+            //
+            // txtLName
+            //
+            this->txtLName->Location = System::Drawing::Point(140, 55);
+            this->txtLName->Name = L"txtLName";
+            this->txtLName->TabIndex = 3;
+            //
+            // lblDOB
+            //
             this->lblDOB->Text = "Date of Birth:";
-            this->lblDOB->Location = Point(20, 90);
-            this->dtpDOB->Location = Point(140, 90);
-            this->dtpDOB->Format = DateTimePickerFormat::Short;
-
+            this->lblDOB->Location = System::Drawing::Point(20, 90);
+            this->lblDOB->Name = L"lblDOB";
+            this->lblDOB->TabIndex = 4;
+            //
+            // dtpDOB
+            //
+            this->dtpDOB->Location = System::Drawing::Point(140, 90);
+            this->dtpDOB->Format = System::Windows::Forms::DateTimePickerFormat::Short;
+            this->dtpDOB->Name = L"dtpDOB";
+            this->dtpDOB->TabIndex = 5;
+            //
+            // lblProgram
+            //
             this->lblProgram->Text = "Program:";
-            this->lblProgram->Location = Point(20, 125);
-            this->cmbProgram->Location = Point(140, 125);
-            this->cmbProgram->Items->AddRange(gcnew array<String^> { "BSc CS", "BSc MIS", "BSc BA" });
-
+            this->lblProgram->Location = System::Drawing::Point(20, 125);
+            this->lblProgram->Name = L"lblProgram";
+            this->lblProgram->TabIndex = 6;
+            //
+            // cmbProgram
+            //
+            this->cmbProgram->Location = System::Drawing::Point(140, 125);
+            this->cmbProgram->Items->AddRange(gcnew cli::array<System::Object^>(3) { "BSc CS", "BSc MIS", "BSc BA" });
+            this->cmbProgram->Name = L"cmbProgram";
+            this->cmbProgram->TabIndex = 7;
+            //
+            // lblEmail
+            //
             this->lblEmail->Text = "Email:";
-            this->lblEmail->Location = Point(20, 160);
-            this->txtEmail->Location = Point(140, 160);
-
+            this->lblEmail->Location = System::Drawing::Point(20, 160);
+            this->lblEmail->Name = L"lblEmail";
+            this->lblEmail->TabIndex = 8;
+            //
+            // txtEmail
+            //
+            this->txtEmail->Location = System::Drawing::Point(140, 160);
+            this->txtEmail->Name = L"txtEmail";
+            this->txtEmail->TabIndex = 9;
+            //
+            // btnSave
+            //
+            this->btnSave->Location = System::Drawing::Point(140, 195);
             this->btnSave->Text = "Save";
-            this->btnSave->Location = Point(140, 195);
-            this->btnSave->Click += gcnew EventHandler(this, &frmStudents::btnSave_Click);
-
-            this->dataGridView1->Location = Point(20, 240);
+            this->btnSave->Name = L"btnSave";
+            this->btnSave->TabIndex = 10;
+            this->btnSave->Click += gcnew System::EventHandler(this, &frmStudents::btnSave_Click);
+            //
+            // dataGridView1
+            //
+            this->dataGridView1->Location = System::Drawing::Point(20, 240);
             this->dataGridView1->Size = System::Drawing::Size(500, 250);
-
-            this->Text = "Manage Students";
+            this->dataGridView1->Name = L"dataGridView1";
+            this->dataGridView1->TabIndex = 11;
+            //
+            // frmStudents
+            //
             this->ClientSize = System::Drawing::Size(550, 520);
-            this->Controls->Add(lblFName);
-            this->Controls->Add(txtFName);
-            this->Controls->Add(lblLName);
-            this->Controls->Add(txtLName);
-            this->Controls->Add(lblDOB);
-            this->Controls->Add(dtpDOB);
-            this->Controls->Add(lblProgram);
-            this->Controls->Add(cmbProgram);
-            this->Controls->Add(lblEmail);
-            this->Controls->Add(txtEmail);
-            this->Controls->Add(btnSave);
-            this->Controls->Add(dataGridView1);
-
-            this->Load += gcnew EventHandler(this, &frmStudents::frmStudents_Load);
+            this->Controls->Add(this->lblFName);
+            this->Controls->Add(this->txtFName);
+            this->Controls->Add(this->lblLName);
+            this->Controls->Add(this->txtLName);
+            this->Controls->Add(this->lblDOB);
+            this->Controls->Add(this->dtpDOB);
+            this->Controls->Add(this->lblProgram);
+            this->Controls->Add(this->cmbProgram);
+            this->Controls->Add(this->lblEmail);
+            this->Controls->Add(this->txtEmail);
+            this->Controls->Add(this->btnSave);
+            this->Controls->Add(this->dataGridView1);
+            this->Name = L"frmStudents";
+            this->Text = L"Manage Students";
+            this->Load += gcnew System::EventHandler(this, &frmStudents::frmStudents_Load);
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
+            this->ResumeLayout(false);
+            this->PerformLayout();
         }
+#pragma endregion
 
         System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
             MySqlConnection^ sqlConn = DBConnection::GetConnection();
