@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -125,36 +125,67 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\OneDrive - Ashesi University\Desktop\3YS1\Intermediate Programming\Libraries\v461\mysql.data.dll</HintPath>
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data.Entity">
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.entity.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Debugger">
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Debugger.VisualStudio">
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.VisualStudio.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Parser">
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Parser.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.VisualStudio">
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.visualstudio.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Web">
+      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.web.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DBConnection.h" />
-    <ClInclude Include="frmCourses.h" />
-    <ClInclude Include="frmEnrollment.h" />
-    <ClInclude Include="frmLogin.h" />
-    <ClInclude Include="frmMain.h" />
-    <ClInclude Include="frmStudentDashboard.h">
+    <ClInclude Include="frmCourses.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="frmStudents.h" />
+    <ClInclude Include="frmEnrollment.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmLogin.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmMain.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="frmStudents.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="frmEnrollment.resx" />
-    <EmbeddedResource Include="frmLogIn.resx" />
-    <EmbeddedResource Include="frmMain.resx" />
-    <EmbeddedResource Include="frmStudentDashboard.resx">
-      <DependentUpon>frmStudentDashboard.h</DependentUpon>
+    <EmbeddedResource Include="frmEnrollment.resx">
+      <DependentUpon>frmEnrollment.h</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmStudents.resx" />
+    <EmbeddedResource Include="frmLogIn.resx">
+      <DependentUpon>frmLogin.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMain.resx">
+      <DependentUpon>frmMain.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStudents.resx">
+      <DependentUpon>frmStudents.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCourses.resx">
+      <DependentUpon>frmCourses.h</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="frmStudentDashboard.cpp" />
     <ClCompile Include="VSSUARMS.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
