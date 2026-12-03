@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="frmLogin.h">
+    <ClInclude Include="frmLogIn.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="frmStudents.h">
@@ -36,6 +36,12 @@
     <ClInclude Include="frmStudentDashboard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="frmFacultyDashboard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="UserSession.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="frmLogIn.resx">
@@ -51,6 +57,9 @@
       <Filter>Resource Files</Filter>
     </EmbeddedResource>
     <EmbeddedResource Include="frmCourses.resx">
+      <Filter>Resource Files</Filter>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmFacultyDashboard.resx">
       <Filter>Resource Files</Filter>
     </EmbeddedResource>
   </ItemGroup>
