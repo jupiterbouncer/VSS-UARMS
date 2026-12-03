@@ -88,6 +88,7 @@ namespace VSSUARMS {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmFacultyDashboard::typeid));
 			this->lblHeading = (gcnew System::Windows::Forms::Label());
 			this->lblWelcome = (gcnew System::Windows::Forms::Label());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
@@ -96,109 +97,108 @@ namespace VSSUARMS {
 			this->btnRefresh = (gcnew System::Windows::Forms::Button());
 			this->tabs = (gcnew System::Windows::Forms::TabControl());
 			this->tabScores = (gcnew System::Windows::Forms::TabPage());
-			this->tabAttendance = (gcnew System::Windows::Forms::TabPage());
-			this->tabStudents = (gcnew System::Windows::Forms::TabPage());
-			this->tabBio = (gcnew System::Windows::Forms::TabPage());
 			this->gridScores = (gcnew System::Windows::Forms::DataGridView());
 			this->lblScore = (gcnew System::Windows::Forms::Label());
 			this->numScore = (gcnew System::Windows::Forms::NumericUpDown());
 			this->lblGrade = (gcnew System::Windows::Forms::Label());
 			this->cmbGrade = (gcnew System::Windows::Forms::ComboBox());
 			this->btnSaveGrade = (gcnew System::Windows::Forms::Button());
+			this->tabAttendance = (gcnew System::Windows::Forms::TabPage());
 			this->lblDate = (gcnew System::Windows::Forms::Label());
 			this->dtAttendance = (gcnew System::Windows::Forms::DateTimePicker());
 			this->gridAttendance = (gcnew System::Windows::Forms::DataGridView());
 			this->lblAttendanceStatus = (gcnew System::Windows::Forms::Label());
 			this->cmbAttendance = (gcnew System::Windows::Forms::ComboBox());
 			this->btnSaveAttendance = (gcnew System::Windows::Forms::Button());
+			this->tabStudents = (gcnew System::Windows::Forms::TabPage());
 			this->gridStudents = (gcnew System::Windows::Forms::DataGridView());
+			this->tabBio = (gcnew System::Windows::Forms::TabPage());
 			this->txtBio = (gcnew System::Windows::Forms::TextBox());
 			this->tabs->SuspendLayout();
 			this->tabScores->SuspendLayout();
-			this->tabAttendance->SuspendLayout();
-			this->tabStudents->SuspendLayout();
-			this->tabBio->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->gridScores))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numScore))->BeginInit();
+			this->tabAttendance->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->gridAttendance))->BeginInit();
+			this->tabStudents->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->gridStudents))->BeginInit();
+			this->tabBio->SuspendLayout();
 			this->SuspendLayout();
-			//
+			// 
 			// lblHeading
-			//
-			this->lblHeading->Name = L"lblHeading";
-			this->lblHeading->Location = System::Drawing::Point(16, 15);
-			this->lblHeading->Size = System::Drawing::Size(215, 25);
-			this->lblHeading->Text = L"Faculty dashboard";
-			this->lblHeading->ForeColor = System::Drawing::Color::FromArgb(101, 29, 50);
-			this->lblHeading->TabIndex = 0;
+			// 
 			this->lblHeading->AutoSize = true;
-			//
+			this->lblHeading->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblHeading->Location = System::Drawing::Point(16, 15);
+			this->lblHeading->Name = L"lblHeading";
+			this->lblHeading->Size = System::Drawing::Size(94, 13);
+			this->lblHeading->TabIndex = 0;
+			this->lblHeading->Text = L"Faculty dashboard";
+			// 
 			// lblWelcome
-			//
-			this->lblWelcome->Name = L"lblWelcome";
-			this->lblWelcome->Location = System::Drawing::Point(240, 17);
-			this->lblWelcome->Size = System::Drawing::Size(485, 24);
-			this->lblWelcome->Text = L"Welcome";
-			this->lblWelcome->TabIndex = 1;
+			// 
 			this->lblWelcome->AutoSize = true;
-			//
+			this->lblWelcome->Location = System::Drawing::Point(240, 17);
+			this->lblWelcome->Name = L"lblWelcome";
+			this->lblWelcome->Size = System::Drawing::Size(52, 13);
+			this->lblWelcome->TabIndex = 1;
+			this->lblWelcome->Text = L"Welcome";
+			// 
 			// btnLogout
-			//
-			this->btnLogout->Name = L"btnLogout";
+			// 
 			this->btnLogout->Location = System::Drawing::Point(814, 11);
+			this->btnLogout->Name = L"btnLogout";
 			this->btnLogout->Size = System::Drawing::Size(90, 29);
-			this->btnLogout->Text = L"Log out";
-			this->btnLogout->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnLogout_Click);
 			this->btnLogout->TabIndex = 2;
+			this->btnLogout->Text = L"Log out";
 			this->btnLogout->UseVisualStyleBackColor = true;
-			//
+			this->btnLogout->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnLogout_Click);
+			// 
 			// lblOffering
-			//
-			this->lblOffering->Name = L"lblOffering";
-			this->lblOffering->Location = System::Drawing::Point(16, 53);
-			this->lblOffering->Size = System::Drawing::Size(70, 22);
-			this->lblOffering->Text = L"Course:";
-			this->lblOffering->TabIndex = 3;
+			// 
 			this->lblOffering->AutoSize = true;
-			//
+			this->lblOffering->Location = System::Drawing::Point(16, 53);
+			this->lblOffering->Name = L"lblOffering";
+			this->lblOffering->Size = System::Drawing::Size(43, 13);
+			this->lblOffering->TabIndex = 3;
+			this->lblOffering->Text = L"Course:";
+			// 
 			// cmbOffering
-			//
-			this->cmbOffering->Name = L"cmbOffering";
-			this->cmbOffering->Location = System::Drawing::Point(90, 49);
-			this->cmbOffering->Size = System::Drawing::Size(580, 24);
+			// 
 			this->cmbOffering->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cmbOffering->SelectedIndexChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::cmbOffering_SelectedIndexChanged);
-			this->cmbOffering->TabIndex = 4;
 			this->cmbOffering->FormattingEnabled = true;
-			//
+			this->cmbOffering->Location = System::Drawing::Point(90, 49);
+			this->cmbOffering->Name = L"cmbOffering";
+			this->cmbOffering->Size = System::Drawing::Size(580, 21);
+			this->cmbOffering->TabIndex = 4;
+			this->cmbOffering->SelectedIndexChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::cmbOffering_SelectedIndexChanged);
+			// 
 			// btnRefresh
-			//
-			this->btnRefresh->Name = L"btnRefresh";
+			// 
 			this->btnRefresh->Location = System::Drawing::Point(682, 47);
+			this->btnRefresh->Name = L"btnRefresh";
 			this->btnRefresh->Size = System::Drawing::Size(90, 29);
-			this->btnRefresh->Text = L"Refresh";
-			this->btnRefresh->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnRefresh_Click);
 			this->btnRefresh->TabIndex = 5;
+			this->btnRefresh->Text = L"Refresh";
 			this->btnRefresh->UseVisualStyleBackColor = true;
-			//
+			this->btnRefresh->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnRefresh_Click);
+			// 
 			// tabs
-			//
-			this->tabs->Name = L"tabs";
-			this->tabs->Location = System::Drawing::Point(16, 88);
-			this->tabs->Size = System::Drawing::Size(888, 419);
-			this->tabs->SelectedIndexChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::tabs_SelectedIndexChanged);
+			// 
 			this->tabs->Controls->Add(this->tabScores);
 			this->tabs->Controls->Add(this->tabAttendance);
 			this->tabs->Controls->Add(this->tabStudents);
 			this->tabs->Controls->Add(this->tabBio);
-			this->tabs->TabIndex = 6;
+			this->tabs->Location = System::Drawing::Point(16, 88);
+			this->tabs->Name = L"tabs";
 			this->tabs->SelectedIndex = 0;
-			//
+			this->tabs->Size = System::Drawing::Size(888, 419);
+			this->tabs->TabIndex = 6;
+			this->tabs->SelectedIndexChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::tabs_SelectedIndexChanged);
+			// 
 			// tabScores
-			//
-			this->tabScores->Name = L"tabScores";
-			this->tabScores->Text = L"Scores";
+			// 
 			this->tabScores->BackColor = System::Drawing::Color::White;
 			this->tabScores->Controls->Add(this->gridScores);
 			this->tabScores->Controls->Add(this->lblScore);
@@ -206,15 +206,79 @@ namespace VSSUARMS {
 			this->tabScores->Controls->Add(this->lblGrade);
 			this->tabScores->Controls->Add(this->cmbGrade);
 			this->tabScores->Controls->Add(this->btnSaveGrade);
-			this->tabScores->TabIndex = 7;
 			this->tabScores->Location = System::Drawing::Point(4, 22);
+			this->tabScores->Name = L"tabScores";
 			this->tabScores->Padding = System::Windows::Forms::Padding(3);
 			this->tabScores->Size = System::Drawing::Size(880, 393);
-			//
+			this->tabScores->TabIndex = 7;
+			this->tabScores->Text = L"Scores";
+			// 
+			// gridScores
+			// 
+			this->gridScores->AllowUserToAddRows = false;
+			this->gridScores->AllowUserToDeleteRows = false;
+			this->gridScores->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->gridScores->BackgroundColor = System::Drawing::Color::White;
+			this->gridScores->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->gridScores->Location = System::Drawing::Point(12, 12);
+			this->gridScores->MultiSelect = false;
+			this->gridScores->Name = L"gridScores";
+			this->gridScores->ReadOnly = true;
+			this->gridScores->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->gridScores->Size = System::Drawing::Size(856, 313);
+			this->gridScores->TabIndex = 11;
+			this->gridScores->SelectionChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::gridScores_SelectionChanged);
+			// 
+			// lblScore
+			// 
+			this->lblScore->AutoSize = true;
+			this->lblScore->Location = System::Drawing::Point(12, 343);
+			this->lblScore->Name = L"lblScore";
+			this->lblScore->Size = System::Drawing::Size(64, 13);
+			this->lblScore->TabIndex = 12;
+			this->lblScore->Text = L"Score / 100";
+			// 
+			// numScore
+			// 
+			this->numScore->DecimalPlaces = 2;
+			this->numScore->Location = System::Drawing::Point(89, 340);
+			this->numScore->Name = L"numScore";
+			this->numScore->Size = System::Drawing::Size(100, 20);
+			this->numScore->TabIndex = 13;
+			// 
+			// lblGrade
+			// 
+			this->lblGrade->AutoSize = true;
+			this->lblGrade->Location = System::Drawing::Point(211, 343);
+			this->lblGrade->Name = L"lblGrade";
+			this->lblGrade->Size = System::Drawing::Size(39, 13);
+			this->lblGrade->TabIndex = 14;
+			this->lblGrade->Text = L"Grade:";
+			// 
+			// cmbGrade
+			// 
+			this->cmbGrade->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+			this->cmbGrade->FormattingEnabled = true;
+			this->cmbGrade->Location = System::Drawing::Point(287, 340);
+			this->cmbGrade->Name = L"cmbGrade";
+			this->cmbGrade->Size = System::Drawing::Size(95, 21);
+			this->cmbGrade->TabIndex = 15;
+			// 
+			// btnSaveGrade
+			// 
+			this->btnSaveGrade->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnSaveGrade->ForeColor = System::Drawing::Color::White;
+			this->btnSaveGrade->Location = System::Drawing::Point(400, 336);
+			this->btnSaveGrade->Name = L"btnSaveGrade";
+			this->btnSaveGrade->Size = System::Drawing::Size(124, 32);
+			this->btnSaveGrade->TabIndex = 16;
+			this->btnSaveGrade->Text = L"Save grade";
+			this->btnSaveGrade->UseVisualStyleBackColor = false;
+			this->btnSaveGrade->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnSaveGrade_Click);
+			// 
 			// tabAttendance
-			//
-			this->tabAttendance->Name = L"tabAttendance";
-			this->tabAttendance->Text = L"Attendance";
+			// 
 			this->tabAttendance->BackColor = System::Drawing::Color::White;
 			this->tabAttendance->Controls->Add(this->lblDate);
 			this->tabAttendance->Controls->Add(this->dtAttendance);
@@ -222,195 +286,134 @@ namespace VSSUARMS {
 			this->tabAttendance->Controls->Add(this->lblAttendanceStatus);
 			this->tabAttendance->Controls->Add(this->cmbAttendance);
 			this->tabAttendance->Controls->Add(this->btnSaveAttendance);
-			this->tabAttendance->TabIndex = 8;
 			this->tabAttendance->Location = System::Drawing::Point(4, 22);
+			this->tabAttendance->Name = L"tabAttendance";
 			this->tabAttendance->Padding = System::Windows::Forms::Padding(3);
 			this->tabAttendance->Size = System::Drawing::Size(880, 393);
-			//
-			// tabStudents
-			//
-			this->tabStudents->Name = L"tabStudents";
-			this->tabStudents->Text = L"Students";
-			this->tabStudents->BackColor = System::Drawing::Color::White;
-			this->tabStudents->Controls->Add(this->gridStudents);
-			this->tabStudents->TabIndex = 9;
-			this->tabStudents->Location = System::Drawing::Point(4, 22);
-			this->tabStudents->Padding = System::Windows::Forms::Padding(3);
-			this->tabStudents->Size = System::Drawing::Size(880, 393);
-			//
-			// tabBio
-			//
-			this->tabBio->Name = L"tabBio";
-			this->tabBio->Text = L"My bio";
-			this->tabBio->BackColor = System::Drawing::Color::White;
-			this->tabBio->Controls->Add(this->txtBio);
-			this->tabBio->TabIndex = 10;
-			this->tabBio->Location = System::Drawing::Point(4, 22);
-			this->tabBio->Padding = System::Windows::Forms::Padding(3);
-			this->tabBio->Size = System::Drawing::Size(880, 393);
-			//
-			// gridScores
-			//
-			this->gridScores->Name = L"gridScores";
-			this->gridScores->Location = System::Drawing::Point(12, 12);
-			this->gridScores->Size = System::Drawing::Size(856, 313);
-			this->gridScores->ReadOnly = true;
-			this->gridScores->AllowUserToAddRows = false;
-			this->gridScores->AllowUserToDeleteRows = false;
-			this->gridScores->MultiSelect = false;
-			this->gridScores->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->gridScores->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->gridScores->BackgroundColor = System::Drawing::Color::White;
-			this->gridScores->SelectionChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::gridScores_SelectionChanged);
-			this->gridScores->TabIndex = 11;
-			this->gridScores->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			//
-			// lblScore
-			//
-			this->lblScore->Name = L"lblScore";
-			this->lblScore->Location = System::Drawing::Point(12, 343);
-			this->lblScore->Size = System::Drawing::Size(77, 23);
-			this->lblScore->Text = L"Score / 100";
-			this->lblScore->TabIndex = 12;
-			this->lblScore->AutoSize = true;
-			//
-			// numScore
-			//
-			this->numScore->Name = L"numScore";
-			this->numScore->Location = System::Drawing::Point(89, 340);
-			this->numScore->Size = System::Drawing::Size(100, 24);
-			this->numScore->DecimalPlaces = 2;
-			this->numScore->Maximum = System::Decimal(gcnew cli::array<System::Int32>(4) {100, 0, 0, 0});
-			this->numScore->Minimum = System::Decimal(gcnew cli::array<System::Int32>(4) {0, 0, 0, 0});
-			this->numScore->Increment = System::Decimal(gcnew cli::array<System::Int32>(4) {1, 0, 0, 0});
-			this->numScore->TabIndex = 13;
-			//
-			// lblGrade
-			//
-			this->lblGrade->Name = L"lblGrade";
-			this->lblGrade->Location = System::Drawing::Point(211, 343);
-			this->lblGrade->Size = System::Drawing::Size(75, 23);
-			this->lblGrade->Text = L"Grade:";
-			this->lblGrade->TabIndex = 14;
-			this->lblGrade->AutoSize = true;
-			//
-			// cmbGrade
-			//
-			this->cmbGrade->Name = L"cmbGrade";
-			this->cmbGrade->Location = System::Drawing::Point(287, 340);
-			this->cmbGrade->Size = System::Drawing::Size(95, 24);
-			this->cmbGrade->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cmbGrade->TabIndex = 15;
-			this->cmbGrade->FormattingEnabled = true;
-			//
-			// btnSaveGrade
-			//
-			this->btnSaveGrade->Name = L"btnSaveGrade";
-			this->btnSaveGrade->Location = System::Drawing::Point(400, 336);
-			this->btnSaveGrade->Size = System::Drawing::Size(124, 32);
-			this->btnSaveGrade->Text = L"Save grade";
-			this->btnSaveGrade->BackColor = System::Drawing::Color::FromArgb(101, 29, 50);
-			this->btnSaveGrade->ForeColor = System::Drawing::Color::White;
-			this->btnSaveGrade->UseVisualStyleBackColor = false;
-			this->btnSaveGrade->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnSaveGrade_Click);
-			this->btnSaveGrade->TabIndex = 16;
-			//
+			this->tabAttendance->TabIndex = 8;
+			this->tabAttendance->Text = L"Attendance";
+			// 
 			// lblDate
-			//
-			this->lblDate->Name = L"lblDate";
-			this->lblDate->Location = System::Drawing::Point(12, 15);
-			this->lblDate->Size = System::Drawing::Size(54, 23);
-			this->lblDate->Text = L"Date";
-			this->lblDate->TabIndex = 17;
+			// 
 			this->lblDate->AutoSize = true;
-			//
+			this->lblDate->Location = System::Drawing::Point(12, 15);
+			this->lblDate->Name = L"lblDate";
+			this->lblDate->Size = System::Drawing::Size(30, 13);
+			this->lblDate->TabIndex = 17;
+			this->lblDate->Text = L"Date";
+			// 
 			// dtAttendance
-			//
-			this->dtAttendance->Name = L"dtAttendance";
-			this->dtAttendance->Location = System::Drawing::Point(66, 12);
-			this->dtAttendance->Size = System::Drawing::Size(166, 24);
+			// 
 			this->dtAttendance->Format = System::Windows::Forms::DateTimePickerFormat::Short;
-			this->dtAttendance->ValueChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::dtAttendance_ValueChanged);
+			this->dtAttendance->Location = System::Drawing::Point(66, 12);
+			this->dtAttendance->Name = L"dtAttendance";
+			this->dtAttendance->Size = System::Drawing::Size(166, 20);
 			this->dtAttendance->TabIndex = 18;
-			//
+			this->dtAttendance->ValueChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::dtAttendance_ValueChanged);
+			// 
 			// gridAttendance
-			//
-			this->gridAttendance->Name = L"gridAttendance";
-			this->gridAttendance->Location = System::Drawing::Point(12, 50);
-			this->gridAttendance->Size = System::Drawing::Size(856, 275);
-			this->gridAttendance->ReadOnly = true;
+			// 
 			this->gridAttendance->AllowUserToAddRows = false;
 			this->gridAttendance->AllowUserToDeleteRows = false;
-			this->gridAttendance->MultiSelect = false;
-			this->gridAttendance->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->gridAttendance->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->gridAttendance->BackgroundColor = System::Drawing::Color::White;
-			this->gridAttendance->SelectionChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::gridAttendance_SelectionChanged);
-			this->gridAttendance->TabIndex = 19;
 			this->gridAttendance->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			//
+			this->gridAttendance->Location = System::Drawing::Point(12, 50);
+			this->gridAttendance->MultiSelect = false;
+			this->gridAttendance->Name = L"gridAttendance";
+			this->gridAttendance->ReadOnly = true;
+			this->gridAttendance->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->gridAttendance->Size = System::Drawing::Size(856, 275);
+			this->gridAttendance->TabIndex = 19;
+			this->gridAttendance->SelectionChanged += gcnew System::EventHandler(this, &frmFacultyDashboard::gridAttendance_SelectionChanged);
+			// 
 			// lblAttendanceStatus
-			//
-			this->lblAttendanceStatus->Name = L"lblAttendanceStatus";
-			this->lblAttendanceStatus->Location = System::Drawing::Point(12, 343);
-			this->lblAttendanceStatus->Size = System::Drawing::Size(111, 23);
-			this->lblAttendanceStatus->Text = L"Attendance:";
-			this->lblAttendanceStatus->TabIndex = 20;
+			// 
 			this->lblAttendanceStatus->AutoSize = true;
-			//
+			this->lblAttendanceStatus->Location = System::Drawing::Point(12, 343);
+			this->lblAttendanceStatus->Name = L"lblAttendanceStatus";
+			this->lblAttendanceStatus->Size = System::Drawing::Size(65, 13);
+			this->lblAttendanceStatus->TabIndex = 20;
+			this->lblAttendanceStatus->Text = L"Attendance:";
+			// 
 			// cmbAttendance
-			//
-			this->cmbAttendance->Name = L"cmbAttendance";
-			this->cmbAttendance->Location = System::Drawing::Point(126, 340);
-			this->cmbAttendance->Size = System::Drawing::Size(155, 24);
+			// 
 			this->cmbAttendance->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-			this->cmbAttendance->TabIndex = 21;
 			this->cmbAttendance->FormattingEnabled = true;
-			//
+			this->cmbAttendance->Location = System::Drawing::Point(126, 340);
+			this->cmbAttendance->Name = L"cmbAttendance";
+			this->cmbAttendance->Size = System::Drawing::Size(155, 21);
+			this->cmbAttendance->TabIndex = 21;
+			// 
 			// btnSaveAttendance
-			//
-			this->btnSaveAttendance->Name = L"btnSaveAttendance";
-			this->btnSaveAttendance->Location = System::Drawing::Point(296, 336);
-			this->btnSaveAttendance->Size = System::Drawing::Size(142, 32);
-			this->btnSaveAttendance->Text = L"Save attendance";
-			this->btnSaveAttendance->BackColor = System::Drawing::Color::FromArgb(101, 29, 50);
+			// 
+			this->btnSaveAttendance->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->btnSaveAttendance->ForeColor = System::Drawing::Color::White;
+			this->btnSaveAttendance->Location = System::Drawing::Point(296, 336);
+			this->btnSaveAttendance->Name = L"btnSaveAttendance";
+			this->btnSaveAttendance->Size = System::Drawing::Size(142, 32);
+			this->btnSaveAttendance->TabIndex = 22;
+			this->btnSaveAttendance->Text = L"Save attendance";
 			this->btnSaveAttendance->UseVisualStyleBackColor = false;
 			this->btnSaveAttendance->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnSaveAttendance_Click);
-			this->btnSaveAttendance->TabIndex = 22;
-			//
+			// 
+			// tabStudents
+			// 
+			this->tabStudents->BackColor = System::Drawing::Color::White;
+			this->tabStudents->Controls->Add(this->gridStudents);
+			this->tabStudents->Location = System::Drawing::Point(4, 22);
+			this->tabStudents->Name = L"tabStudents";
+			this->tabStudents->Padding = System::Windows::Forms::Padding(3);
+			this->tabStudents->Size = System::Drawing::Size(880, 393);
+			this->tabStudents->TabIndex = 9;
+			this->tabStudents->Text = L"Students";
+			// 
 			// gridStudents
-			//
-			this->gridStudents->Name = L"gridStudents";
-			this->gridStudents->Location = System::Drawing::Point(12, 12);
-			this->gridStudents->Size = System::Drawing::Size(856, 367);
-			this->gridStudents->ReadOnly = true;
+			// 
 			this->gridStudents->AllowUserToAddRows = false;
 			this->gridStudents->AllowUserToDeleteRows = false;
-			this->gridStudents->MultiSelect = false;
-			this->gridStudents->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->gridStudents->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->gridStudents->BackgroundColor = System::Drawing::Color::White;
-			this->gridStudents->TabIndex = 23;
 			this->gridStudents->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			//
+			this->gridStudents->Location = System::Drawing::Point(12, 12);
+			this->gridStudents->MultiSelect = false;
+			this->gridStudents->Name = L"gridStudents";
+			this->gridStudents->ReadOnly = true;
+			this->gridStudents->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->gridStudents->Size = System::Drawing::Size(856, 367);
+			this->gridStudents->TabIndex = 23;
+			// 
+			// tabBio
+			// 
+			this->tabBio->BackColor = System::Drawing::Color::White;
+			this->tabBio->Controls->Add(this->txtBio);
+			this->tabBio->Location = System::Drawing::Point(4, 22);
+			this->tabBio->Name = L"tabBio";
+			this->tabBio->Padding = System::Windows::Forms::Padding(3);
+			this->tabBio->Size = System::Drawing::Size(880, 393);
+			this->tabBio->TabIndex = 10;
+			this->tabBio->Text = L"My bio";
+			// 
 			// txtBio
-			//
-			this->txtBio->Name = L"txtBio";
-			this->txtBio->Location = System::Drawing::Point(12, 12);
-			this->txtBio->Size = System::Drawing::Size(856, 367);
-			this->txtBio->Multiline = true;
-			this->txtBio->ReadOnly = true;
+			// 
 			this->txtBio->BackColor = System::Drawing::Color::White;
+			this->txtBio->Location = System::Drawing::Point(12, 12);
+			this->txtBio->Multiline = true;
+			this->txtBio->Name = L"txtBio";
+			this->txtBio->ReadOnly = true;
 			this->txtBio->ScrollBars = System::Windows::Forms::ScrollBars::Vertical;
+			this->txtBio->Size = System::Drawing::Size(856, 367);
 			this->txtBio->TabIndex = 24;
-			//
+			// 
 			// frmFacultyDashboard
-			//
+			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
 			this->ClientSize = System::Drawing::Size(920, 524);
-			this->BackColor = System::Drawing::Color::FromArgb(248, 247, 244);
 			this->Controls->Add(this->lblHeading);
 			this->Controls->Add(this->lblWelcome);
 			this->Controls->Add(this->btnLogout);
@@ -418,27 +421,28 @@ namespace VSSUARMS {
 			this->Controls->Add(this->cmbOffering);
 			this->Controls->Add(this->btnRefresh);
 			this->Controls->Add(this->tabs);
-			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
+			this->MaximizeBox = false;
 			this->Name = L"frmFacultyDashboard";
+			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"UARMS | Faculty dashboard";
 			this->Load += gcnew System::EventHandler(this, &frmFacultyDashboard::frmFacultyDashboard_Load);
-			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
-			this->MaximizeBox = false;
 			this->tabs->ResumeLayout(false);
 			this->tabScores->ResumeLayout(false);
 			this->tabScores->PerformLayout();
-			this->tabAttendance->ResumeLayout(false);
-			this->tabAttendance->PerformLayout();
-			this->tabStudents->ResumeLayout(false);
-			this->tabStudents->PerformLayout();
-			this->tabBio->ResumeLayout(false);
-			this->tabBio->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->gridScores))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->numScore))->EndInit();
+			this->tabAttendance->ResumeLayout(false);
+			this->tabAttendance->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->gridAttendance))->EndInit();
+			this->tabStudents->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->gridStudents))->EndInit();
+			this->tabBio->ResumeLayout(false);
+			this->tabBio->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 #pragma endregion
 
