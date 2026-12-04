@@ -125,33 +125,37 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data.Entity">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.entity.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.entity.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Debugger">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Debugger.VisualStudio">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.VisualStudio.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.VisualStudio.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Parser">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Parser.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Parser.dll</HintPath>
     </Reference>
     <Reference Include="MySql.VisualStudio">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.visualstudio.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.visualstudio.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Web">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.web.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.web.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DBConnection.h" />
+    <ClInclude Include="frmAdmin.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmCourses.h" />
     <ClInclude Include="frmEnrollment.h" />
     <ClInclude Include="frmLogin.h" />
@@ -159,12 +163,16 @@
     <ClInclude Include="frmStudents.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmAdmin.resx">
+      <DependentUpon>frmAdmin.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmEnrollment.resx" />
     <EmbeddedResource Include="frmLogIn.resx" />
     <EmbeddedResource Include="frmMain.resx" />
     <EmbeddedResource Include="frmStudents.resx" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="frmAdmin.cpp" />
     <ClCompile Include="VSSUARMS.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
