@@ -2,6 +2,7 @@
 #include "DBConnection.h"
 #include "UserSession.h"
 #include "frmFacultyDashboard.h"
+#include "frmStudents.h"
 
 namespace VSSUARMS {
 
@@ -291,8 +292,16 @@ namespace VSSUARMS {
 			MessageBox::Show("Admin dashboard not yet connected.");
 		}
 		else if (session->Role == "Student") {
-			//TODO: Open student dashboard
-			MessageBox::Show("Student dashboard not yet connected.");
+			frmStudents^ frmStudent = gcnew frmStudents(session);
+			this->Hide();
+
+			try {
+				frmStudent->ShowDialog();
+			}
+			finally {
+				delete frmStudent;
+				this->Show();
+			}
 		}
 	}
 

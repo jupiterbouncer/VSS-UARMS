@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "DBConnection.h"
+#include "UserSession.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
@@ -9,9 +10,18 @@ using namespace MySql::Data::MySqlClient;
 
 namespace VSSUARMS {
     public ref class frmStudents : public System::Windows::Forms::Form {
+    private:
+        UserSession^ session;
     public:
         frmStudents() {
             InitializeComponent();
+        }
+
+        frmStudents(UserSession^ session) {
+            InitializeComponent();
+            this->session = session;
+
+            lblWelcome->Text = "Welcome, " + session->FullName;
         }
 
     protected:
@@ -2512,6 +2522,7 @@ private: System::Void lblPortal_Click(System::Object^ sender, System::EventArgs^
 private: System::Void btnAttendance_Click(System::Object^ sender, System::EventArgs^ e) {
 }
 private: System::Void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
+    this->Close();
 }
 private: System::Void lblPageTitle_Click(System::Object^ sender, System::EventArgs^ e) {
 }
