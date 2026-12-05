@@ -28,6 +28,33 @@ namespace UARMS {
 			btnOverview->Click += gcnew EventHandler(this, &frmAdmin::btnOverview_Click);
 			btnCourses->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
 			btnAddCourse->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
+			btnDepartments->Click += gcnew EventHandler(
+				this, &frmAdmin::btnDepartments_Click);
+
+			btnProgrammes->Click += gcnew EventHandler(
+				this, &frmAdmin::btnProgrammes_Click);
+
+			btnAddDepartment->Click += gcnew EventHandler(
+				this, &frmAdmin::btnDepartments_Click);
+			btnSaveDepartment->Click += gcnew EventHandler(
+				this, &frmAdmin::btnSaveDepartment_Click);
+			btnUpdateDepartment->Click += gcnew EventHandler(
+				this, &frmAdmin::btnUpdateDepartment_Click);
+
+			btnDeleteDepartment->Click += gcnew EventHandler(
+				this, &frmAdmin::btnDeleteDepartment_Click);
+
+			btnFindDepartment->Click += gcnew EventHandler(
+				this, &frmAdmin::btnFindDepartment_Click);
+
+			btnClearDepartment->Click += gcnew EventHandler(
+				this, &frmAdmin::btnClearDepartment_Click);
+
+			dgvDepartments->CellClick += gcnew DataGridViewCellEventHandler(
+				this, &frmAdmin::dgvDepartments_CellClick);
+			pnlDepartments->Hide();
+			pnlProgrammes->Hide();
+			pnlOverview->BringToFront();
 
 		}
 
@@ -49,12 +76,6 @@ namespace UARMS {
 
 	private: System::Windows::Forms::Label^ lblBrand;
 
-
-
-
-
-
-
 	private: System::Windows::Forms::Button^ btnOverview;
 	private: System::Windows::Forms::Button^ btnCourses;
 	private: System::Windows::Forms::Button^ btnFaculty;
@@ -75,45 +96,44 @@ namespace UARMS {
 	private: System::Windows::Forms::Panel^ pnlStudentCount;
 	private: System::Windows::Forms::Label^ lblStudentCount;
 	private: System::Windows::Forms::Label^ lblStudentsTitle;
-	private: System::Windows::Forms::Panel^ pnlCourseCount;
-	private: System::Windows::Forms::Label^ lblCourseCount;
 
 
-	private: System::Windows::Forms::Label^ label8;
-	private: System::Windows::Forms::Panel^ pnlDepartmentCount;
-	private: System::Windows::Forms::Label^ lblDepartmentCount;
-
-
-
-
-
-	private: System::Windows::Forms::Label^ label4;
-	private: System::Windows::Forms::Panel^ pnlFacultyCount;
-	private: System::Windows::Forms::Label^ lblFacultyCount;
-
-
-
-	private: System::Windows::Forms::Label^ label2;
-	private: System::Windows::Forms::Button^ btnAddCourse;
-	private: System::Windows::Forms::Button^ btnAddDepartment;
-
-
-	private: System::Windows::Forms::Button^ btnAddFaculty;
 	private: System::Windows::Forms::Button^ btnAddStudent;
 
 
 	private: System::Windows::Forms::Label^ lblQuickActions;
 	private: System::Windows::Forms::DataGridView^ dgvStudentRecords;
 	private: System::Windows::Forms::Label^ lblStudentRecords;
+	private: System::Windows::Forms::Panel^ pnlDepartments;
+	private: System::Windows::Forms::Button^ btnAddCourse;
+	private: System::Windows::Forms::Button^ btnAddDepartment;
+	private: System::Windows::Forms::Button^ btnAddFaculty;
+	private: System::Windows::Forms::Panel^ pnlCourseCount;
+	private: System::Windows::Forms::Label^ lblCourseCount;
+	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::Panel^ pnlDepartmentCount;
+	private: System::Windows::Forms::Label^ lblDepartmentCount;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Panel^ pnlFacultyCount;
+	private: System::Windows::Forms::Label^ lblFacultyCount;
+	private: System::Windows::Forms::Label^ label2;
+private: System::Windows::Forms::Panel^ pnlProgrammes;
+	private: System::Windows::Forms::Label^ lblDepartmentHeading;
+	private: System::Windows::Forms::Label^ lblDepartmentName;
+	private: System::Windows::Forms::TextBox^ txtDepartmentName;
+	private: System::Windows::Forms::Button^ btnSaveDepartment;
+	private: System::Windows::Forms::Button^ btnUpdateDepartment;
+	private: System::Windows::Forms::Button^ btnClearDepartment;
 
-
-
+	private: System::Windows::Forms::Button^ btnDeleteDepartment;
+	private: System::Windows::Forms::TextBox^ txtFindDepartment;
+	private: System::Windows::Forms::Button^ btnFindDepartment;
+	private: System::Windows::Forms::DataGridView^ dgvDepartments;
 
 
 	protected:
 
 	protected:
-
 
 
 
@@ -131,6 +151,7 @@ namespace UARMS {
 		void InitializeComponent(void)
 		{
 			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->pnlSidebar = (gcnew System::Windows::Forms::Panel());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
 			this->btnCourses = (gcnew System::Windows::Forms::Button());
@@ -147,6 +168,8 @@ namespace UARMS {
 			this->lblPageSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblPageTitle = (gcnew System::Windows::Forms::Label());
 			this->pnlContent = (gcnew System::Windows::Forms::Panel());
+			this->pnlDepartments = (gcnew System::Windows::Forms::Panel());
+			this->pnlProgrammes = (gcnew System::Windows::Forms::Panel());
 			this->pnlOverview = (gcnew System::Windows::Forms::Panel());
 			this->lblStudentRecords = (gcnew System::Windows::Forms::Label());
 			this->dgvStudentRecords = (gcnew System::Windows::Forms::DataGridView());
@@ -169,15 +192,27 @@ namespace UARMS {
 			this->lblStudentsTitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewTitle = (gcnew System::Windows::Forms::Label());
+			this->lblDepartmentHeading = (gcnew System::Windows::Forms::Label());
+			this->lblDepartmentName = (gcnew System::Windows::Forms::Label());
+			this->txtDepartmentName = (gcnew System::Windows::Forms::TextBox());
+			this->btnSaveDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnUpdateDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnDeleteDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnClearDepartment = (gcnew System::Windows::Forms::Button());
+			this->txtFindDepartment = (gcnew System::Windows::Forms::TextBox());
+			this->btnFindDepartment = (gcnew System::Windows::Forms::Button());
+			this->dgvDepartments = (gcnew System::Windows::Forms::DataGridView());
 			this->pnlSidebar->SuspendLayout();
 			this->pnlHeader->SuspendLayout();
 			this->pnlContent->SuspendLayout();
+			this->pnlDepartments->SuspendLayout();
 			this->pnlOverview->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvStudentRecords))->BeginInit();
 			this->pnlCourseCount->SuspendLayout();
 			this->pnlDepartmentCount->SuspendLayout();
 			this->pnlFacultyCount->SuspendLayout();
 			this->pnlStudentCount->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pnlSidebar
@@ -419,6 +454,8 @@ namespace UARMS {
 			// 
 			this->pnlContent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->pnlContent->Controls->Add(this->pnlDepartments);
+			this->pnlContent->Controls->Add(this->pnlProgrammes);
 			this->pnlContent->Controls->Add(this->pnlOverview);
 			this->pnlContent->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlContent->Location = System::Drawing::Point(220, 75);
@@ -426,6 +463,34 @@ namespace UARMS {
 			this->pnlContent->Name = L"pnlContent";
 			this->pnlContent->Size = System::Drawing::Size(980, 675);
 			this->pnlContent->TabIndex = 3;
+			// 
+			// pnlDepartments
+			// 
+			this->pnlDepartments->AutoScroll = true;
+			this->pnlDepartments->Controls->Add(this->dgvDepartments);
+			this->pnlDepartments->Controls->Add(this->btnFindDepartment);
+			this->pnlDepartments->Controls->Add(this->txtFindDepartment);
+			this->pnlDepartments->Controls->Add(this->btnClearDepartment);
+			this->pnlDepartments->Controls->Add(this->btnDeleteDepartment);
+			this->pnlDepartments->Controls->Add(this->btnUpdateDepartment);
+			this->pnlDepartments->Controls->Add(this->btnSaveDepartment);
+			this->pnlDepartments->Controls->Add(this->txtDepartmentName);
+			this->pnlDepartments->Controls->Add(this->lblDepartmentName);
+			this->pnlDepartments->Controls->Add(this->lblDepartmentHeading);
+			this->pnlDepartments->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pnlDepartments->Location = System::Drawing::Point(0, 0);
+			this->pnlDepartments->Name = L"pnlDepartments";
+			this->pnlDepartments->Size = System::Drawing::Size(980, 675);
+			this->pnlDepartments->TabIndex = 26;
+			// 
+			// pnlProgrammes
+			// 
+			this->pnlProgrammes->AutoScroll = true;
+			this->pnlProgrammes->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pnlProgrammes->Location = System::Drawing::Point(0, 0);
+			this->pnlProgrammes->Name = L"pnlProgrammes";
+			this->pnlProgrammes->Size = System::Drawing::Size(980, 675);
+			this->pnlProgrammes->TabIndex = 0;
 			// 
 			// pnlOverview
 			// 
@@ -501,7 +566,7 @@ namespace UARMS {
 			this->btnAddCourse->FlatAppearance->BorderSize = 0;
 			this->btnAddCourse->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAddCourse->ForeColor = System::Drawing::Color::White;
-			this->btnAddCourse->Location = System::Drawing::Point(582, 275);
+			this->btnAddCourse->Location = System::Drawing::Point(583, 275);
 			this->btnAddCourse->Name = L"btnAddCourse";
 			this->btnAddCourse->Size = System::Drawing::Size(170, 42);
 			this->btnAddCourse->TabIndex = 24;
@@ -516,7 +581,7 @@ namespace UARMS {
 			this->btnAddDepartment->FlatAppearance->BorderSize = 0;
 			this->btnAddDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAddDepartment->ForeColor = System::Drawing::Color::White;
-			this->btnAddDepartment->Location = System::Drawing::Point(396, 275);
+			this->btnAddDepartment->Location = System::Drawing::Point(397, 275);
 			this->btnAddDepartment->Name = L"btnAddDepartment";
 			this->btnAddDepartment->Size = System::Drawing::Size(170, 42);
 			this->btnAddDepartment->TabIndex = 23;
@@ -531,7 +596,7 @@ namespace UARMS {
 			this->btnAddFaculty->FlatAppearance->BorderSize = 0;
 			this->btnAddFaculty->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAddFaculty->ForeColor = System::Drawing::Color::White;
-			this->btnAddFaculty->Location = System::Drawing::Point(210, 275);
+			this->btnAddFaculty->Location = System::Drawing::Point(211, 275);
 			this->btnAddFaculty->Name = L"btnAddFaculty";
 			this->btnAddFaculty->Size = System::Drawing::Size(170, 42);
 			this->btnAddFaculty->TabIndex = 22;
@@ -571,7 +636,7 @@ namespace UARMS {
 			this->pnlCourseCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->pnlCourseCount->Controls->Add(this->lblCourseCount);
 			this->pnlCourseCount->Controls->Add(this->label8);
-			this->pnlCourseCount->Location = System::Drawing::Point(582, 100);
+			this->pnlCourseCount->Location = System::Drawing::Point(583, 100);
 			this->pnlCourseCount->Name = L"pnlCourseCount";
 			this->pnlCourseCount->Size = System::Drawing::Size(170, 115);
 			this->pnlCourseCount->TabIndex = 20;
@@ -605,7 +670,7 @@ namespace UARMS {
 			this->pnlDepartmentCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->pnlDepartmentCount->Controls->Add(this->lblDepartmentCount);
 			this->pnlDepartmentCount->Controls->Add(this->label4);
-			this->pnlDepartmentCount->Location = System::Drawing::Point(396, 100);
+			this->pnlDepartmentCount->Location = System::Drawing::Point(397, 100);
 			this->pnlDepartmentCount->Name = L"pnlDepartmentCount";
 			this->pnlDepartmentCount->Size = System::Drawing::Size(170, 115);
 			this->pnlDepartmentCount->TabIndex = 19;
@@ -639,7 +704,7 @@ namespace UARMS {
 			this->pnlFacultyCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->pnlFacultyCount->Controls->Add(this->lblFacultyCount);
 			this->pnlFacultyCount->Controls->Add(this->label2);
-			this->pnlFacultyCount->Location = System::Drawing::Point(210, 100);
+			this->pnlFacultyCount->Location = System::Drawing::Point(211, 100);
 			this->pnlFacultyCount->Name = L"pnlFacultyCount";
 			this->pnlFacultyCount->Size = System::Drawing::Size(170, 115);
 			this->pnlFacultyCount->TabIndex = 18;
@@ -723,6 +788,145 @@ namespace UARMS {
 			this->lblOverviewTitle->TabIndex = 15;
 			this->lblOverviewTitle->Text = L"University overview";
 			// 
+			// lblDepartmentHeading
+			// 
+			this->lblDepartmentHeading->AutoSize = true;
+			this->lblDepartmentHeading->Location = System::Drawing::Point(24, 15);
+			this->lblDepartmentHeading->Name = L"lblDepartmentHeading";
+			this->lblDepartmentHeading->Size = System::Drawing::Size(209, 23);
+			this->lblDepartmentHeading->TabIndex = 0;
+			this->lblDepartmentHeading->Text = L"Department management";
+			// 
+			// lblDepartmentName
+			// 
+			this->lblDepartmentName->AutoSize = true;
+			this->lblDepartmentName->Location = System::Drawing::Point(24, 75);
+			this->lblDepartmentName->Name = L"lblDepartmentName";
+			this->lblDepartmentName->Size = System::Drawing::Size(150, 23);
+			this->lblDepartmentName->TabIndex = 1;
+			this->lblDepartmentName->Text = L"Department name";
+			// 
+			// txtDepartmentName
+			// 
+			this->txtDepartmentName->Location = System::Drawing::Point(24, 105);
+			this->txtDepartmentName->Name = L"txtDepartmentName";
+			this->txtDepartmentName->Size = System::Drawing::Size(450, 30);
+			this->txtDepartmentName->TabIndex = 2;
+			// 
+			// btnSaveDepartment
+			// 
+			this->btnSaveDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnSaveDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnSaveDepartment->FlatAppearance->BorderSize = 0;
+			this->btnSaveDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnSaveDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnSaveDepartment->Location = System::Drawing::Point(24, 155);
+			this->btnSaveDepartment->Name = L"btnSaveDepartment";
+			this->btnSaveDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnSaveDepartment->TabIndex = 23;
+			this->btnSaveDepartment->Text = L"Save";
+			this->btnSaveDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnUpdateDepartment
+			// 
+			this->btnUpdateDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnUpdateDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnUpdateDepartment->FlatAppearance->BorderSize = 0;
+			this->btnUpdateDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnUpdateDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnUpdateDepartment->Location = System::Drawing::Point(140, 155);
+			this->btnUpdateDepartment->Name = L"btnUpdateDepartment";
+			this->btnUpdateDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnUpdateDepartment->TabIndex = 24;
+			this->btnUpdateDepartment->Text = L"Update";
+			this->btnUpdateDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnDeleteDepartment
+			// 
+			this->btnDeleteDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnDeleteDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnDeleteDepartment->FlatAppearance->BorderSize = 0;
+			this->btnDeleteDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnDeleteDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnDeleteDepartment->Location = System::Drawing::Point(256, 155);
+			this->btnDeleteDepartment->Name = L"btnDeleteDepartment";
+			this->btnDeleteDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnDeleteDepartment->TabIndex = 25;
+			this->btnDeleteDepartment->Text = L"Delete";
+			this->btnDeleteDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnClearDepartment
+			// 
+			this->btnClearDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnClearDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnClearDepartment->FlatAppearance->BorderSize = 0;
+			this->btnClearDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnClearDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnClearDepartment->Location = System::Drawing::Point(372, 155);
+			this->btnClearDepartment->Name = L"btnClearDepartment";
+			this->btnClearDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnClearDepartment->TabIndex = 26;
+			this->btnClearDepartment->Text = L"Clear";
+			this->btnClearDepartment->UseVisualStyleBackColor = false;
+			// 
+			// txtFindDepartment
+			// 
+			this->txtFindDepartment->Location = System::Drawing::Point(24, 225);
+			this->txtFindDepartment->Name = L"txtFindDepartment";
+			this->txtFindDepartment->Size = System::Drawing::Size(300, 30);
+			this->txtFindDepartment->TabIndex = 27;
+			// 
+			// btnFindDepartment
+			// 
+			this->btnFindDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnFindDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnFindDepartment->FlatAppearance->BorderSize = 0;
+			this->btnFindDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnFindDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnFindDepartment->Location = System::Drawing::Point(340, 220);
+			this->btnFindDepartment->Name = L"btnFindDepartment";
+			this->btnFindDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnFindDepartment->TabIndex = 28;
+			this->btnFindDepartment->Text = L"Find";
+			this->btnFindDepartment->UseVisualStyleBackColor = false;
+			// 
+			// dgvDepartments
+			// 
+			this->dgvDepartments->AllowUserToAddRows = false;
+			this->dgvDepartments->AllowUserToDeleteRows = false;
+			this->dgvDepartments->AllowUserToResizeRows = false;
+			this->dgvDepartments->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->dgvDepartments->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->dgvDepartments->BackgroundColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvDepartments->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			this->dgvDepartments->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvDepartments->EnableHeadersVisualStyles = false;
+			this->dgvDepartments->Location = System::Drawing::Point(24, 280);
+			this->dgvDepartments->MultiSelect = false;
+			this->dgvDepartments->Name = L"dgvDepartments";
+			this->dgvDepartments->ReadOnly = true;
+			this->dgvDepartments->RowHeadersVisible = false;
+			this->dgvDepartments->RowHeadersWidth = 51;
+			this->dgvDepartments->RowTemplate->Height = 24;
+			this->dgvDepartments->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvDepartments->Size = System::Drawing::Size(900, 350);
+			this->dgvDepartments->TabIndex = 29;
+			// 
 			// frmAdmin
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
@@ -744,6 +948,8 @@ namespace UARMS {
 			this->pnlHeader->ResumeLayout(false);
 			this->pnlHeader->PerformLayout();
 			this->pnlContent->ResumeLayout(false);
+			this->pnlDepartments->ResumeLayout(false);
+			this->pnlDepartments->PerformLayout();
 			this->pnlOverview->ResumeLayout(false);
 			this->pnlOverview->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvStudentRecords))->EndInit();
@@ -755,19 +961,22 @@ namespace UARMS {
 			this->pnlFacultyCount->PerformLayout();
 			this->pnlStudentCount->ResumeLayout(false);
 			this->pnlStudentCount->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->EndInit();
 			this->ResumeLayout(false);
 
 		}
 #pragma endregion
 		private:
 			Form^ activeForm;
-
+			int selectedDepartmentID = 0;
 			void OpenForm(Form^ childForm)
 			{
 				if (activeForm != nullptr)
 					activeForm->Close();
 
 				pnlOverview->Hide();
+				pnlDepartments->Hide();
+				pnlProgrammes->Hide();
 
 				activeForm = childForm;
 				childForm->TopLevel = false;
@@ -801,20 +1010,10 @@ namespace UARMS {
 
 			System::Void btnOverview_Click(Object^ sender, EventArgs^ e)
 			{
-				if (activeForm != nullptr)
-				{
-					activeForm->Close();
-					activeForm = nullptr;
-				}
-
-				SetActiveButton(btnOverview);
-				lblPageTitle->Text = "Overview";
-
-				pnlOverview->Show();
-				pnlOverview->BringToFront();
-
+				ShowPanel(pnlOverview, btnOverview);
 				LoadOverview();
 			}
+
 			String^ GetCount(String^ query)
 			{
 				MySqlConnection^ conn = DBConnection::GetConnection();
@@ -883,6 +1082,275 @@ namespace UARMS {
 					MessageBox::Show(ex->ToString());
 				}
 			}
+			void ShowPanel(Panel^ page, Button^ button)
+			{
+				if (activeForm != nullptr)
+				{
+					activeForm->Close();
+					activeForm = nullptr;
+				}
+
+				pnlOverview->Hide();
+				pnlDepartments->Hide();
+				pnlProgrammes->Hide();
+
+				page->Show();
+				page->BringToFront();
+
+				SetActiveButton(button);
+				lblPageTitle->Text = button->Text;
+			}
+			System::Void btnDepartments_Click(Object^ sender, EventArgs^ e)
+			{
+				ShowPanel(pnlDepartments, btnDepartments);
+				LoadDepartments();
+			}
+
+			System::Void btnProgrammes_Click(Object^ sender, EventArgs^ e)
+			{
+				ShowPanel(pnlProgrammes, btnProgrammes);
+			}
+			void LoadDepartments()
+			{
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					String^ query =
+						"SELECT DepartmentID, Name FROM Departments "
+						"ORDER BY DepartmentID";
+
+					MySqlDataAdapter^ adapter =
+						gcnew MySqlDataAdapter(query, conn);
+
+					DataTable^ dt = gcnew DataTable();
+
+					adapter->Fill(dt);
+
+					dgvDepartments->DataSource = dt;
+					selectedDepartmentID = 0;
+					dgvDepartments->ClearSelection();
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+			System::Void dgvDepartments_CellClick(
+				Object^ sender, DataGridViewCellEventArgs^ e)
+			{
+				if (e->RowIndex < 0)
+					return;
+
+				DataGridViewRow^ row = dgvDepartments->Rows[e->RowIndex];
+
+				selectedDepartmentID =
+					Convert::ToInt32(row->Cells["DepartmentID"]->Value);
+
+				txtDepartmentName->Text =
+					Convert::ToString(row->Cells["Name"]->Value);
+			}
+			void ClearDepartmentFields()
+			{
+				selectedDepartmentID = 0;
+
+				txtDepartmentName->Clear();
+				txtFindDepartment->Clear();
+
+				dgvDepartments->ClearSelection();
+				txtDepartmentName->Focus();
+			}
+
+			System::Void btnClearDepartment_Click(Object^ sender, EventArgs^ e)
+			{
+				ClearDepartmentFields();
+				LoadDepartments();
+			}
+			System::Void btnSaveDepartment_Click(Object^ sender, EventArgs^ e)
+			{
+				String^ name = txtDepartmentName->Text->Trim();
+
+				if (String::IsNullOrWhiteSpace(name))
+				{
+					MessageBox::Show("Enter a department name.");
+					return;
+				}
+
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					conn->Open();
+
+					MySqlCommand^ cmd = gcnew MySqlCommand(
+						"INSERT INTO Departments (Name) VALUES (@name)",
+						conn);
+
+					cmd->Parameters->AddWithValue("@name", name);
+
+					cmd->ExecuteNonQuery();
+
+					MessageBox::Show("Department added successfully.");
+
+					ClearDepartmentFields();
+					LoadDepartments();
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+			System::Void btnUpdateDepartment_Click(Object^ sender, EventArgs^ e)
+			{
+				if (selectedDepartmentID == 0)
+				{
+					MessageBox::Show("Select a department first.");
+					return;
+				}
+
+				String^ name = txtDepartmentName->Text->Trim();
+
+				if (String::IsNullOrWhiteSpace(name))
+				{
+					MessageBox::Show("Enter a department name.");
+					return;
+				}
+
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					conn->Open();
+
+					MySqlCommand^ cmd = gcnew MySqlCommand(
+						"UPDATE Departments SET Name = @name "
+						"WHERE DepartmentID = @id", conn);
+
+					cmd->Parameters->AddWithValue("@name", name);
+					cmd->Parameters->AddWithValue("@id", selectedDepartmentID);
+
+					cmd->ExecuteNonQuery();
+
+					MessageBox::Show("Department updated successfully.");
+
+					ClearDepartmentFields();
+					LoadDepartments();
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+			System::Void btnDeleteDepartment_Click(Object^ sender, EventArgs^ e)
+			{
+				if (selectedDepartmentID == 0)
+				{
+					MessageBox::Show("Select a department first.");
+					return;
+				}
+
+				if (MessageBox::Show(
+					"Are you sure you want to delete this department?",
+					"Confirm deletion",
+					MessageBoxButtons::YesNo,
+					MessageBoxIcon::Warning) != System::Windows::Forms::DialogResult::Yes)
+				{
+					return;
+				}
+
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					conn->Open();
+
+					MySqlCommand^ cmd = gcnew MySqlCommand(
+						"DELETE FROM Departments WHERE DepartmentID = @id",
+						conn);
+
+					cmd->Parameters->AddWithValue("@id", selectedDepartmentID);
+
+					int affected = cmd->ExecuteNonQuery();
+
+					if (affected > 0)
+						MessageBox::Show("Department deleted successfully.");
+					else
+						MessageBox::Show("Department no longer exists.");
+
+					ClearDepartmentFields();
+					LoadDepartments();
+				}
+				catch (MySqlException^ ex)
+				{
+					if (ex->Number == 1451)
+					{
+						MessageBox::Show(
+							"This department cannot be deleted because "
+							"other records depend on it.");
+					}
+					else
+					{
+						MessageBox::Show(ex->Message);
+					}
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+			System::Void btnFindDepartment_Click(Object^ sender, EventArgs^ e)
+			{
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					String^ query =
+						"SELECT DepartmentID, Name FROM Departments "
+						"WHERE Name LIKE @search "
+						"ORDER BY DepartmentID";
+
+					MySqlDataAdapter^ adapter =
+						gcnew MySqlDataAdapter(query, conn);
+
+					adapter->SelectCommand->Parameters->AddWithValue(
+						"@search", "%" + txtFindDepartment->Text->Trim() + "%");
+
+					DataTable^ dt = gcnew DataTable();
+
+					adapter->Fill(dt);
+
+					selectedDepartmentID = 0;
+					txtDepartmentName->Clear();
+
+					dgvDepartments->DataSource = dt;
+					dgvDepartments->ClearSelection();
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+
 
 			System::Void frmAdmin_Load(Object^ sender, EventArgs^ e)
 			{
