@@ -1,6 +1,6 @@
 # VSS-UARMS
 
-University Academic Record Management System (UARMS) — CS313 Intermediate Computer Programming final project, Ashesi University.
+University Academic Record Management System (UARMS) - CS313 Intermediate Computer Programming final project.
 
 A Visual C++/CLI Windows Forms application backed by MySQL/MariaDB. It centralises student records, course registration, grades, attendance and academic reports using three role-based portals.
 
@@ -8,11 +8,9 @@ A Visual C++/CLI Windows Forms application backed by MySQL/MariaDB. It centralis
 
 | Role | Functionality |
 | --- | --- |
-| Administrator | University overview, management of academic records and courses, creation of student and faculty login accounts, reporting |
+| Admin | University overview, management of academic records and courses, creation of student and faculty login accounts, reporting |
 | Faculty | Assigned courses, student rosters, final grades, attendance and personal profile |
 | Student | Personal academic information, course registration and dropping, grades, attendance and transcript |
-
-The administrator and student modules are being completed by their respective team members. The report views and shared database are available; unfinished UI functions should not be represented as tested or complete until the final integration checks pass.
 
 ## Application structure
 
@@ -46,7 +44,7 @@ Courses are deactivated instead of permanently deleted to preserve linked academ
 | Student | `student.demo` |
 | Inactive account (access should be rejected) | `withdrawn.demo` |
 
-The seeded demonstration password is `UarmsDemo!2026`. All demonstration records are fictional. Do not use these credentials for real university data. Passwords are stored as salted PBKDF2-SHA256 hashes.
+The seeded demonstration password is `UarmsDemo!2026`. All demonstration records are fictional. Passwords are stored as salted PBKDF2-SHA256 hashes.
 
 ## Object-oriented design
 
@@ -60,8 +58,8 @@ The seeded demonstration password is `UarmsDemo!2026`. All demonstration records
 4. Log in as the student again and verify the recorded academic data. Use the transcript and GPA views to check the results.
 5. Verify role restrictions and logout for all three roles.
 
-The score-to-letter boundaries, grade points, programme mappings and degree classification thresholds are demonstration rules, not official Ashesi policy. Registration dates, timetable clashes, prerequisites, credit limits and production-grade database authorization are outside the simplified project scope.
+The score-to-letter boundaries, grade points, programme mappings and degree classification thresholds are demonstration rules.
 
 ## Project documentation
 
-The submission includes the final UML use-case and class diagrams, database ERD, source files, SQL scripts and a brief project report. Update these to match the final merged implementation and completed tests before submission.
+The submission includes the final UML use-case and class diagrams, database ERD, source files, SQL scripts and a brief project report.
