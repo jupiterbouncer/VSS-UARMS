@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Classes/Person.h"
 
 using namespace System;
 
@@ -6,28 +7,30 @@ namespace VSSUARMS {
 	public ref class UserSession sealed
 	{
 	private:
-		int id;
-		String^ name;
+		UARMS::Person^ person;
 		String^ role;
 
 	public:
-		UserSession(int id, String^ name, String^ role)
+		UserSession(UARMS::Person^ person, String^ role)
 		{
-			this->id = id;
-			this->name = name;
+			this->person = person;
 			this->role = role;
 		}
 
 		property int PersonID {
-			int get() { return id; }
+			int get() { return person->Id; }
 		}
 
 		property String^ FullName {
-			String^ get() { return name; }
+			String^ get() { return person->Name; }
 		}
 
 		property String^ Role {
 			String^ get() { return role; }
+		}
+
+		String^ GetDetails() {
+			return person->GetDetails();
 		}
 	};
 }

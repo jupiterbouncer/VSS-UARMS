@@ -1,6 +1,8 @@
 #pragma once
 #include "DBConnection.h"
 #include "frmCourses.h"
+#include "UserSession.h"
+#include "frmAccounts.h"
 namespace UARMS {
 
 	using namespace System;
@@ -17,6 +19,8 @@ namespace UARMS {
 	/// </summary>
 	public ref class frmAdmin : public System::Windows::Forms::Form
 	{
+	private:
+		UserSession^ session;
 	public:
 		frmAdmin(void)
 		{
@@ -28,8 +32,15 @@ namespace UARMS {
 			btnOverview->Click += gcnew EventHandler(this, &frmAdmin::btnOverview_Click);
 			btnCourses->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
 			btnAddCourse->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
+			btnLogout->Click += gcnew EventHandler(this, &frmAdmin::btnLogout_Click);
 
 		}
+		frmAdmin(UserSession^ session) : frmAdmin()
+		{
+			this->session = session;
+			lblUserName->Text = session->FullName;
+		}
+	private: System::Windows::Forms::Button^ btnAccounts;
 
 	protected:
 		/// <summary>
@@ -130,7 +141,7 @@ namespace UARMS {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->pnlSidebar = (gcnew System::Windows::Forms::Panel());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
 			this->btnCourses = (gcnew System::Windows::Forms::Button());
@@ -169,6 +180,7 @@ namespace UARMS {
 			this->lblStudentsTitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewTitle = (gcnew System::Windows::Forms::Label());
+			this->btnAccounts = (gcnew System::Windows::Forms::Button());
 			this->pnlSidebar->SuspendLayout();
 			this->pnlHeader->SuspendLayout();
 			this->pnlContent->SuspendLayout();
@@ -184,6 +196,7 @@ namespace UARMS {
 			// 
 			this->pnlSidebar->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->pnlSidebar->Controls->Add(this->btnAccounts);
 			this->pnlSidebar->Controls->Add(this->btnLogout);
 			this->pnlSidebar->Controls->Add(this->btnCourses);
 			this->pnlSidebar->Controls->Add(this->btnFaculty);
@@ -197,7 +210,7 @@ namespace UARMS {
 			this->pnlSidebar->Location = System::Drawing::Point(0, 0);
 			this->pnlSidebar->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
 			this->pnlSidebar->Name = L"pnlSidebar";
-			this->pnlSidebar->Size = System::Drawing::Size(220, 750);
+			this->pnlSidebar->Size = System::Drawing::Size(220, 749);
 			this->pnlSidebar->TabIndex = 1;
 			// 
 			// btnLogout
@@ -208,7 +221,7 @@ namespace UARMS {
 			this->btnLogout->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnLogout->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
 			this->btnLogout->ForeColor = System::Drawing::Color::White;
-			this->btnLogout->Location = System::Drawing::Point(12, 540);
+			this->btnLogout->Location = System::Drawing::Point(12, 539);
 			this->btnLogout->Name = L"btnLogout";
 			this->btnLogout->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
 			this->btnLogout->Size = System::Drawing::Size(196, 42);
@@ -216,6 +229,7 @@ namespace UARMS {
 			this->btnLogout->Text = L"Logout";
 			this->btnLogout->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
 			this->btnLogout->UseVisualStyleBackColor = false;
+			this->btnLogout->Click += gcnew System::EventHandler(this, &frmAdmin::btnLogout_Click);
 			// 
 			// btnCourses
 			// 
@@ -316,7 +330,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(85)));
 			this->lblAdmin->Location = System::Drawing::Point(23, 78);
 			this->lblAdmin->Name = L"lblAdmin";
-			this->lblAdmin->Size = System::Drawing::Size(130, 20);
+			this->lblAdmin->Size = System::Drawing::Size(104, 15);
 			this->lblAdmin->TabIndex = 8;
 			this->lblAdmin->Text = L"ADMINISTRATION";
 			// 
@@ -328,7 +342,7 @@ namespace UARMS {
 			this->lblBrand->ForeColor = System::Drawing::Color::White;
 			this->lblBrand->Location = System::Drawing::Point(20, 20);
 			this->lblBrand->Name = L"lblBrand";
-			this->lblBrand->Size = System::Drawing::Size(156, 54);
+			this->lblBrand->Size = System::Drawing::Size(127, 45);
 			this->lblBrand->TabIndex = 7;
 			this->lblBrand->Text = L"UARMS";
 			// 
@@ -399,7 +413,7 @@ namespace UARMS {
 			this->lblPageSubtitle->ForeColor = System::Drawing::Color::DimGray;
 			this->lblPageSubtitle->Location = System::Drawing::Point(26, 44);
 			this->lblPageSubtitle->Name = L"lblPageSubtitle";
-			this->lblPageSubtitle->Size = System::Drawing::Size(175, 20);
+			this->lblPageSubtitle->Size = System::Drawing::Size(141, 15);
 			this->lblPageSubtitle->TabIndex = 1;
 			this->lblPageSubtitle->Text = L"University Administration";
 			// 
@@ -411,7 +425,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblPageTitle->Location = System::Drawing::Point(24, 5);
 			this->lblPageTitle->Name = L"lblPageTitle";
-			this->lblPageTitle->Size = System::Drawing::Size(140, 41);
+			this->lblPageTitle->Size = System::Drawing::Size(113, 32);
 			this->lblPageTitle->TabIndex = 0;
 			this->lblPageTitle->Text = L"Overview";
 			// 
@@ -424,7 +438,7 @@ namespace UARMS {
 			this->pnlContent->Location = System::Drawing::Point(220, 75);
 			this->pnlContent->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
 			this->pnlContent->Name = L"pnlContent";
-			this->pnlContent->Size = System::Drawing::Size(980, 675);
+			this->pnlContent->Size = System::Drawing::Size(980, 674);
 			this->pnlContent->TabIndex = 3;
 			// 
 			// pnlOverview
@@ -446,7 +460,7 @@ namespace UARMS {
 			this->pnlOverview->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlOverview->Location = System::Drawing::Point(0, 0);
 			this->pnlOverview->Name = L"pnlOverview";
-			this->pnlOverview->Size = System::Drawing::Size(980, 675);
+			this->pnlOverview->Size = System::Drawing::Size(980, 674);
 			this->pnlOverview->TabIndex = 0;
 			// 
 			// lblStudentRecords
@@ -457,7 +471,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblStudentRecords->Location = System::Drawing::Point(24, 340);
 			this->lblStudentRecords->Name = L"lblStudentRecords";
-			this->lblStudentRecords->Size = System::Drawing::Size(182, 32);
+			this->lblStudentRecords->Size = System::Drawing::Size(144, 25);
 			this->lblStudentRecords->TabIndex = 2;
 			this->lblStudentRecords->Text = L"Student records";
 			// 
@@ -471,15 +485,15 @@ namespace UARMS {
 				| System::Windows::Forms::AnchorStyles::Right));
 			this->dgvStudentRecords->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvStudentRecords->BackgroundColor = System::Drawing::Color::White;
-			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
 				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
-			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->dgvStudentRecords->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvStudentRecords->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->dgvStudentRecords->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dgvStudentRecords->EnableHeadersVisualStyles = false;
 			this->dgvStudentRecords->Location = System::Drawing::Point(24, 380);
@@ -490,7 +504,7 @@ namespace UARMS {
 			this->dgvStudentRecords->RowHeadersWidth = 51;
 			this->dgvStudentRecords->RowTemplate->Height = 24;
 			this->dgvStudentRecords->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvStudentRecords->Size = System::Drawing::Size(900, 250);
+			this->dgvStudentRecords->Size = System::Drawing::Size(900, 249);
 			this->dgvStudentRecords->TabIndex = 25;
 			// 
 			// btnAddCourse
@@ -561,7 +575,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblQuickActions->Location = System::Drawing::Point(24, 235);
 			this->lblQuickActions->Name = L"lblQuickActions";
-			this->lblQuickActions->Size = System::Drawing::Size(160, 32);
+			this->lblQuickActions->Size = System::Drawing::Size(127, 25);
 			this->lblQuickActions->TabIndex = 2;
 			this->lblQuickActions->Text = L"Quick Actions";
 			// 
@@ -584,7 +598,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblCourseCount->Location = System::Drawing::Point(12, 43);
 			this->lblCourseCount->Name = L"lblCourseCount";
-			this->lblCourseCount->Size = System::Drawing::Size(52, 62);
+			this->lblCourseCount->Size = System::Drawing::Size(42, 51);
 			this->lblCourseCount->TabIndex = 1;
 			this->lblCourseCount->Text = L"0";
 			// 
@@ -595,7 +609,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->label8->Location = System::Drawing::Point(12, 12);
 			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(70, 23);
+			this->label8->Size = System::Drawing::Size(58, 19);
 			this->label8->TabIndex = 0;
 			this->label8->Text = L"Courses";
 			// 
@@ -618,7 +632,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblDepartmentCount->Location = System::Drawing::Point(12, 43);
 			this->lblDepartmentCount->Name = L"lblDepartmentCount";
-			this->lblDepartmentCount->Size = System::Drawing::Size(52, 62);
+			this->lblDepartmentCount->Size = System::Drawing::Size(42, 51);
 			this->lblDepartmentCount->TabIndex = 1;
 			this->lblDepartmentCount->Text = L"0";
 			// 
@@ -629,7 +643,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->label4->Location = System::Drawing::Point(12, 12);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(109, 23);
+			this->label4->Size = System::Drawing::Size(89, 19);
 			this->label4->TabIndex = 0;
 			this->label4->Text = L"Departments";
 			// 
@@ -652,7 +666,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblFacultyCount->Location = System::Drawing::Point(12, 43);
 			this->lblFacultyCount->Name = L"lblFacultyCount";
-			this->lblFacultyCount->Size = System::Drawing::Size(52, 62);
+			this->lblFacultyCount->Size = System::Drawing::Size(42, 51);
 			this->lblFacultyCount->TabIndex = 1;
 			this->lblFacultyCount->Text = L"0";
 			// 
@@ -663,7 +677,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->label2->Location = System::Drawing::Point(12, 12);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(101, 23);
+			this->label2->Size = System::Drawing::Size(82, 19);
 			this->label2->TabIndex = 0;
 			this->label2->Text = L"Total faculty";
 			// 
@@ -686,7 +700,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblStudentCount->Location = System::Drawing::Point(12, 43);
 			this->lblStudentCount->Name = L"lblStudentCount";
-			this->lblStudentCount->Size = System::Drawing::Size(52, 62);
+			this->lblStudentCount->Size = System::Drawing::Size(42, 51);
 			this->lblStudentCount->TabIndex = 1;
 			this->lblStudentCount->Text = L"0";
 			// 
@@ -697,7 +711,7 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblStudentsTitle->Location = System::Drawing::Point(12, 12);
 			this->lblStudentsTitle->Name = L"lblStudentsTitle";
-			this->lblStudentsTitle->Size = System::Drawing::Size(116, 23);
+			this->lblStudentsTitle->Size = System::Drawing::Size(95, 19);
 			this->lblStudentsTitle->TabIndex = 0;
 			this->lblStudentsTitle->Text = L"Total students";
 			// 
@@ -707,7 +721,7 @@ namespace UARMS {
 			this->lblOverviewSubtitle->ForeColor = System::Drawing::Color::DimGray;
 			this->lblOverviewSubtitle->Location = System::Drawing::Point(26, 58);
 			this->lblOverviewSubtitle->Name = L"lblOverviewSubtitle";
-			this->lblOverviewSubtitle->Size = System::Drawing::Size(286, 23);
+			this->lblOverviewSubtitle->Size = System::Drawing::Size(228, 19);
 			this->lblOverviewSubtitle->TabIndex = 16;
 			this->lblOverviewSubtitle->Text = L"Academic records and management";
 			// 
@@ -719,17 +733,36 @@ namespace UARMS {
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblOverviewTitle->Location = System::Drawing::Point(24, 15);
 			this->lblOverviewTitle->Name = L"lblOverviewTitle";
-			this->lblOverviewTitle->Size = System::Drawing::Size(273, 41);
+			this->lblOverviewTitle->Size = System::Drawing::Size(221, 32);
 			this->lblOverviewTitle->TabIndex = 15;
 			this->lblOverviewTitle->Text = L"University overview";
 			// 
+			// btnAccounts
+			// 
+			this->btnAccounts->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAccounts->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAccounts->FlatAppearance->BorderSize = 0;
+			this->btnAccounts->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAccounts->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
+			this->btnAccounts->ForeColor = System::Drawing::Color::White;
+			this->btnAccounts->Location = System::Drawing::Point(12, 403);
+			this->btnAccounts->Name = L"btnAccounts";
+			this->btnAccounts->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
+			this->btnAccounts->Size = System::Drawing::Size(196, 42);
+			this->btnAccounts->TabIndex = 15;
+			this->btnAccounts->Text = L"Accounts";
+			this->btnAccounts->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
+			this->btnAccounts->UseVisualStyleBackColor = false;
+			this->btnAccounts->Click += gcnew System::EventHandler(this, &frmAdmin::btnAccounts_Click);
+			// 
 			// frmAdmin
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
+			this->AutoScaleDimensions = System::Drawing::SizeF(7, 17);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->ClientSize = System::Drawing::Size(1200, 750);
+			this->ClientSize = System::Drawing::Size(1200, 749);
 			this->Controls->Add(this->pnlContent);
 			this->Controls->Add(this->pnlHeader);
 			this->Controls->Add(this->pnlSidebar);
@@ -888,5 +921,22 @@ namespace UARMS {
 			{
 				LoadOverview();
 			}
-	};
+	private: System::Void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
+		this->Close();
+	}
+private: System::Void btnAccounts_Click(System::Object^ sender, System::EventArgs^ e) {
+	if (session == nullptr || session->Role != "Admin")
+		return;
+
+	VSSUARMS::frmAccounts^ frmAccount =
+		gcnew VSSUARMS::frmAccounts(session);
+
+	try {
+		frmAccount->ShowDialog(this);
+	}
+	finally {
+		delete frmAccount;
+	}
+}
+};
 }
