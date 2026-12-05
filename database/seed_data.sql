@@ -203,13 +203,15 @@ INSERT INTO `CourseOfferings` (`OfferingID`, `CourseID`, `FacultyID`, `AcademicY
 -- Dumping data for table `GradeScale`
 --
 INSERT INTO `GradeScale` (`Letter`, `GradePoint`, `IsPass`) VALUES
+('A+', 4.00, 1),
 ('A', 4.00, 1),
 ('B+', 3.50, 1),
 ('B', 3.00, 1),
 ('C+', 2.50, 1),
 ('C', 2.00, 1),
+('D+', 1.50, 1),
 ('D', 1.00, 1),
-('F', 0.00, 0);
+('E', 0.00, 0);
 
 -- --------------------------------------------------------
 --
