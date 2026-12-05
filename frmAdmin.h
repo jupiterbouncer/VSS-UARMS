@@ -1,5 +1,6 @@
 #pragma once
-
+#include "DBConnection.h"
+#include "frmCourses.h"
 namespace UARMS {
 
 	using namespace System;
@@ -8,6 +9,8 @@ namespace UARMS {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace MySql::Data::MySqlClient;
+	using namespace VSSUARMS;
 
 	/// <summary>
 	/// Summary for frmAdmin
@@ -61,6 +64,45 @@ namespace UARMS {
 	private: System::Windows::Forms::Label^ lblPageSubtitle;
 	private: System::Windows::Forms::Label^ lblUserName;
 	private: System::Windows::Forms::Label^ lblUserRole;
+	private: System::Windows::Forms::Panel^ pnlOverview;
+	private: System::Windows::Forms::Label^ lblOverviewSubtitle;
+	private: System::Windows::Forms::Label^ lblOverviewTitle;
+	private: System::Windows::Forms::Panel^ pnlStudentCount;
+	private: System::Windows::Forms::Label^ lblStudentCount;
+	private: System::Windows::Forms::Label^ lblStudentsTitle;
+	private: System::Windows::Forms::Panel^ pnlCourseCount;
+	private: System::Windows::Forms::Label^ lblCourseCount;
+
+
+	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::Panel^ pnlDepartmentCount;
+	private: System::Windows::Forms::Label^ lblDepartmentCount;
+
+
+
+
+
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Panel^ pnlFacultyCount;
+	private: System::Windows::Forms::Label^ lblFacultyCount;
+
+
+
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Button^ btnAddCourse;
+	private: System::Windows::Forms::Button^ btnAddDepartment;
+
+
+	private: System::Windows::Forms::Button^ btnAddFaculty;
+	private: System::Windows::Forms::Button^ btnAddStudent;
+
+
+	private: System::Windows::Forms::Label^ lblQuickActions;
+	private: System::Windows::Forms::DataGridView^ dgvStudentRecords;
+	private: System::Windows::Forms::Label^ lblStudentRecords;
+
+
+
 
 
 	protected:
@@ -83,6 +125,8 @@ namespace UARMS {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			this->Load += gcnew EventHandler(
+				this, &frmAdmin::frmAdmin_Load);
 			this->pnlSidebar = (gcnew System::Windows::Forms::Panel());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
 			this->btnCourses = (gcnew System::Windows::Forms::Button());
@@ -94,14 +138,51 @@ namespace UARMS {
 			this->lblBrand = (gcnew System::Windows::Forms::Label());
 			this->btnOverview = (gcnew System::Windows::Forms::Button());
 			this->pnlHeader = (gcnew System::Windows::Forms::Panel());
-			this->pnlContent = (gcnew System::Windows::Forms::Panel());
-			this->lblPageTitle = (gcnew System::Windows::Forms::Label());
-			this->lblPageSubtitle = (gcnew System::Windows::Forms::Label());
-			this->lblUserName = (gcnew System::Windows::Forms::Label());
 			this->lblUserRole = (gcnew System::Windows::Forms::Label());
+			this->lblUserName = (gcnew System::Windows::Forms::Label());
+			this->lblPageSubtitle = (gcnew System::Windows::Forms::Label());
+			this->lblPageTitle = (gcnew System::Windows::Forms::Label());
+			this->pnlContent = (gcnew System::Windows::Forms::Panel());
+			this->pnlOverview = (gcnew System::Windows::Forms::Panel());
+			this->lblOverviewTitle = (gcnew System::Windows::Forms::Label());
+			this->lblOverviewSubtitle = (gcnew System::Windows::Forms::Label());
+			this->pnlStudentCount = (gcnew System::Windows::Forms::Panel());
+			this->lblStudentsTitle = (gcnew System::Windows::Forms::Label());
+			this->lblStudentCount = (gcnew System::Windows::Forms::Label());
+			this->pnlFacultyCount = (gcnew System::Windows::Forms::Panel());
+			this->lblFacultyCount = (gcnew System::Windows::Forms::Label());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->pnlDepartmentCount = (gcnew System::Windows::Forms::Panel());
+			this->lblDepartmentCount = (gcnew System::Windows::Forms::Label());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->pnlCourseCount = (gcnew System::Windows::Forms::Panel());
+			this->lblCourseCount = (gcnew System::Windows::Forms::Label());
+			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->lblQuickActions = (gcnew System::Windows::Forms::Label());
+			this->btnAddStudent = (gcnew System::Windows::Forms::Button());
+			this->btnAddFaculty = (gcnew System::Windows::Forms::Button());
+			this->btnAddDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnAddCourse = (gcnew System::Windows::Forms::Button());
+			this->dgvStudentRecords = (gcnew System::Windows::Forms::DataGridView());
+			this->lblStudentRecords = (gcnew System::Windows::Forms::Label());
 			this->pnlSidebar->SuspendLayout();
 			this->pnlHeader->SuspendLayout();
+			this->pnlContent->SuspendLayout();
+			this->pnlOverview->SuspendLayout();
+			this->pnlStudentCount->SuspendLayout();
+			this->pnlFacultyCount->SuspendLayout();
+			this->pnlDepartmentCount->SuspendLayout();
+			this->pnlCourseCount->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvStudentRecords))->BeginInit();
 			this->SuspendLayout();
+			btnOverview->Click += gcnew EventHandler(
+				this, &frmAdmin::btnOverview_Click);
+
+			btnCourses->Click += gcnew EventHandler(
+				this, &frmAdmin::btnCourses_Click);
+
+			btnAddCourse->Click += gcnew EventHandler(
+				this, &frmAdmin::btnCourses_Click);
 			// 
 			// pnlSidebar
 			// 
@@ -287,40 +368,18 @@ namespace UARMS {
 			this->pnlHeader->Size = System::Drawing::Size(980, 75);
 			this->pnlHeader->TabIndex = 2;
 			// 
-			// pnlContent
+			// lblUserRole
 			// 
-			this->pnlContent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->pnlContent->Dock = System::Windows::Forms::DockStyle::Fill;
-			this->pnlContent->Location = System::Drawing::Point(220, 75);
-			this->pnlContent->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
-			this->pnlContent->Name = L"pnlContent";
-			this->pnlContent->Size = System::Drawing::Size(980, 675);
-			this->pnlContent->TabIndex = 3;
-			// 
-			// lblPageTitle
-			// 
-			this->lblPageTitle->AutoSize = true;
-			this->lblPageTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18));
-			this->lblPageTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
-				static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->lblPageTitle->Location = System::Drawing::Point(24, 5);
-			this->lblPageTitle->Name = L"lblPageTitle";
-			this->lblPageTitle->Size = System::Drawing::Size(140, 41);
-			this->lblPageTitle->TabIndex = 0;
-			this->lblPageTitle->Text = L"Overview";
-			// 
-			// lblPageSubtitle
-			// 
-			this->lblPageSubtitle->AutoSize = true;
-			this->lblPageSubtitle->BackColor = System::Drawing::Color::Transparent;
-			this->lblPageSubtitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
-			this->lblPageSubtitle->ForeColor = System::Drawing::Color::DimGray;
-			this->lblPageSubtitle->Location = System::Drawing::Point(26, 44);
-			this->lblPageSubtitle->Name = L"lblPageSubtitle";
-			this->lblPageSubtitle->Size = System::Drawing::Size(175, 20);
-			this->lblPageSubtitle->TabIndex = 1;
-			this->lblPageSubtitle->Text = L"University Administration";
+			this->lblUserRole->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->lblUserRole->BackColor = System::Drawing::Color::Transparent;
+			this->lblUserRole->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
+			this->lblUserRole->ForeColor = System::Drawing::Color::DimGray;
+			this->lblUserRole->Location = System::Drawing::Point(739, 39);
+			this->lblUserRole->Name = L"lblUserRole";
+			this->lblUserRole->Size = System::Drawing::Size(200, 23);
+			this->lblUserRole->TabIndex = 3;
+			this->lblUserRole->Text = L"Admin account";
+			this->lblUserRole->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			// 
 			// lblUserName
 			// 
@@ -336,18 +395,326 @@ namespace UARMS {
 			this->lblUserName->Text = L"Administrator";
 			this->lblUserName->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
 			// 
-			// lblUserRole
+			// lblPageSubtitle
 			// 
-			this->lblUserRole->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
-			this->lblUserRole->BackColor = System::Drawing::Color::Transparent;
-			this->lblUserRole->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
-			this->lblUserRole->ForeColor = System::Drawing::Color::DimGray;
-			this->lblUserRole->Location = System::Drawing::Point(739, 39);
-			this->lblUserRole->Name = L"lblUserRole";
-			this->lblUserRole->Size = System::Drawing::Size(200, 23);
-			this->lblUserRole->TabIndex = 3;
-			this->lblUserRole->Text = L"Admin account";
-			this->lblUserRole->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
+			this->lblPageSubtitle->AutoSize = true;
+			this->lblPageSubtitle->BackColor = System::Drawing::Color::Transparent;
+			this->lblPageSubtitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9));
+			this->lblPageSubtitle->ForeColor = System::Drawing::Color::DimGray;
+			this->lblPageSubtitle->Location = System::Drawing::Point(26, 44);
+			this->lblPageSubtitle->Name = L"lblPageSubtitle";
+			this->lblPageSubtitle->Size = System::Drawing::Size(175, 20);
+			this->lblPageSubtitle->TabIndex = 1;
+			this->lblPageSubtitle->Text = L"University Administration";
+			// 
+			// lblPageTitle
+			// 
+			this->lblPageTitle->AutoSize = true;
+			this->lblPageTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18));
+			this->lblPageTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblPageTitle->Location = System::Drawing::Point(24, 5);
+			this->lblPageTitle->Name = L"lblPageTitle";
+			this->lblPageTitle->Size = System::Drawing::Size(140, 41);
+			this->lblPageTitle->TabIndex = 0;
+			this->lblPageTitle->Text = L"Overview";
+			// 
+			// pnlContent
+			// 
+			this->pnlContent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->pnlContent->Controls->Add(this->pnlOverview);
+			this->pnlContent->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pnlContent->Location = System::Drawing::Point(220, 75);
+			this->pnlContent->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
+			this->pnlContent->Name = L"pnlContent";
+			this->pnlContent->Size = System::Drawing::Size(980, 675);
+			this->pnlContent->TabIndex = 3;
+			// 
+			// pnlOverview
+			// 
+			this->pnlOverview->AutoScroll = true;
+			this->pnlOverview->Controls->Add(this->lblStudentRecords);
+			this->pnlOverview->Controls->Add(this->dgvStudentRecords);
+			this->pnlOverview->Controls->Add(this->btnAddCourse);
+			this->pnlOverview->Controls->Add(this->btnAddDepartment);
+			this->pnlOverview->Controls->Add(this->btnAddFaculty);
+			this->pnlOverview->Controls->Add(this->btnAddStudent);
+			this->pnlOverview->Controls->Add(this->lblQuickActions);
+			this->pnlOverview->Controls->Add(this->pnlCourseCount);
+			this->pnlOverview->Controls->Add(this->pnlDepartmentCount);
+			this->pnlOverview->Controls->Add(this->pnlFacultyCount);
+			this->pnlOverview->Controls->Add(this->pnlStudentCount);
+			this->pnlOverview->Controls->Add(this->lblOverviewSubtitle);
+			this->pnlOverview->Controls->Add(this->lblOverviewTitle);
+			this->pnlOverview->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->pnlOverview->Location = System::Drawing::Point(0, 0);
+			this->pnlOverview->Name = L"pnlOverview";
+			this->pnlOverview->Size = System::Drawing::Size(980, 675);
+			this->pnlOverview->TabIndex = 0;
+			// 
+			// lblOverviewTitle
+			// 
+			this->lblOverviewTitle->AutoSize = true;
+			this->lblOverviewTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18));
+			this->lblOverviewTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblOverviewTitle->Location = System::Drawing::Point(24, 15);
+			this->lblOverviewTitle->Name = L"lblOverviewTitle";
+			this->lblOverviewTitle->Size = System::Drawing::Size(273, 41);
+			this->lblOverviewTitle->TabIndex = 15;
+			this->lblOverviewTitle->Text = L"University overview";
+			// 
+			// lblOverviewSubtitle
+			// 
+			this->lblOverviewSubtitle->AutoSize = true;
+			this->lblOverviewSubtitle->ForeColor = System::Drawing::Color::DimGray;
+			this->lblOverviewSubtitle->Location = System::Drawing::Point(26, 58);
+			this->lblOverviewSubtitle->Name = L"lblOverviewSubtitle";
+			this->lblOverviewSubtitle->Size = System::Drawing::Size(286, 23);
+			this->lblOverviewSubtitle->TabIndex = 16;
+			this->lblOverviewSubtitle->Text = L"Academic records and management";
+			// 
+			// pnlStudentCount
+			// 
+			this->pnlStudentCount->BackColor = System::Drawing::Color::White;
+			this->pnlStudentCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pnlStudentCount->Controls->Add(this->lblStudentCount);
+			this->pnlStudentCount->Controls->Add(this->lblStudentsTitle);
+			this->pnlStudentCount->Location = System::Drawing::Point(24, 100);
+			this->pnlStudentCount->Name = L"pnlStudentCount";
+			this->pnlStudentCount->Size = System::Drawing::Size(170, 115);
+			this->pnlStudentCount->TabIndex = 17;
+			// 
+			// lblStudentsTitle
+			// 
+			this->lblStudentsTitle->AutoSize = true;
+			this->lblStudentsTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblStudentsTitle->Location = System::Drawing::Point(12, 12);
+			this->lblStudentsTitle->Name = L"lblStudentsTitle";
+			this->lblStudentsTitle->Size = System::Drawing::Size(116, 23);
+			this->lblStudentsTitle->TabIndex = 0;
+			this->lblStudentsTitle->Text = L"Total students";
+			// 
+			// lblStudentCount
+			// 
+			this->lblStudentCount->AutoSize = true;
+			this->lblStudentCount->Font = (gcnew System::Drawing::Font(L"Segoe UI", 28));
+			this->lblStudentCount->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblStudentCount->Location = System::Drawing::Point(12, 43);
+			this->lblStudentCount->Name = L"lblStudentCount";
+			this->lblStudentCount->Size = System::Drawing::Size(52, 62);
+			this->lblStudentCount->TabIndex = 1;
+			this->lblStudentCount->Text = L"0";
+			// 
+			// pnlFacultyCount
+			// 
+			this->pnlFacultyCount->BackColor = System::Drawing::Color::White;
+			this->pnlFacultyCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pnlFacultyCount->Controls->Add(this->lblFacultyCount);
+			this->pnlFacultyCount->Controls->Add(this->label2);
+			this->pnlFacultyCount->Location = System::Drawing::Point(210, 100);
+			this->pnlFacultyCount->Name = L"pnlFacultyCount";
+			this->pnlFacultyCount->Size = System::Drawing::Size(170, 115);
+			this->pnlFacultyCount->TabIndex = 18;
+			// 
+			// lblFacultyCount
+			// 
+			this->lblFacultyCount->AutoSize = true;
+			this->lblFacultyCount->Font = (gcnew System::Drawing::Font(L"Segoe UI", 28));
+			this->lblFacultyCount->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblFacultyCount->Location = System::Drawing::Point(12, 43);
+			this->lblFacultyCount->Name = L"lblFacultyCount";
+			this->lblFacultyCount->Size = System::Drawing::Size(52, 62);
+			this->lblFacultyCount->TabIndex = 1;
+			this->lblFacultyCount->Text = L"0";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->label2->Location = System::Drawing::Point(12, 12);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(101, 23);
+			this->label2->TabIndex = 0;
+			this->label2->Text = L"Total faculty";
+			// 
+			// pnlDepartmentCount
+			// 
+			this->pnlDepartmentCount->BackColor = System::Drawing::Color::White;
+			this->pnlDepartmentCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pnlDepartmentCount->Controls->Add(this->lblDepartmentCount);
+			this->pnlDepartmentCount->Controls->Add(this->label4);
+			this->pnlDepartmentCount->Location = System::Drawing::Point(396, 100);
+			this->pnlDepartmentCount->Name = L"pnlDepartmentCount";
+			this->pnlDepartmentCount->Size = System::Drawing::Size(170, 115);
+			this->pnlDepartmentCount->TabIndex = 19;
+			// 
+			// lblDepartmentCount
+			// 
+			this->lblDepartmentCount->AutoSize = true;
+			this->lblDepartmentCount->Font = (gcnew System::Drawing::Font(L"Segoe UI", 28));
+			this->lblDepartmentCount->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblDepartmentCount->Location = System::Drawing::Point(12, 43);
+			this->lblDepartmentCount->Name = L"lblDepartmentCount";
+			this->lblDepartmentCount->Size = System::Drawing::Size(52, 62);
+			this->lblDepartmentCount->TabIndex = 1;
+			this->lblDepartmentCount->Text = L"0";
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->label4->Location = System::Drawing::Point(12, 12);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(109, 23);
+			this->label4->TabIndex = 0;
+			this->label4->Text = L"Departments";
+			// 
+			// pnlCourseCount
+			// 
+			this->pnlCourseCount->BackColor = System::Drawing::Color::White;
+			this->pnlCourseCount->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pnlCourseCount->Controls->Add(this->lblCourseCount);
+			this->pnlCourseCount->Controls->Add(this->label8);
+			this->pnlCourseCount->Location = System::Drawing::Point(582, 100);
+			this->pnlCourseCount->Name = L"pnlCourseCount";
+			this->pnlCourseCount->Size = System::Drawing::Size(170, 115);
+			this->pnlCourseCount->TabIndex = 20;
+			// 
+			// lblCourseCount
+			// 
+			this->lblCourseCount->AutoSize = true;
+			this->lblCourseCount->Font = (gcnew System::Drawing::Font(L"Segoe UI", 28));
+			this->lblCourseCount->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblCourseCount->Location = System::Drawing::Point(12, 43);
+			this->lblCourseCount->Name = L"lblCourseCount";
+			this->lblCourseCount->Size = System::Drawing::Size(52, 62);
+			this->lblCourseCount->TabIndex = 1;
+			this->lblCourseCount->Text = L"0";
+			// 
+			// label8
+			// 
+			this->label8->AutoSize = true;
+			this->label8->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->label8->Location = System::Drawing::Point(12, 12);
+			this->label8->Name = L"label8";
+			this->label8->Size = System::Drawing::Size(70, 23);
+			this->label8->TabIndex = 0;
+			this->label8->Text = L"Courses";
+			// 
+			// lblQuickActions
+			// 
+			this->lblQuickActions->AutoSize = true;
+			this->lblQuickActions->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14));
+			this->lblQuickActions->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblQuickActions->Location = System::Drawing::Point(24, 235);
+			this->lblQuickActions->Name = L"lblQuickActions";
+			this->lblQuickActions->Size = System::Drawing::Size(160, 32);
+			this->lblQuickActions->TabIndex = 2;
+			this->lblQuickActions->Text = L"Quick Actions";
+			// 
+			// btnAddStudent
+			// 
+			this->btnAddStudent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAddStudent->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAddStudent->FlatAppearance->BorderSize = 0;
+			this->btnAddStudent->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAddStudent->ForeColor = System::Drawing::Color::White;
+			this->btnAddStudent->Location = System::Drawing::Point(24, 275);
+			this->btnAddStudent->Name = L"btnAddStudent";
+			this->btnAddStudent->Size = System::Drawing::Size(170, 42);
+			this->btnAddStudent->TabIndex = 21;
+			this->btnAddStudent->Text = L"Add student";
+			this->btnAddStudent->UseVisualStyleBackColor = false;
+			// 
+			// btnAddFaculty
+			// 
+			this->btnAddFaculty->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAddFaculty->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAddFaculty->FlatAppearance->BorderSize = 0;
+			this->btnAddFaculty->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAddFaculty->ForeColor = System::Drawing::Color::White;
+			this->btnAddFaculty->Location = System::Drawing::Point(210, 275);
+			this->btnAddFaculty->Name = L"btnAddFaculty";
+			this->btnAddFaculty->Size = System::Drawing::Size(170, 42);
+			this->btnAddFaculty->TabIndex = 22;
+			this->btnAddFaculty->Text = L"Add faculty";
+			this->btnAddFaculty->UseVisualStyleBackColor = false;
+			// 
+			// btnAddDepartment
+			// 
+			this->btnAddDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAddDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAddDepartment->FlatAppearance->BorderSize = 0;
+			this->btnAddDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAddDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnAddDepartment->Location = System::Drawing::Point(396, 275);
+			this->btnAddDepartment->Name = L"btnAddDepartment";
+			this->btnAddDepartment->Size = System::Drawing::Size(170, 42);
+			this->btnAddDepartment->TabIndex = 23;
+			this->btnAddDepartment->Text = L"Add department";
+			this->btnAddDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnAddCourse
+			// 
+			this->btnAddCourse->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAddCourse->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAddCourse->FlatAppearance->BorderSize = 0;
+			this->btnAddCourse->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAddCourse->ForeColor = System::Drawing::Color::White;
+			this->btnAddCourse->Location = System::Drawing::Point(582, 275);
+			this->btnAddCourse->Name = L"btnAddCourse";
+			this->btnAddCourse->Size = System::Drawing::Size(170, 42);
+			this->btnAddCourse->TabIndex = 24;
+			this->btnAddCourse->Text = L"Add course";
+			this->btnAddCourse->UseVisualStyleBackColor = false;
+			// 
+			// dgvStudentRecords
+			// 
+			this->dgvStudentRecords->AllowUserToAddRows = false;
+			this->dgvStudentRecords->AllowUserToDeleteRows = false;
+			this->dgvStudentRecords->AllowUserToResizeRows = false;
+			this->dgvStudentRecords->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->dgvStudentRecords->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->dgvStudentRecords->BackgroundColor = System::Drawing::Color::White;
+			this->dgvStudentRecords->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvStudentRecords->Location = System::Drawing::Point(24, 380);
+			this->dgvStudentRecords->MultiSelect = false;
+			this->dgvStudentRecords->Name = L"dgvStudentRecords";
+			this->dgvStudentRecords->ReadOnly = true;
+			this->dgvStudentRecords->RowHeadersWidth = 51;
+			this->dgvStudentRecords->RowTemplate->Height = 24;
+			this->dgvStudentRecords->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvStudentRecords->Size = System::Drawing::Size(900, 250);
+			this->dgvStudentRecords->TabIndex = 25;
+			// 
+			// lblStudentRecords
+			// 
+			this->lblStudentRecords->AutoSize = true;
+			this->lblStudentRecords->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14));
+			this->lblStudentRecords->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+				static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->lblStudentRecords->Location = System::Drawing::Point(24, 340);
+			this->lblStudentRecords->Name = L"lblStudentRecords";
+			this->lblStudentRecords->Size = System::Drawing::Size(182, 32);
+			this->lblStudentRecords->TabIndex = 2;
+			this->lblStudentRecords->Text = L"Student records";
 			// 
 			// frmAdmin
 			// 
@@ -369,9 +736,120 @@ namespace UARMS {
 			this->pnlSidebar->PerformLayout();
 			this->pnlHeader->ResumeLayout(false);
 			this->pnlHeader->PerformLayout();
+			this->pnlContent->ResumeLayout(false);
+			this->pnlOverview->ResumeLayout(false);
+			this->pnlOverview->PerformLayout();
+			this->pnlStudentCount->ResumeLayout(false);
+			this->pnlStudentCount->PerformLayout();
+			this->pnlFacultyCount->ResumeLayout(false);
+			this->pnlFacultyCount->PerformLayout();
+			this->pnlDepartmentCount->ResumeLayout(false);
+			this->pnlDepartmentCount->PerformLayout();
+			this->pnlCourseCount->ResumeLayout(false);
+			this->pnlCourseCount->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvStudentRecords))->EndInit();
 			this->ResumeLayout(false);
 
 		}
 #pragma endregion
+		private:
+			Form^ activeForm;
+
+			void OpenForm(Form^ childForm)
+			{
+				if (activeForm != nullptr)
+					activeForm->Close();
+
+				pnlOverview->Hide();
+
+				activeForm = childForm;
+				childForm->TopLevel = false;
+				childForm->FormBorderStyle = FormBorderStyle::None;
+				childForm->Dock = DockStyle::Fill;
+
+				pnlContent->Controls->Add(childForm);
+				childForm->BringToFront();
+				childForm->Show();
+			}
+
+			void SetActiveButton(Button^ selected)
+			{
+				btnOverview->BackColor = Color::FromArgb(101, 29, 50);
+				btnDepartments->BackColor = Color::FromArgb(101, 29, 50);
+				btnProgrammes->BackColor = Color::FromArgb(101, 29, 50);
+				btnStudents->BackColor = Color::FromArgb(101, 29, 50);
+				btnFaculty->BackColor = Color::FromArgb(101, 29, 50);
+				btnCourses->BackColor = Color::FromArgb(101, 29, 50);
+
+				selected->BackColor = Color::FromArgb(133, 57, 78);
+			}
+
+			System::Void btnCourses_Click(Object^ sender, EventArgs^ e)
+			{
+				SetActiveButton(btnCourses);
+				lblPageTitle->Text = "Courses";
+
+				OpenForm(gcnew frmCourses());
+			}
+
+			System::Void btnOverview_Click(Object^ sender, EventArgs^ e)
+			{
+				if (activeForm != nullptr)
+				{
+					activeForm->Close();
+					activeForm = nullptr;
+				}
+
+				SetActiveButton(btnOverview);
+				lblPageTitle->Text = "Overview";
+
+				pnlOverview->Show();
+				pnlOverview->BringToFront();
+
+				LoadOverview();
+			}
+			String^ GetCount(String^ query)
+			{
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					conn->Open();
+
+					MySqlCommand^ cmd = gcnew MySqlCommand(query, conn);
+					return Convert::ToString(cmd->ExecuteScalar());
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+
+			void LoadOverview()
+			{
+				try
+				{
+					lblStudentCount->Text =
+						GetCount("SELECT COUNT(*) FROM Students");
+
+					lblFacultyCount->Text =
+						GetCount("SELECT COUNT(*) FROM Faculty");
+
+					lblDepartmentCount->Text =
+						GetCount("SELECT COUNT(*) FROM Departments");
+
+					lblCourseCount->Text =
+						GetCount("SELECT COUNT(*) FROM Courses");
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+			}
+
+			System::Void frmAdmin_Load(Object^ sender, EventArgs^ e)
+			{
+				LoadOverview();
+			}
 	};
 }
