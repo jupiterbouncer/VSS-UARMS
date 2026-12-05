@@ -290,7 +290,8 @@ GROUP BY `PersonID`, `StudentID`, `AcademicYear`, `Semester`;
 --
 CREATE SQL SECURITY INVOKER VIEW `vw_passed_courses` AS
 SELECT `PersonID`, `CourseID`, MAX(`Credits`) AS `EarnedCredits`
-FROM `vw_transcript` WHERE `IsPass` = 1
+FROM `vw_transcript`
+WHERE `IsPass` = 1 AND `GradePoint` >= 1.50
 GROUP BY `PersonID`, `CourseID`;
 
 --
