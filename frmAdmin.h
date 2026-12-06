@@ -1,6 +1,9 @@
 #pragma once
 #include "DBConnection.h"
 #include "frmCourses.h"
+#include "UserSession.h"
+#include "frmAccounts.h"
+
 namespace UARMS {
 
 	using namespace System;
@@ -17,6 +20,9 @@ namespace UARMS {
 	/// </summary>
 	public ref class frmAdmin : public System::Windows::Forms::Form
 	{
+	private:
+		UserSession^ session;
+
 	public:
 		frmAdmin(void)
 		{
@@ -35,6 +41,7 @@ namespace UARMS {
 			pnlPeople->Hide();
 			this->Load += gcnew EventHandler(this, &frmAdmin::frmAdmin_Load);
 			btnOverview->Click += gcnew EventHandler(this, &frmAdmin::btnOverview_Click);
+			btnLogout->Click += gcnew EventHandler(this, &frmAdmin::btnLogout_Click);
 			btnCourses->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
 			btnAddCourse->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
 			btnDepartments->Click += gcnew EventHandler(
@@ -76,6 +83,12 @@ namespace UARMS {
 			pnlProgrammes->Hide();
 			pnlOverview->BringToFront();
 
+		}
+
+		frmAdmin(UserSession^ session) : frmAdmin()
+		{
+			this->session = session;
+			lblUserName->Text = session->FullName;
 		}
 
 	protected:
@@ -149,6 +162,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 	private: System::Windows::Forms::TextBox^ txtFindDepartment;
 	private: System::Windows::Forms::Button^ btnFindDepartment;
 	private: System::Windows::Forms::DataGridView^ dgvDepartments;
+private: System::Windows::Forms::Button^ btnAccounts;
 
 
 	protected:
@@ -223,6 +237,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblStudentsTitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewTitle = (gcnew System::Windows::Forms::Label());
+			this->btnAccounts = (gcnew System::Windows::Forms::Button());
 			this->pnlSidebar->SuspendLayout();
 			this->pnlHeader->SuspendLayout();
 			this->pnlContent->SuspendLayout();
@@ -240,6 +255,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			// 
 			this->pnlSidebar->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->pnlSidebar->Controls->Add(this->btnAccounts);
 			this->pnlSidebar->Controls->Add(this->btnLogout);
 			this->pnlSidebar->Controls->Add(this->btnCourses);
 			this->pnlSidebar->Controls->Add(this->btnFaculty);
@@ -947,6 +963,25 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblOverviewTitle->Size = System::Drawing::Size(221, 32);
 			this->lblOverviewTitle->TabIndex = 15;
 			this->lblOverviewTitle->Text = L"University overview";
+			// 
+			// btnAccounts
+			// 
+			this->btnAccounts->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAccounts->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAccounts->FlatAppearance->BorderSize = 0;
+			this->btnAccounts->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAccounts->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
+			this->btnAccounts->ForeColor = System::Drawing::Color::White;
+			this->btnAccounts->Location = System::Drawing::Point(12, 403);
+			this->btnAccounts->Name = L"btnAccounts";
+			this->btnAccounts->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
+			this->btnAccounts->Size = System::Drawing::Size(196, 42);
+			this->btnAccounts->TabIndex = 15;
+			this->btnAccounts->Text = L"Accounts";
+			this->btnAccounts->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
+			this->btnAccounts->UseVisualStyleBackColor = false;
+			this->btnAccounts->Click += gcnew System::EventHandler(this, &frmAdmin::btnAccounts_Click);
 			// 
 			// frmAdmin
 			// 
@@ -2263,5 +2298,22 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			{
 				LoadOverview();
 			}
-	};
+	private: System::Void btnAccounts_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (session == nullptr || session->Role != "Admin")
+			return;
+
+		VSSUARMS::frmAccounts^ frmAccount =
+			gcnew VSSUARMS::frmAccounts(session);
+
+		try {
+			frmAccount->ShowDialog(this);
+		}
+		finally {
+			delete frmAccount;
+		}
+	}
+		   private: System::Void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
+			   this->Close();
+		   }
+};
 }

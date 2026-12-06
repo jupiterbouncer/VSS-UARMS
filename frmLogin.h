@@ -341,7 +341,7 @@ namespace VSSUARMS {
 			}
 		}
 		else if (session->Role == "Admin") {
-			UARMS::frmAdmin^ adminForm = gcnew UARMS::frmAdmin();
+			UARMS::frmAdmin^ adminForm = gcnew UARMS::frmAdmin(session);
 			this->Hide();
 
 			try {

@@ -172,10 +172,18 @@
     <ClInclude Include="frmFacultyDashboard.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmAccounts.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="Classes\Person.h" />
+    <ClInclude Include="Classes\Student.h" />
+    <ClInclude Include="Classes\Faculty.h" />
+    <ClInclude Include="Classes\Admin.h" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.h</DependentUpon>
+      <LogicalName>UARMS.frmAdmin.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="frmEnrollment.resx">
       <DependentUpon>frmEnrollment.h</DependentUpon>
@@ -197,7 +205,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="frmAdmin.cpp" />
-    <ClCompile Include="frmStudentDashboard.cpp" />
     <ClCompile Include="VSSUARMS.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
