@@ -1,6 +1,6 @@
 # VSS-UARMS
 
-University Academic Record Management System built as part of our CS313 (Intermediate Computer Programming) final project at Ashesi University.
+University Academic Record Management System built as part of our CS313 (Intermediate Computer Programming) final project.
 
 The application brings student records, course registration, grades and attendance into one system. Each user has access to a different portal based on their role.
 
@@ -23,9 +23,11 @@ The `Person` class serves as the base class for `Student`, `Faculty` and `Admin`
 
 ```
 VSS-UARMS/
-├── Classes/
+├── classes/
 ├── database/
 ├── assets/
+├── report/
+├── diagrams/
 ├── DBConnection.h
 ├── UserSession.h
 ├── frmLogin.h
