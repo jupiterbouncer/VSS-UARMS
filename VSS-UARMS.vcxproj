@@ -183,6 +183,7 @@
   <ItemGroup>
     <EmbeddedResource Include="frmAccounts.resx">
       <DependentUpon>frmAccounts.h</DependentUpon>
+      <LogicalName>VSSUARMS.frmAccounts.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.h</DependentUpon>

@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="1" name="Class diagram">
+    <mxGraphModel dx="892" dy="627" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="label1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=23;fontStyle=1;fontColor=#292447;" value="UARMS class diagram" vertex="1">
+          <mxGeometry height="32" width="1130" x="35" y="17" as="geometry" />
+        </mxCell>
+        <mxCell id="person" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=50;horizontal=1;fillColor=light-dark(#EEEDF0,#651D32);swimlaneFillColor=#FFFFFF;strokeColor=light-dark(#D4A855,#D4A855);fontColor=#292447;fontSize=16;collapsible=0;rounded=0;" value="&amp;lt;abstract&amp;gt;&lt;br&gt;Person" vertex="1">
+          <mxGeometry height="232" width="330" x="420" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="person-attrs" parent="person" style="text;html=1;strokeColor=none;fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="# id : int&lt;br&gt;# name : String^&lt;br&gt;# dob : DateTime&lt;br&gt;# contact : String^&lt;br&gt;# email : String^" vertex="1">
+          <mxGeometry height="124" width="330" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="person-ops" parent="person" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="+ Id, Name, Dob, Contact, Email {property}&lt;br&gt;+ GetDetails() : String^" vertex="1">
+          <mxGeometry height="58" width="330" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="faculty" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=34;horizontal=1;fillColor=light-dark(#EEEDF0,#651D32);swimlaneFillColor=#FFFFFF;strokeColor=light-dark(#D4A855,#D4A855);fontColor=#292447;fontSize=16;collapsible=0;rounded=0;" value="Faculty" vertex="1">
+          <mxGeometry height="172" width="330" x="55" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="faculty-attrs" parent="faculty" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="- staffId : String^&lt;br&gt;- rank : String^&lt;br&gt;- departmentId : int" vertex="1">
+          <mxGeometry height="80" width="330" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="faculty-ops" parent="faculty" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="+ StaffId, Rank, DepartmentId {property}&lt;br&gt;+ GetDetails() : String^ {override}" vertex="1">
+          <mxGeometry height="58" width="330" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=34;horizontal=1;fillColor=light-dark(#EEEDF0,#651D32);swimlaneFillColor=#FFFFFF;strokeColor=light-dark(#D4A855,#D4A855);fontColor=#292447;fontSize=16;collapsible=0;rounded=0;" value="Admin" vertex="1">
+          <mxGeometry height="150" width="300" x="435" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-attrs" parent="admin" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="- staffId : String^&lt;br&gt;- role : String^" vertex="1">
+          <mxGeometry height="58" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="admin-ops" parent="admin" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="+ StaffId, Role {property}&lt;br&gt;+ GetDetails() : String^ {override}" vertex="1">
+          <mxGeometry height="58" width="300" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="student" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=34;horizontal=1;fillColor=light-dark(#EEEDF0,#651D32);swimlaneFillColor=#FFFFFF;strokeColor=light-dark(#D4A855,#D4A855);fontColor=#292447;fontSize=16;collapsible=0;rounded=0;" value="Student" vertex="1">
+          <mxGeometry height="172" width="355" x="790" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="student-attrs" parent="student" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="- studentId : String^&lt;br&gt;- yearGroup : int&lt;br&gt;- programmeId : int" vertex="1">
+          <mxGeometry height="80" width="355" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="student-ops" parent="student" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="+ StudentId, YearGroup, ProgrammeId {property}&lt;br&gt;+ GetDetails() : String^ {override}" vertex="1">
+          <mxGeometry height="58" width="355" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="session" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=34;horizontal=1;fillColor=light-dark(#EEEDF0,#651D32);swimlaneFillColor=#FFFFFF;strokeColor=light-dark(#D4A855,#D4A855);fontColor=#292447;fontSize=16;collapsible=0;rounded=0;" value="UserSession" vertex="1">
+          <mxGeometry height="194" width="315" x="830" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="session-attrs" parent="session" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="- person : Person^&lt;br&gt;- role : String^" vertex="1">
+          <mxGeometry height="58" width="315" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="session-ops" parent="session" style="text;html=1;strokeColor=light-dark(#D4A855,#D4A855);fillColor=light-dark(#EEEDF0,#651D32);align=left;verticalAlign=top;spacingLeft=9;spacingTop=6;fontSize=14;fontColor=#292447;whiteSpace=wrap;" value="+ PersonID : int {read-only}&lt;br&gt;+ FullName : String^ {read-only}&lt;br&gt;+ Role : String^ {read-only}&lt;br&gt;+ GetDetails() : String^" vertex="1">
+          <mxGeometry height="102" width="315" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="faculty" style="html=1;rounded=0;strokeColor=light-dark(#D4A855,#D4A855);strokeWidth=1.4;endArrow=block;endFill=0;endSize=13;exitX=0.5;exitY=0.0;entryX=0.25;entryY=1.0;exitPerimeter=0;entryPerimeter=0;" target="person" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="410" />
+              <mxPoint x="502.5" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="admin" style="html=1;rounded=0;strokeColor=light-dark(#D4A855,#D4A855);strokeWidth=1.4;endArrow=block;endFill=0;endSize=13;exitX=0.5;exitY=0.0;entryX=0.5;entryY=1.0;exitPerimeter=0;entryPerimeter=0;" target="person" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="585" y="410" />
+              <mxPoint x="585" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="student" style="html=1;rounded=0;strokeColor=light-dark(#D4A855,#D4A855);strokeWidth=1.4;endArrow=block;endFill=0;endSize=13;exitX=0.5;exitY=0.0;entryX=0.75;entryY=1.0;exitPerimeter=0;entryPerimeter=0;" target="person" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="967.5" y="410" />
+              <mxPoint x="667.5" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontStyle=0;fontColor=#292447;" value="1" vertex="1">
+          <mxGeometry height="17" width="45" x="756" y="208.5" as="geometry" />
+        </mxCell>
+        <mxCell id="JLAZ-ssWht8z5fwcy92x-2" edge="1" parent="1" source="session" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.58;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;strokeColor=light-dark(#D4A855,#D4A855);" target="person-attrs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

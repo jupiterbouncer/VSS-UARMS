@@ -56,6 +56,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmAccounts.resx">
+      <Filter>Resource Files</Filter>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAdmin.resx">
       <Filter>Resource Files</Filter>
     </EmbeddedResource>
