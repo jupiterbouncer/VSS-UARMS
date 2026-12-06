@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 #include "DBConnection.h"
 #include "UserSession.h"
 
@@ -70,7 +70,6 @@ namespace VSSUARMS {
     private: System::Windows::Forms::Label^ lblAttendanceDesc;
     private: System::Windows::Forms::Label^ lblAttendanceValue;
 
-
     private: System::Windows::Forms::Label^ lblAttendanceTitle;
     private: System::Windows::Forms::DataGridView^ dgvCurrentCourses;
 
@@ -99,18 +98,13 @@ namespace VSSUARMS {
     private: System::Windows::Forms::Label^ lblEnrollmentValue;
     private: System::Windows::Forms::Label^ lblEnrollmentTitle;
 
-
     private: System::Windows::Forms::Label^ lblProgrammeTitle;
     private: System::Windows::Forms::Label^ lblYearGroupValue;
     private: System::Windows::Forms::Label^ lblProgrammeValue;
     private: System::Windows::Forms::Label^ lblYearGroupTitle;
     private: System::Windows::Forms::Label^ lblDepartmentTitle;
 
-
-
-
-
-    private: System::Windows::Forms::Label^ label5;
+    private: System::Windows::Forms::Label^ lblDepartmentValue;
     private: System::Windows::Forms::Label^ lblContactValue;
     private: System::Windows::Forms::Label^ lblContactTitle;
     private: System::Windows::Forms::Panel^ pnlPersonalAccent;
@@ -128,14 +122,9 @@ private: System::Windows::Forms::Label^ lblEarnedCreditsDesc;
 private: System::Windows::Forms::Label^ lblEarnedCreditsValue;
 private: System::Windows::Forms::Label^ lblEarnedCreditsTitle;
 
-
-
-
 private: System::Windows::Forms::Panel^ pnlAttemptedCredits;
 private: System::Windows::Forms::Label^ lblAttemptedCreditsDesc;
 private: System::Windows::Forms::Label^ lblAttemptedCreditsValue;
-
-
 
 private: System::Windows::Forms::Label^ lblAttemptedCreditsTitle;
 
@@ -149,36 +138,24 @@ private: System::Windows::Forms::Panel^ pnlAttendance;
 private: System::Windows::Forms::DataGridView^ dgvAttendance;
 private: System::Windows::Forms::Label^ lblCourseAttendance;
 
-
 private: System::Windows::Forms::TableLayoutPanel^ tlpAttendanceSummary;
 private: System::Windows::Forms::Panel^ pnlClassesMissed;
 private: System::Windows::Forms::Label^ lblClassesMissedDesc;
 private: System::Windows::Forms::Label^ lblClassesMissedValue;
 private: System::Windows::Forms::Label^ lblClassesMissedTitle;
 
-
-
-
-
 private: System::Windows::Forms::Panel^ pnlClassesAttended;
 private: System::Windows::Forms::Label^ lblClassesAttendedDesc;
 private: System::Windows::Forms::Label^ lblClassesAttendedValue;
 private: System::Windows::Forms::Label^ lblClassesAttendedTitle;
-
-
-
 
 private: System::Windows::Forms::Panel^ pnlOverallAttendance;
 private: System::Windows::Forms::Label^ lblOverallAttendanceDesc;
 private: System::Windows::Forms::Label^ lblOverallAttendanceValue;
 private: System::Windows::Forms::Label^ lblOverallAttendanceTitle;
 
-
-
-
 private: System::Windows::Forms::Panel^ pnlAttendanceFilter;
 private: System::Windows::Forms::Button^ btnViewAttendance;
-
 
 private: System::Windows::Forms::ComboBox^ cmbAttendanceYear;
 private: System::Windows::Forms::ComboBox^ cmbAttendanceSemester;
@@ -190,8 +167,6 @@ private: System::Windows::Forms::Label^ lblTranscriptID;
 private: System::Windows::Forms::Label^ lblTranscriptProgramme;
 private: System::Windows::Forms::Label^ lblTranscriptName;
 
-
-
 private: System::Windows::Forms::Panel^ pnlTranscriptAccent;
 private: System::Windows::Forms::Label^ lblTranscriptNotice;
 private: System::Windows::Forms::TableLayoutPanel^ tlpTranscriptSummary;
@@ -200,14 +175,10 @@ private: System::Windows::Forms::Label^ lblTranscriptEarnedDesc;
 private: System::Windows::Forms::Label^ lblTranscriptEarnedValue;
 private: System::Windows::Forms::Label^ lblTranscriptEarnedTitle;
 
-
-
 private: System::Windows::Forms::Panel^ pnlTranscriptAttempted;
 private: System::Windows::Forms::Label^ lblTranscriptAttemptedDesc;
 private: System::Windows::Forms::Label^ lblTranscriptAttemptedValue;
 private: System::Windows::Forms::Label^ lblTranscriptAttemptedTitle;
-
-
 
 private: System::Windows::Forms::Panel^ pnlTranscriptCGPA;
 private: System::Windows::Forms::Label^ lblTranscriptCGPADesc;
@@ -217,62 +188,25 @@ private: System::Windows::Forms::DataGridView^ dgvTranscript;
 private: System::Windows::Forms::Label^ lblAcademicRecord;
 private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     protected:
 
     private:
         System::ComponentModel::Container^ components;
 
-
-
-
-
-
-
-
-
-
-
-
-
 #pragma region Windows Form Designer generated code
         void InitializeComponent(void) {
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle10 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle11 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle12 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle7 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle8 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle9 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle25 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle26 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle27 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle28 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle29 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle30 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle31 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle32 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle33 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle34 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle35 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle36 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
             System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmStudents::typeid));
             this->pnlSidebar = (gcnew System::Windows::Forms::Panel());
             this->btnLogout = (gcnew System::Windows::Forms::Button());
@@ -288,44 +222,6 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblAcademicPeriod = (gcnew System::Windows::Forms::Label());
             this->lblPageTitle = (gcnew System::Windows::Forms::Label());
             this->pnlContent = (gcnew System::Windows::Forms::Panel());
-            this->pnlGrades = (gcnew System::Windows::Forms::Panel());
-            this->pnlGradesFilter = (gcnew System::Windows::Forms::Panel());
-            this->btnViewGrades = (gcnew System::Windows::Forms::Button());
-            this->cmbGradeYear = (gcnew System::Windows::Forms::ComboBox());
-            this->cmbGradeSemester = (gcnew System::Windows::Forms::ComboBox());
-            this->lblGradeSemester = (gcnew System::Windows::Forms::Label());
-            this->lblGradeYear = (gcnew System::Windows::Forms::Label());
-            this->pnlBio = (gcnew System::Windows::Forms::Panel());
-            this->tlpProfileDetails = (gcnew System::Windows::Forms::TableLayoutPanel());
-            this->pnlAcademicInfo = (gcnew System::Windows::Forms::Panel());
-            this->pnlAcademicAccent = (gcnew System::Windows::Forms::Panel());
-            this->lblEnrollmentValue = (gcnew System::Windows::Forms::Label());
-            this->lblAcademicHeading = (gcnew System::Windows::Forms::Label());
-            this->lblEnrollmentTitle = (gcnew System::Windows::Forms::Label());
-            this->lblProgrammeTitle = (gcnew System::Windows::Forms::Label());
-            this->lblYearGroupValue = (gcnew System::Windows::Forms::Label());
-            this->lblProgrammeValue = (gcnew System::Windows::Forms::Label());
-            this->lblYearGroupTitle = (gcnew System::Windows::Forms::Label());
-            this->lblDepartmentTitle = (gcnew System::Windows::Forms::Label());
-            this->label5 = (gcnew System::Windows::Forms::Label());
-            this->pnlPersonalInfo = (gcnew System::Windows::Forms::Panel());
-            this->pnlPersonalAccent = (gcnew System::Windows::Forms::Panel());
-            this->lblContactValue = (gcnew System::Windows::Forms::Label());
-            this->lblContactTitle = (gcnew System::Windows::Forms::Label());
-            this->lblEmailValue = (gcnew System::Windows::Forms::Label());
-            this->lblEmailTitle = (gcnew System::Windows::Forms::Label());
-            this->lblDOBValue = (gcnew System::Windows::Forms::Label());
-            this->lblDOBTitle = (gcnew System::Windows::Forms::Label());
-            this->lblFullNameValue = (gcnew System::Windows::Forms::Label());
-            this->lblFullNameTitle = (gcnew System::Windows::Forms::Label());
-            this->lblPersonalHeading = (gcnew System::Windows::Forms::Label());
-            this->pnlProfileBanner = (gcnew System::Windows::Forms::Panel());
-            this->lblProfileStatus = (gcnew System::Windows::Forms::Label());
-            this->lblProfileID = (gcnew System::Windows::Forms::Label());
-            this->lblProfileProgramme = (gcnew System::Windows::Forms::Label());
-            this->lblProfileName = (gcnew System::Windows::Forms::Label());
-            this->picProfile = (gcnew System::Windows::Forms::PictureBox());
-            this->pnlProfileAccent = (gcnew System::Windows::Forms::Panel());
             this->pnlOverview = (gcnew System::Windows::Forms::Panel());
             this->dgvCurrentCourses = (gcnew System::Windows::Forms::DataGridView());
             this->lblCurrentCourses = (gcnew System::Windows::Forms::Label());
@@ -348,21 +244,29 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblWelcome = (gcnew System::Windows::Forms::Label());
             this->picStudent = (gcnew System::Windows::Forms::PictureBox());
             this->pnlWelcomeAccent = (gcnew System::Windows::Forms::Panel());
-            this->tlpGradesSummary = (gcnew System::Windows::Forms::TableLayoutPanel());
-            this->pnlEarnedCredits = (gcnew System::Windows::Forms::Panel());
-            this->lblEarnedCreditsDesc = (gcnew System::Windows::Forms::Label());
-            this->lblEarnedCreditsValue = (gcnew System::Windows::Forms::Label());
-            this->lblEarnedCreditsTitle = (gcnew System::Windows::Forms::Label());
-            this->pnlAttemptedCredits = (gcnew System::Windows::Forms::Panel());
-            this->lblAttemptedCreditsDesc = (gcnew System::Windows::Forms::Label());
-            this->lblAttemptedCreditsValue = (gcnew System::Windows::Forms::Label());
-            this->lblAttemptedCreditsTitle = (gcnew System::Windows::Forms::Label());
-            this->pnlSemesterGPA = (gcnew System::Windows::Forms::Panel());
-            this->lblSemesterGPADesc = (gcnew System::Windows::Forms::Label());
-            this->lblSemesterGPAValue = (gcnew System::Windows::Forms::Label());
-            this->lblSemesterGPATitle = (gcnew System::Windows::Forms::Label());
-            this->lblCourseResults = (gcnew System::Windows::Forms::Label());
-            this->dgvGrades = (gcnew System::Windows::Forms::DataGridView());
+            this->pnlTranscript = (gcnew System::Windows::Forms::Panel());
+            this->lblTranscriptDisclaimer = (gcnew System::Windows::Forms::Label());
+            this->dgvTranscript = (gcnew System::Windows::Forms::DataGridView());
+            this->lblAcademicRecord = (gcnew System::Windows::Forms::Label());
+            this->tlpTranscriptSummary = (gcnew System::Windows::Forms::TableLayoutPanel());
+            this->pnlTranscriptEarned = (gcnew System::Windows::Forms::Panel());
+            this->lblTranscriptEarnedDesc = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptEarnedValue = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptEarnedTitle = (gcnew System::Windows::Forms::Label());
+            this->pnlTranscriptAttempted = (gcnew System::Windows::Forms::Panel());
+            this->lblTranscriptAttemptedDesc = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptAttemptedValue = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptAttemptedTitle = (gcnew System::Windows::Forms::Label());
+            this->pnlTranscriptCGPA = (gcnew System::Windows::Forms::Panel());
+            this->lblTranscriptCGPADesc = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptCGPAValue = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptCGPATitle = (gcnew System::Windows::Forms::Label());
+            this->pnlTranscriptInfo = (gcnew System::Windows::Forms::Panel());
+            this->lblTranscriptNotice = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptID = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptProgramme = (gcnew System::Windows::Forms::Label());
+            this->lblTranscriptName = (gcnew System::Windows::Forms::Label());
+            this->pnlTranscriptAccent = (gcnew System::Windows::Forms::Panel());
             this->pnlAttendance = (gcnew System::Windows::Forms::Panel());
             this->dgvAttendance = (gcnew System::Windows::Forms::DataGridView());
             this->lblCourseAttendance = (gcnew System::Windows::Forms::Label());
@@ -385,40 +289,62 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->cmbAttendanceSemester = (gcnew System::Windows::Forms::ComboBox());
             this->lblAttendanceSemester = (gcnew System::Windows::Forms::Label());
             this->lblAttendanceYear = (gcnew System::Windows::Forms::Label());
-            this->pnlTranscript = (gcnew System::Windows::Forms::Panel());
-            this->pnlTranscriptInfo = (gcnew System::Windows::Forms::Panel());
-            this->pnlTranscriptAccent = (gcnew System::Windows::Forms::Panel());
-            this->lblTranscriptName = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptProgramme = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptID = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptNotice = (gcnew System::Windows::Forms::Label());
-            this->tlpTranscriptSummary = (gcnew System::Windows::Forms::TableLayoutPanel());
-            this->pnlTranscriptEarned = (gcnew System::Windows::Forms::Panel());
-            this->lblTranscriptEarnedDesc = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptEarnedValue = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptEarnedTitle = (gcnew System::Windows::Forms::Label());
-            this->pnlTranscriptAttempted = (gcnew System::Windows::Forms::Panel());
-            this->lblTranscriptAttemptedDesc = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptAttemptedValue = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptAttemptedTitle = (gcnew System::Windows::Forms::Label());
-            this->pnlTranscriptCGPA = (gcnew System::Windows::Forms::Panel());
-            this->lblTranscriptCGPADesc = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptCGPAValue = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptCGPATitle = (gcnew System::Windows::Forms::Label());
-            this->dgvTranscript = (gcnew System::Windows::Forms::DataGridView());
-            this->lblAcademicRecord = (gcnew System::Windows::Forms::Label());
-            this->lblTranscriptDisclaimer = (gcnew System::Windows::Forms::Label());
+            this->pnlGrades = (gcnew System::Windows::Forms::Panel());
+            this->dgvGrades = (gcnew System::Windows::Forms::DataGridView());
+            this->lblCourseResults = (gcnew System::Windows::Forms::Label());
+            this->tlpGradesSummary = (gcnew System::Windows::Forms::TableLayoutPanel());
+            this->pnlEarnedCredits = (gcnew System::Windows::Forms::Panel());
+            this->lblEarnedCreditsDesc = (gcnew System::Windows::Forms::Label());
+            this->lblEarnedCreditsValue = (gcnew System::Windows::Forms::Label());
+            this->lblEarnedCreditsTitle = (gcnew System::Windows::Forms::Label());
+            this->pnlAttemptedCredits = (gcnew System::Windows::Forms::Panel());
+            this->lblAttemptedCreditsDesc = (gcnew System::Windows::Forms::Label());
+            this->lblAttemptedCreditsValue = (gcnew System::Windows::Forms::Label());
+            this->lblAttemptedCreditsTitle = (gcnew System::Windows::Forms::Label());
+            this->pnlSemesterGPA = (gcnew System::Windows::Forms::Panel());
+            this->lblSemesterGPADesc = (gcnew System::Windows::Forms::Label());
+            this->lblSemesterGPAValue = (gcnew System::Windows::Forms::Label());
+            this->lblSemesterGPATitle = (gcnew System::Windows::Forms::Label());
+            this->pnlGradesFilter = (gcnew System::Windows::Forms::Panel());
+            this->btnViewGrades = (gcnew System::Windows::Forms::Button());
+            this->cmbGradeYear = (gcnew System::Windows::Forms::ComboBox());
+            this->cmbGradeSemester = (gcnew System::Windows::Forms::ComboBox());
+            this->lblGradeSemester = (gcnew System::Windows::Forms::Label());
+            this->lblGradeYear = (gcnew System::Windows::Forms::Label());
+            this->pnlBio = (gcnew System::Windows::Forms::Panel());
+            this->tlpProfileDetails = (gcnew System::Windows::Forms::TableLayoutPanel());
+            this->pnlAcademicInfo = (gcnew System::Windows::Forms::Panel());
+            this->pnlAcademicAccent = (gcnew System::Windows::Forms::Panel());
+            this->lblEnrollmentValue = (gcnew System::Windows::Forms::Label());
+            this->lblAcademicHeading = (gcnew System::Windows::Forms::Label());
+            this->lblEnrollmentTitle = (gcnew System::Windows::Forms::Label());
+            this->lblProgrammeTitle = (gcnew System::Windows::Forms::Label());
+            this->lblYearGroupValue = (gcnew System::Windows::Forms::Label());
+            this->lblProgrammeValue = (gcnew System::Windows::Forms::Label());
+            this->lblYearGroupTitle = (gcnew System::Windows::Forms::Label());
+            this->lblDepartmentTitle = (gcnew System::Windows::Forms::Label());
+            this->lblDepartmentValue = (gcnew System::Windows::Forms::Label());
+            this->pnlPersonalInfo = (gcnew System::Windows::Forms::Panel());
+            this->pnlPersonalAccent = (gcnew System::Windows::Forms::Panel());
+            this->lblContactValue = (gcnew System::Windows::Forms::Label());
+            this->lblContactTitle = (gcnew System::Windows::Forms::Label());
+            this->lblEmailValue = (gcnew System::Windows::Forms::Label());
+            this->lblEmailTitle = (gcnew System::Windows::Forms::Label());
+            this->lblDOBValue = (gcnew System::Windows::Forms::Label());
+            this->lblDOBTitle = (gcnew System::Windows::Forms::Label());
+            this->lblFullNameValue = (gcnew System::Windows::Forms::Label());
+            this->lblFullNameTitle = (gcnew System::Windows::Forms::Label());
+            this->lblPersonalHeading = (gcnew System::Windows::Forms::Label());
+            this->pnlProfileBanner = (gcnew System::Windows::Forms::Panel());
+            this->lblProfileStatus = (gcnew System::Windows::Forms::Label());
+            this->lblProfileID = (gcnew System::Windows::Forms::Label());
+            this->lblProfileProgramme = (gcnew System::Windows::Forms::Label());
+            this->lblProfileName = (gcnew System::Windows::Forms::Label());
+            this->picProfile = (gcnew System::Windows::Forms::PictureBox());
+            this->pnlProfileAccent = (gcnew System::Windows::Forms::Panel());
             this->pnlSidebar->SuspendLayout();
             this->pnlHeader->SuspendLayout();
             this->pnlContent->SuspendLayout();
-            this->pnlGrades->SuspendLayout();
-            this->pnlGradesFilter->SuspendLayout();
-            this->pnlBio->SuspendLayout();
-            this->tlpProfileDetails->SuspendLayout();
-            this->pnlAcademicInfo->SuspendLayout();
-            this->pnlPersonalInfo->SuspendLayout();
-            this->pnlProfileBanner->SuspendLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->BeginInit();
             this->pnlOverview->SuspendLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvCurrentCourses))->BeginInit();
             this->tlpAcademicSummary->SuspendLayout();
@@ -427,11 +353,13 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlCGPA->SuspendLayout();
             this->pnlWelcome->SuspendLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picStudent))->BeginInit();
-            this->tlpGradesSummary->SuspendLayout();
-            this->pnlEarnedCredits->SuspendLayout();
-            this->pnlAttemptedCredits->SuspendLayout();
-            this->pnlSemesterGPA->SuspendLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->BeginInit();
+            this->pnlTranscript->SuspendLayout();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvTranscript))->BeginInit();
+            this->tlpTranscriptSummary->SuspendLayout();
+            this->pnlTranscriptEarned->SuspendLayout();
+            this->pnlTranscriptAttempted->SuspendLayout();
+            this->pnlTranscriptCGPA->SuspendLayout();
+            this->pnlTranscriptInfo->SuspendLayout();
             this->pnlAttendance->SuspendLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvAttendance))->BeginInit();
             this->tlpAttendanceSummary->SuspendLayout();
@@ -439,13 +367,19 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlClassesAttended->SuspendLayout();
             this->pnlOverallAttendance->SuspendLayout();
             this->pnlAttendanceFilter->SuspendLayout();
-            this->pnlTranscript->SuspendLayout();
-            this->pnlTranscriptInfo->SuspendLayout();
-            this->tlpTranscriptSummary->SuspendLayout();
-            this->pnlTranscriptEarned->SuspendLayout();
-            this->pnlTranscriptAttempted->SuspendLayout();
-            this->pnlTranscriptCGPA->SuspendLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvTranscript))->BeginInit();
+            this->pnlGrades->SuspendLayout();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->BeginInit();
+            this->tlpGradesSummary->SuspendLayout();
+            this->pnlEarnedCredits->SuspendLayout();
+            this->pnlAttemptedCredits->SuspendLayout();
+            this->pnlSemesterGPA->SuspendLayout();
+            this->pnlGradesFilter->SuspendLayout();
+            this->pnlBio->SuspendLayout();
+            this->tlpProfileDetails->SuspendLayout();
+            this->pnlAcademicInfo->SuspendLayout();
+            this->pnlPersonalInfo->SuspendLayout();
+            this->pnlProfileBanner->SuspendLayout();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->BeginInit();
             this->SuspendLayout();
             // 
             // pnlSidebar
@@ -506,6 +440,7 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->btnTranscript->Text = L"Transcript";
             this->btnTranscript->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
             this->btnTranscript->UseVisualStyleBackColor = false;
+            this->btnTranscript->Click += gcnew System::EventHandler(this, &frmStudents::btnTranscript_Click);
             // 
             // btnAttendance
             // 
@@ -545,6 +480,7 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->btnGrades->Text = L"My Grades";
             this->btnGrades->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
             this->btnGrades->UseVisualStyleBackColor = false;
+            this->btnGrades->Click += gcnew System::EventHandler(this, &frmStudents::btnGrades_Click);
             // 
             // btnBio
             // 
@@ -564,6 +500,7 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->btnBio->Text = L"My Profile";
             this->btnBio->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
             this->btnBio->UseVisualStyleBackColor = false;
+            this->btnBio->Click += gcnew System::EventHandler(this, &frmStudents::btnBio_Click);
             // 
             // btnOverview
             // 
@@ -596,7 +533,6 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblPortal->Size = System::Drawing::Size(164, 32);
             this->lblPortal->TabIndex = 1;
             this->lblPortal->Text = L"Student Portal";
-            this->lblPortal->Click += gcnew System::EventHandler(this, &frmStudents::lblPortal_Click);
             // 
             // lblBrand
             // 
@@ -661,544 +597,20 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblPageTitle->Size = System::Drawing::Size(334, 52);
             this->lblPageTitle->TabIndex = 0;
             this->lblPageTitle->Text = L"Student Overview";
-            this->lblPageTitle->Click += gcnew System::EventHandler(this, &frmStudents::lblPageTitle_Click);
             // 
             // pnlContent
             // 
             this->pnlContent->AutoScroll = true;
+            this->pnlContent->Controls->Add(this->pnlOverview);
             this->pnlContent->Controls->Add(this->pnlTranscript);
             this->pnlContent->Controls->Add(this->pnlAttendance);
             this->pnlContent->Controls->Add(this->pnlGrades);
             this->pnlContent->Controls->Add(this->pnlBio);
-            this->pnlContent->Controls->Add(this->pnlOverview);
             this->pnlContent->Dock = System::Windows::Forms::DockStyle::Fill;
             this->pnlContent->Location = System::Drawing::Point(220, 112);
             this->pnlContent->Name = L"pnlContent";
             this->pnlContent->Size = System::Drawing::Size(1465, 716);
             this->pnlContent->TabIndex = 2;
-            // 
-            // pnlGrades
-            // 
-            this->pnlGrades->AutoScroll = true;
-            this->pnlGrades->Controls->Add(this->dgvGrades);
-            this->pnlGrades->Controls->Add(this->lblCourseResults);
-            this->pnlGrades->Controls->Add(this->tlpGradesSummary);
-            this->pnlGrades->Controls->Add(this->pnlGradesFilter);
-            this->pnlGrades->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlGrades->Location = System::Drawing::Point(0, 0);
-            this->pnlGrades->Name = L"pnlGrades";
-            this->pnlGrades->Size = System::Drawing::Size(1465, 716);
-            this->pnlGrades->TabIndex = 2;
-            this->pnlGrades->Visible = false;
-            // 
-            // pnlGradesFilter
-            // 
-            this->pnlGradesFilter->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->pnlGradesFilter->BackColor = System::Drawing::Color::White;
-            this->pnlGradesFilter->Controls->Add(this->btnViewGrades);
-            this->pnlGradesFilter->Controls->Add(this->cmbGradeYear);
-            this->pnlGradesFilter->Controls->Add(this->cmbGradeSemester);
-            this->pnlGradesFilter->Controls->Add(this->lblGradeSemester);
-            this->pnlGradesFilter->Controls->Add(this->lblGradeYear);
-            this->pnlGradesFilter->Location = System::Drawing::Point(20, 20);
-            this->pnlGradesFilter->Name = L"pnlGradesFilter";
-            this->pnlGradesFilter->Size = System::Drawing::Size(1445, 110);
-            this->pnlGradesFilter->TabIndex = 0;
-            // 
-            // btnViewGrades
-            // 
-            this->btnViewGrades->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->btnViewGrades->Cursor = System::Windows::Forms::Cursors::Hand;
-            this->btnViewGrades->FlatAppearance->BorderSize = 0;
-            this->btnViewGrades->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnViewGrades->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->btnViewGrades->ForeColor = System::Drawing::Color::White;
-            this->btnViewGrades->Location = System::Drawing::Point(542, 45);
-            this->btnViewGrades->Name = L"btnViewGrades";
-            this->btnViewGrades->Size = System::Drawing::Size(212, 40);
-            this->btnViewGrades->TabIndex = 5;
-            this->btnViewGrades->Text = L"View Grades";
-            this->btnViewGrades->UseVisualStyleBackColor = false;
-            // 
-            // cmbGradeYear
-            // 
-            this->cmbGradeYear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->cmbGradeYear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->cmbGradeYear->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->cmbGradeYear->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->cmbGradeYear->FormattingEnabled = true;
-            this->cmbGradeYear->Items->AddRange(gcnew cli::array< System::Object^  >(5) { L"2024/25", L"", L"2025/26", L"", L"2026/27" });
-            this->cmbGradeYear->Location = System::Drawing::Point(20, 45);
-            this->cmbGradeYear->Name = L"cmbGradeYear";
-            this->cmbGradeYear->Size = System::Drawing::Size(230, 44);
-            this->cmbGradeYear->TabIndex = 4;
-            // 
-            // cmbGradeSemester
-            // 
-            this->cmbGradeSemester->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
-                static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->cmbGradeSemester->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->cmbGradeSemester->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->cmbGradeSemester->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->cmbGradeSemester->FormattingEnabled = true;
-            this->cmbGradeSemester->Items->AddRange(gcnew cli::array< System::Object^  >(5) { L"Fall", L"", L"Spring", L"", L"Summer" });
-            this->cmbGradeSemester->Location = System::Drawing::Point(300, 45);
-            this->cmbGradeSemester->Name = L"cmbGradeSemester";
-            this->cmbGradeSemester->Size = System::Drawing::Size(200, 44);
-            this->cmbGradeSemester->TabIndex = 3;
-            // 
-            // lblGradeSemester
-            // 
-            this->lblGradeSemester->AutoSize = true;
-            this->lblGradeSemester->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblGradeSemester->Location = System::Drawing::Point(300, 10);
-            this->lblGradeSemester->Name = L"lblGradeSemester";
-            this->lblGradeSemester->Size = System::Drawing::Size(113, 32);
-            this->lblGradeSemester->TabIndex = 2;
-            this->lblGradeSemester->Text = L"Semester";
-            // 
-            // lblGradeYear
-            // 
-            this->lblGradeYear->AutoSize = true;
-            this->lblGradeYear->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblGradeYear->Location = System::Drawing::Point(20, 10);
-            this->lblGradeYear->Name = L"lblGradeYear";
-            this->lblGradeYear->Size = System::Drawing::Size(168, 32);
-            this->lblGradeYear->TabIndex = 1;
-            this->lblGradeYear->Text = L"Academic Year";
-            // 
-            // pnlBio
-            // 
-            this->pnlBio->AutoScroll = true;
-            this->pnlBio->Controls->Add(this->tlpProfileDetails);
-            this->pnlBio->Controls->Add(this->pnlProfileBanner);
-            this->pnlBio->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlBio->Location = System::Drawing::Point(0, 0);
-            this->pnlBio->Name = L"pnlBio";
-            this->pnlBio->Size = System::Drawing::Size(1465, 716);
-            this->pnlBio->TabIndex = 1;
-            this->pnlBio->Visible = false;
-            // 
-            // tlpProfileDetails
-            // 
-            this->tlpProfileDetails->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->tlpProfileDetails->ColumnCount = 2;
-            this->tlpProfileDetails->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                50)));
-            this->tlpProfileDetails->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                50)));
-            this->tlpProfileDetails->Controls->Add(this->pnlAcademicInfo, 1, 0);
-            this->tlpProfileDetails->Controls->Add(this->pnlPersonalInfo, 0, 0);
-            this->tlpProfileDetails->GrowStyle = System::Windows::Forms::TableLayoutPanelGrowStyle::FixedSize;
-            this->tlpProfileDetails->Location = System::Drawing::Point(20, 191);
-            this->tlpProfileDetails->Name = L"tlpProfileDetails";
-            this->tlpProfileDetails->RowCount = 1;
-            this->tlpProfileDetails->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent, 50)));
-            this->tlpProfileDetails->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent, 50)));
-            this->tlpProfileDetails->Size = System::Drawing::Size(1445, 420);
-            this->tlpProfileDetails->TabIndex = 2;
-            this->tlpProfileDetails->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &frmStudents::tlpProfileDetails_Paint);
-            // 
-            // pnlAcademicInfo
-            // 
-            this->pnlAcademicInfo->BackColor = System::Drawing::Color::White;
-            this->pnlAcademicInfo->Controls->Add(this->pnlAcademicAccent);
-            this->pnlAcademicInfo->Controls->Add(this->lblEnrollmentValue);
-            this->pnlAcademicInfo->Controls->Add(this->lblAcademicHeading);
-            this->pnlAcademicInfo->Controls->Add(this->lblEnrollmentTitle);
-            this->pnlAcademicInfo->Controls->Add(this->lblProgrammeTitle);
-            this->pnlAcademicInfo->Controls->Add(this->lblYearGroupValue);
-            this->pnlAcademicInfo->Controls->Add(this->lblProgrammeValue);
-            this->pnlAcademicInfo->Controls->Add(this->lblYearGroupTitle);
-            this->pnlAcademicInfo->Controls->Add(this->lblDepartmentTitle);
-            this->pnlAcademicInfo->Controls->Add(this->label5);
-            this->pnlAcademicInfo->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlAcademicInfo->Location = System::Drawing::Point(732, 0);
-            this->pnlAcademicInfo->Margin = System::Windows::Forms::Padding(10, 0, 0, 0);
-            this->pnlAcademicInfo->Name = L"pnlAcademicInfo";
-            this->pnlAcademicInfo->Size = System::Drawing::Size(713, 420);
-            this->pnlAcademicInfo->TabIndex = 1;
-            // 
-            // pnlAcademicAccent
-            // 
-            this->pnlAcademicAccent->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->pnlAcademicAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
-                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
-            this->pnlAcademicAccent->Location = System::Drawing::Point(20, 70);
-            this->pnlAcademicAccent->Name = L"pnlAcademicAccent";
-            this->pnlAcademicAccent->Size = System::Drawing::Size(682, 5);
-            this->pnlAcademicAccent->TabIndex = 17;
-            this->pnlAcademicAccent->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &frmStudents::panel1_Paint_1);
-            // 
-            // lblEnrollmentValue
-            // 
-            this->lblEnrollmentValue->AutoSize = true;
-            this->lblEnrollmentValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblEnrollmentValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblEnrollmentValue->Location = System::Drawing::Point(21, 365);
-            this->lblEnrollmentValue->Name = L"lblEnrollmentValue";
-            this->lblEnrollmentValue->Size = System::Drawing::Size(250, 37);
-            this->lblEnrollmentValue->TabIndex = 16;
-            this->lblEnrollmentValue->Text = L"02 September 2024";
-            // 
-            // lblAcademicHeading
-            // 
-            this->lblAcademicHeading->AutoSize = true;
-            this->lblAcademicHeading->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblAcademicHeading->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblAcademicHeading->Location = System::Drawing::Point(23, 25);
-            this->lblAcademicHeading->Name = L"lblAcademicHeading";
-            this->lblAcademicHeading->Size = System::Drawing::Size(377, 46);
-            this->lblAcademicHeading->TabIndex = 1;
-            this->lblAcademicHeading->Text = L"Academic Information";
-            // 
-            // lblEnrollmentTitle
-            // 
-            this->lblEnrollmentTitle->AutoSize = true;
-            this->lblEnrollmentTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblEnrollmentTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblEnrollmentTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblEnrollmentTitle->Location = System::Drawing::Point(23, 335);
-            this->lblEnrollmentTitle->Name = L"lblEnrollmentTitle";
-            this->lblEnrollmentTitle->Size = System::Drawing::Size(163, 30);
-            this->lblEnrollmentTitle->TabIndex = 15;
-            this->lblEnrollmentTitle->Text = L"Enrollment Date";
-            // 
-            // lblProgrammeTitle
-            // 
-            this->lblProgrammeTitle->AutoSize = true;
-            this->lblProgrammeTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblProgrammeTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblProgrammeTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblProgrammeTitle->Location = System::Drawing::Point(23, 75);
-            this->lblProgrammeTitle->Name = L"lblProgrammeTitle";
-            this->lblProgrammeTitle->Size = System::Drawing::Size(121, 30);
-            this->lblProgrammeTitle->TabIndex = 9;
-            this->lblProgrammeTitle->Text = L"Programme";
-            this->lblProgrammeTitle->Click += gcnew System::EventHandler(this, &frmStudents::label8_Click);
-            // 
-            // lblYearGroupValue
-            // 
-            this->lblYearGroupValue->AutoSize = true;
-            this->lblYearGroupValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblYearGroupValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblYearGroupValue->Location = System::Drawing::Point(21, 288);
-            this->lblYearGroupValue->Name = L"lblYearGroupValue";
-            this->lblYearGroupValue->Size = System::Drawing::Size(175, 37);
-            this->lblYearGroupValue->TabIndex = 14;
-            this->lblYearGroupValue->Text = L"Class of 2028";
-            // 
-            // lblProgrammeValue
-            // 
-            this->lblProgrammeValue->AutoSize = true;
-            this->lblProgrammeValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblProgrammeValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblProgrammeValue->Location = System::Drawing::Point(17, 115);
-            this->lblProgrammeValue->Name = L"lblProgrammeValue";
-            this->lblProgrammeValue->Size = System::Drawing::Size(279, 37);
-            this->lblProgrammeValue->TabIndex = 10;
-            this->lblProgrammeValue->Text = L"BSc Computer Science";
-            // 
-            // lblYearGroupTitle
-            // 
-            this->lblYearGroupTitle->AutoSize = true;
-            this->lblYearGroupTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblYearGroupTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblYearGroupTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblYearGroupTitle->Location = System::Drawing::Point(23, 258);
-            this->lblYearGroupTitle->Name = L"lblYearGroupTitle";
-            this->lblYearGroupTitle->Size = System::Drawing::Size(115, 30);
-            this->lblYearGroupTitle->TabIndex = 13;
-            this->lblYearGroupTitle->Text = L"Year Group";
-            // 
-            // lblDepartmentTitle
-            // 
-            this->lblDepartmentTitle->AutoSize = true;
-            this->lblDepartmentTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblDepartmentTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblDepartmentTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblDepartmentTitle->Location = System::Drawing::Point(23, 171);
-            this->lblDepartmentTitle->Name = L"lblDepartmentTitle";
-            this->lblDepartmentTitle->Size = System::Drawing::Size(124, 30);
-            this->lblDepartmentTitle->TabIndex = 11;
-            this->lblDepartmentTitle->Text = L"Department";
-            // 
-            // label5
-            // 
-            this->label5->AutoSize = true;
-            this->label5->BackColor = System::Drawing::Color::Transparent;
-            this->label5->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->label5->Location = System::Drawing::Point(21, 201);
-            this->label5->Name = L"label5";
-            this->label5->Size = System::Drawing::Size(530, 37);
-            this->label5->TabIndex = 12;
-            this->label5->Text = L"Computer Science and Information Systems";
-            // 
-            // pnlPersonalInfo
-            // 
-            this->pnlPersonalInfo->BackColor = System::Drawing::Color::White;
-            this->pnlPersonalInfo->Controls->Add(this->pnlPersonalAccent);
-            this->pnlPersonalInfo->Controls->Add(this->lblContactValue);
-            this->pnlPersonalInfo->Controls->Add(this->lblContactTitle);
-            this->pnlPersonalInfo->Controls->Add(this->lblEmailValue);
-            this->pnlPersonalInfo->Controls->Add(this->lblEmailTitle);
-            this->pnlPersonalInfo->Controls->Add(this->lblDOBValue);
-            this->pnlPersonalInfo->Controls->Add(this->lblDOBTitle);
-            this->pnlPersonalInfo->Controls->Add(this->lblFullNameValue);
-            this->pnlPersonalInfo->Controls->Add(this->lblFullNameTitle);
-            this->pnlPersonalInfo->Controls->Add(this->lblPersonalHeading);
-            this->pnlPersonalInfo->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlPersonalInfo->Location = System::Drawing::Point(0, 10);
-            this->pnlPersonalInfo->Margin = System::Windows::Forms::Padding(0, 10, 0, 0);
-            this->pnlPersonalInfo->Name = L"pnlPersonalInfo";
-            this->pnlPersonalInfo->Size = System::Drawing::Size(722, 410);
-            this->pnlPersonalInfo->TabIndex = 0;
-            // 
-            // pnlPersonalAccent
-            // 
-            this->pnlPersonalAccent->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->pnlPersonalAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
-                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
-            this->pnlPersonalAccent->Location = System::Drawing::Point(20, 60);
-            this->pnlPersonalAccent->Name = L"pnlPersonalAccent";
-            this->pnlPersonalAccent->Size = System::Drawing::Size(682, 5);
-            this->pnlPersonalAccent->TabIndex = 9;
-            // 
-            // lblContactValue
-            // 
-            this->lblContactValue->AutoSize = true;
-            this->lblContactValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblContactValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblContactValue->Location = System::Drawing::Point(21, 355);
-            this->lblContactValue->Name = L"lblContactValue";
-            this->lblContactValue->Size = System::Drawing::Size(245, 37);
-            this->lblContactValue->TabIndex = 8;
-            this->lblContactValue->Text = L"+233 XX XXX XXXX";
-            // 
-            // lblContactTitle
-            // 
-            this->lblContactTitle->AutoSize = true;
-            this->lblContactTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblContactTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblContactTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblContactTitle->Location = System::Drawing::Point(23, 325);
-            this->lblContactTitle->Name = L"lblContactTitle";
-            this->lblContactTitle->Size = System::Drawing::Size(167, 30);
-            this->lblContactTitle->TabIndex = 7;
-            this->lblContactTitle->Text = L"Contact Number";
-            // 
-            // lblEmailValue
-            // 
-            this->lblEmailValue->AutoSize = true;
-            this->lblEmailValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblEmailValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblEmailValue->Location = System::Drawing::Point(21, 278);
-            this->lblEmailValue->Name = L"lblEmailValue";
-            this->lblEmailValue->Size = System::Drawing::Size(289, 37);
-            this->lblEmailValue->TabIndex = 6;
-            this->lblEmailValue->Text = L"student@example.com";
-            // 
-            // lblEmailTitle
-            // 
-            this->lblEmailTitle->AutoSize = true;
-            this->lblEmailTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblEmailTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblEmailTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblEmailTitle->Location = System::Drawing::Point(23, 248);
-            this->lblEmailTitle->Name = L"lblEmailTitle";
-            this->lblEmailTitle->Size = System::Drawing::Size(143, 30);
-            this->lblEmailTitle->TabIndex = 5;
-            this->lblEmailTitle->Text = L"Email Address";
-            this->lblEmailTitle->Click += gcnew System::EventHandler(this, &frmStudents::label1_Click);
-            // 
-            // lblDOBValue
-            // 
-            this->lblDOBValue->AutoSize = true;
-            this->lblDOBValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblDOBValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblDOBValue->Location = System::Drawing::Point(21, 191);
-            this->lblDOBValue->Name = L"lblDOBValue";
-            this->lblDOBValue->Size = System::Drawing::Size(211, 37);
-            this->lblDOBValue->TabIndex = 4;
-            this->lblDOBValue->Text = L"01 January 2026";
-            // 
-            // lblDOBTitle
-            // 
-            this->lblDOBTitle->AutoSize = true;
-            this->lblDOBTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblDOBTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblDOBTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblDOBTitle->Location = System::Drawing::Point(20, 161);
-            this->lblDOBTitle->Name = L"lblDOBTitle";
-            this->lblDOBTitle->Size = System::Drawing::Size(131, 30);
-            this->lblDOBTitle->TabIndex = 3;
-            this->lblDOBTitle->Text = L"Date of Birth";
-            // 
-            // lblFullNameValue
-            // 
-            this->lblFullNameValue->AutoSize = true;
-            this->lblFullNameValue->BackColor = System::Drawing::Color::Transparent;
-            this->lblFullNameValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblFullNameValue->Location = System::Drawing::Point(21, 105);
-            this->lblFullNameValue->Name = L"lblFullNameValue";
-            this->lblFullNameValue->Size = System::Drawing::Size(186, 37);
-            this->lblFullNameValue->TabIndex = 2;
-            this->lblFullNameValue->Text = L"Student Name";
-            // 
-            // lblFullNameTitle
-            // 
-            this->lblFullNameTitle->AutoSize = true;
-            this->lblFullNameTitle->BackColor = System::Drawing::Color::Transparent;
-            this->lblFullNameTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblFullNameTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblFullNameTitle->Location = System::Drawing::Point(23, 75);
-            this->lblFullNameTitle->Name = L"lblFullNameTitle";
-            this->lblFullNameTitle->Size = System::Drawing::Size(107, 30);
-            this->lblFullNameTitle->TabIndex = 1;
-            this->lblFullNameTitle->Text = L"Full Name";
-            // 
-            // lblPersonalHeading
-            // 
-            this->lblPersonalHeading->AutoSize = true;
-            this->lblPersonalHeading->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblPersonalHeading->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblPersonalHeading->Location = System::Drawing::Point(20, 15);
-            this->lblPersonalHeading->Name = L"lblPersonalHeading";
-            this->lblPersonalHeading->Size = System::Drawing::Size(360, 46);
-            this->lblPersonalHeading->TabIndex = 0;
-            this->lblPersonalHeading->Text = L"Personal Information";
-            // 
-            // pnlProfileBanner
-            // 
-            this->pnlProfileBanner->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->pnlProfileBanner->AutoSize = true;
-            this->pnlProfileBanner->BackColor = System::Drawing::Color::White;
-            this->pnlProfileBanner->Controls->Add(this->lblProfileStatus);
-            this->pnlProfileBanner->Controls->Add(this->lblProfileID);
-            this->pnlProfileBanner->Controls->Add(this->lblProfileProgramme);
-            this->pnlProfileBanner->Controls->Add(this->lblProfileName);
-            this->pnlProfileBanner->Controls->Add(this->picProfile);
-            this->pnlProfileBanner->Controls->Add(this->pnlProfileAccent);
-            this->pnlProfileBanner->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->pnlProfileBanner->Location = System::Drawing::Point(20, 20);
-            this->pnlProfileBanner->Name = L"pnlProfileBanner";
-            this->pnlProfileBanner->Size = System::Drawing::Size(1461, 150);
-            this->pnlProfileBanner->TabIndex = 1;
-            // 
-            // lblProfileStatus
-            // 
-            this->lblProfileStatus->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
-            this->lblProfileStatus->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)),
-                static_cast<System::Int32>(static_cast<System::Byte>(240)), static_cast<System::Int32>(static_cast<System::Byte>(232)));
-            this->lblProfileStatus->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblProfileStatus->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(55)), static_cast<System::Int32>(static_cast<System::Byte>(105)),
-                static_cast<System::Int32>(static_cast<System::Byte>(73)));
-            this->lblProfileStatus->Location = System::Drawing::Point(1294, 25);
-            this->lblProfileStatus->Name = L"lblProfileStatus";
-            this->lblProfileStatus->Size = System::Drawing::Size(100, 35);
-            this->lblProfileStatus->TabIndex = 5;
-            this->lblProfileStatus->Text = L"Active";
-            this->lblProfileStatus->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-            // 
-            // lblProfileID
-            // 
-            this->lblProfileID->AutoSize = true;
-            this->lblProfileID->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblProfileID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblProfileID->Location = System::Drawing::Point(145, 109);
-            this->lblProfileID->Name = L"lblProfileID";
-            this->lblProfileID->Size = System::Drawing::Size(243, 32);
-            this->lblProfileID->TabIndex = 4;
-            this->lblProfileID->Text = L"Student ID: 00000000";
-            // 
-            // lblProfileProgramme
-            // 
-            this->lblProfileProgramme->AutoSize = true;
-            this->lblProfileProgramme->Location = System::Drawing::Point(144, 72);
-            this->lblProfileProgramme->Name = L"lblProfileProgramme";
-            this->lblProfileProgramme->Size = System::Drawing::Size(279, 37);
-            this->lblProfileProgramme->TabIndex = 3;
-            this->lblProfileProgramme->Text = L"BSc Computer Science";
-            // 
-            // lblProfileName
-            // 
-            this->lblProfileName->AutoSize = true;
-            this->lblProfileName->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblProfileName->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblProfileName->Location = System::Drawing::Point(140, 15);
-            this->lblProfileName->Name = L"lblProfileName";
-            this->lblProfileName->Size = System::Drawing::Size(308, 57);
-            this->lblProfileName->TabIndex = 2;
-            this->lblProfileName->Text = L"Student Name";
-            // 
-            // picProfile
-            // 
-            this->picProfile->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->picProfile->Location = System::Drawing::Point(20, 25);
-            this->picProfile->Name = L"picProfile";
-            this->picProfile->Size = System::Drawing::Size(100, 100);
-            this->picProfile->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
-            this->picProfile->TabIndex = 1;
-            this->picProfile->TabStop = false;
-            // 
-            // pnlProfileAccent
-            // 
-            this->pnlProfileAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
-                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
-            this->pnlProfileAccent->Dock = System::Windows::Forms::DockStyle::Left;
-            this->pnlProfileAccent->Location = System::Drawing::Point(0, 0);
-            this->pnlProfileAccent->Name = L"pnlProfileAccent";
-            this->pnlProfileAccent->Size = System::Drawing::Size(5, 150);
-            this->pnlProfileAccent->TabIndex = 0;
             // 
             // pnlOverview
             // 
@@ -1213,16 +625,15 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlOverview->Name = L"pnlOverview";
             this->pnlOverview->Size = System::Drawing::Size(1465, 716);
             this->pnlOverview->TabIndex = 0;
-            this->pnlOverview->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &frmStudents::pnlOverview_Paint);
             // 
             // dgvCurrentCourses
             // 
             this->dgvCurrentCourses->AllowUserToAddRows = false;
             this->dgvCurrentCourses->AllowUserToDeleteRows = false;
             this->dgvCurrentCourses->AllowUserToResizeColumns = false;
-            dataGridViewCellStyle10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+            dataGridViewCellStyle25->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
                 static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->dgvCurrentCourses->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+            this->dgvCurrentCourses->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle25;
             this->dgvCurrentCourses->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
@@ -1231,31 +642,31 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->dgvCurrentCourses->BorderStyle = System::Windows::Forms::BorderStyle::None;
             this->dgvCurrentCourses->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::SingleHorizontal;
             this->dgvCurrentCourses->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-            dataGridViewCellStyle11->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle11->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            dataGridViewCellStyle26->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle26->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle11->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle26->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle11->ForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle11->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            dataGridViewCellStyle26->ForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle26->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle11->SelectionForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle11->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-            this->dgvCurrentCourses->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle26->SelectionForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle26->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+            this->dgvCurrentCourses->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle26;
             this->dgvCurrentCourses->ColumnHeadersHeight = 40;
             this->dgvCurrentCourses->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
-            dataGridViewCellStyle12->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle12->BackColor = System::Drawing::Color::White;
-            dataGridViewCellStyle12->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle27->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle27->BackColor = System::Drawing::Color::White;
+            dataGridViewCellStyle27->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle12->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+            dataGridViewCellStyle27->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle12->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
+            dataGridViewCellStyle27->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
                 static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
-            dataGridViewCellStyle12->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+            dataGridViewCellStyle27->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle12->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-            this->dgvCurrentCourses->DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle27->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+            this->dgvCurrentCourses->DefaultCellStyle = dataGridViewCellStyle27;
             this->dgvCurrentCourses->EnableHeadersVisualStyles = false;
             this->dgvCurrentCourses->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)),
                 static_cast<System::Int32>(static_cast<System::Byte>(230)), static_cast<System::Int32>(static_cast<System::Byte>(230)));
@@ -1399,7 +810,6 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblCreditsTitle->Size = System::Drawing::Size(168, 32);
             this->lblCreditsTitle->TabIndex = 3;
             this->lblCreditsTitle->Text = L"Earned Credits";
-            this->lblCreditsTitle->Click += gcnew System::EventHandler(this, &frmStudents::lblCreditsTitle_Click);
             // 
             // pnlCGPA
             // 
@@ -1426,7 +836,6 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblCGPADesc->Size = System::Drawing::Size(117, 30);
             this->lblCGPADesc->TabIndex = 2;
             this->lblCGPADesc->Text = L"Out of 4.00";
-            this->lblCGPADesc->Click += gcnew System::EventHandler(this, &frmStudents::lblCGPADesc_Click);
             // 
             // lblCGPAValue
             // 
@@ -1480,7 +889,6 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblStudentInfo->Size = System::Drawing::Size(243, 32);
             this->lblStudentInfo->TabIndex = 4;
             this->lblStudentInfo->Text = L"Student ID: 00000000";
-            this->lblStudentInfo->Click += gcnew System::EventHandler(this, &frmStudents::lblStudentInfo_Click);
             // 
             // lblProgramme
             // 
@@ -1525,238 +933,334 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlWelcomeAccent->Size = System::Drawing::Size(5, 150);
             this->pnlWelcomeAccent->TabIndex = 0;
             // 
-            // tlpGradesSummary
+            // pnlTranscript
             // 
-            this->tlpGradesSummary->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->tlpGradesSummary->ColumnCount = 3;
-            this->tlpGradesSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                33.33F)));
-            this->tlpGradesSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                33.33F)));
-            this->tlpGradesSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                33.34F)));
-            this->tlpGradesSummary->Controls->Add(this->pnlEarnedCredits, 2, 0);
-            this->tlpGradesSummary->Controls->Add(this->pnlAttemptedCredits, 1, 0);
-            this->tlpGradesSummary->Controls->Add(this->pnlSemesterGPA, 0, 0);
-            this->tlpGradesSummary->GrowStyle = System::Windows::Forms::TableLayoutPanelGrowStyle::FixedSize;
-            this->tlpGradesSummary->Location = System::Drawing::Point(20, 150);
-            this->tlpGradesSummary->Name = L"tlpGradesSummary";
-            this->tlpGradesSummary->RowCount = 1;
-            this->tlpGradesSummary->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent, 100)));
-            this->tlpGradesSummary->Size = System::Drawing::Size(1445, 140);
-            this->tlpGradesSummary->TabIndex = 2;
+            this->pnlTranscript->AutoScroll = true;
+            this->pnlTranscript->Controls->Add(this->lblTranscriptDisclaimer);
+            this->pnlTranscript->Controls->Add(this->dgvTranscript);
+            this->pnlTranscript->Controls->Add(this->lblAcademicRecord);
+            this->pnlTranscript->Controls->Add(this->tlpTranscriptSummary);
+            this->pnlTranscript->Controls->Add(this->pnlTranscriptInfo);
+            this->pnlTranscript->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlTranscript->Location = System::Drawing::Point(0, 0);
+            this->pnlTranscript->Name = L"pnlTranscript";
+            this->pnlTranscript->Size = System::Drawing::Size(1465, 716);
+            this->pnlTranscript->TabIndex = 4;
+            this->pnlTranscript->Visible = false;
             // 
-            // pnlEarnedCredits
+            // lblTranscriptDisclaimer
             // 
-            this->pnlEarnedCredits->BackColor = System::Drawing::Color::White;
-            this->pnlEarnedCredits->Controls->Add(this->lblEarnedCreditsDesc);
-            this->pnlEarnedCredits->Controls->Add(this->lblEarnedCreditsValue);
-            this->pnlEarnedCredits->Controls->Add(this->lblEarnedCreditsTitle);
-            this->pnlEarnedCredits->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlEarnedCredits->Location = System::Drawing::Point(972, 0);
-            this->pnlEarnedCredits->Margin = System::Windows::Forms::Padding(10, 0, 0, 0);
-            this->pnlEarnedCredits->Name = L"pnlEarnedCredits";
-            this->pnlEarnedCredits->Size = System::Drawing::Size(473, 140);
-            this->pnlEarnedCredits->TabIndex = 2;
-            // 
-            // lblEarnedCreditsDesc
-            // 
-            this->lblEarnedCreditsDesc->AutoSize = true;
-            this->lblEarnedCreditsDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            this->lblTranscriptDisclaimer->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
+            this->lblTranscriptDisclaimer->AutoSize = true;
+            this->lblTranscriptDisclaimer->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Italic, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->lblEarnedCreditsDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+            this->lblTranscriptDisclaimer->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
                 static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblEarnedCreditsDesc->Location = System::Drawing::Point(15, 105);
-            this->lblEarnedCreditsDesc->Name = L"lblEarnedCreditsDesc";
-            this->lblEarnedCreditsDesc->Size = System::Drawing::Size(222, 30);
-            this->lblEarnedCreditsDesc->TabIndex = 8;
-            this->lblEarnedCreditsDesc->Text = L"Succesfully Completed";
+            this->lblTranscriptDisclaimer->Location = System::Drawing::Point(230, 671);
+            this->lblTranscriptDisclaimer->Name = L"lblTranscriptDisclaimer";
+            this->lblTranscriptDisclaimer->Size = System::Drawing::Size(548, 30);
+            this->lblTranscriptDisclaimer->TabIndex = 7;
+            this->lblTranscriptDisclaimer->Text = L"For official transcripts, contact the university administration.";
             // 
-            // lblEarnedCreditsValue
+            // dgvTranscript
             // 
-            this->lblEarnedCreditsValue->AutoSize = true;
-            this->lblEarnedCreditsValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblEarnedCreditsValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblEarnedCreditsValue->Location = System::Drawing::Point(9, 42);
-            this->lblEarnedCreditsValue->Name = L"lblEarnedCreditsValue";
-            this->lblEarnedCreditsValue->Size = System::Drawing::Size(101, 68);
-            this->lblEarnedCreditsValue->TabIndex = 7;
-            this->lblEarnedCreditsValue->Text = L"3.5";
-            // 
-            // lblEarnedCreditsTitle
-            // 
-            this->lblEarnedCreditsTitle->AutoSize = true;
-            this->lblEarnedCreditsTitle->Location = System::Drawing::Point(15, 10);
-            this->lblEarnedCreditsTitle->Name = L"lblEarnedCreditsTitle";
-            this->lblEarnedCreditsTitle->Size = System::Drawing::Size(168, 32);
-            this->lblEarnedCreditsTitle->TabIndex = 6;
-            this->lblEarnedCreditsTitle->Text = L"Earned Credits";
-            // 
-            // pnlAttemptedCredits
-            // 
-            this->pnlAttemptedCredits->BackColor = System::Drawing::Color::White;
-            this->pnlAttemptedCredits->Controls->Add(this->lblAttemptedCreditsDesc);
-            this->pnlAttemptedCredits->Controls->Add(this->lblAttemptedCreditsValue);
-            this->pnlAttemptedCredits->Controls->Add(this->lblAttemptedCreditsTitle);
-            this->pnlAttemptedCredits->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlAttemptedCredits->Location = System::Drawing::Point(486, 0);
-            this->pnlAttemptedCredits->Margin = System::Windows::Forms::Padding(5, 0, 5, 0);
-            this->pnlAttemptedCredits->Name = L"pnlAttemptedCredits";
-            this->pnlAttemptedCredits->Size = System::Drawing::Size(471, 140);
-            this->pnlAttemptedCredits->TabIndex = 1;
-            // 
-            // lblAttemptedCreditsDesc
-            // 
-            this->lblAttemptedCreditsDesc->AutoSize = true;
-            this->lblAttemptedCreditsDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblAttemptedCreditsDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblAttemptedCreditsDesc->Location = System::Drawing::Point(15, 105);
-            this->lblAttemptedCreditsDesc->Name = L"lblAttemptedCreditsDesc";
-            this->lblAttemptedCreditsDesc->Size = System::Drawing::Size(220, 30);
-            this->lblAttemptedCreditsDesc->TabIndex = 5;
-            this->lblAttemptedCreditsDesc->Text = L"Graded Course Credits";
-            // 
-            // lblAttemptedCreditsValue
-            // 
-            this->lblAttemptedCreditsValue->AutoSize = true;
-            this->lblAttemptedCreditsValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblAttemptedCreditsValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblAttemptedCreditsValue->Location = System::Drawing::Point(9, 42);
-            this->lblAttemptedCreditsValue->Name = L"lblAttemptedCreditsValue";
-            this->lblAttemptedCreditsValue->Size = System::Drawing::Size(101, 68);
-            this->lblAttemptedCreditsValue->TabIndex = 4;
-            this->lblAttemptedCreditsValue->Text = L"3.5";
-            // 
-            // lblAttemptedCreditsTitle
-            // 
-            this->lblAttemptedCreditsTitle->AutoSize = true;
-            this->lblAttemptedCreditsTitle->Location = System::Drawing::Point(15, 10);
-            this->lblAttemptedCreditsTitle->Name = L"lblAttemptedCreditsTitle";
-            this->lblAttemptedCreditsTitle->Size = System::Drawing::Size(209, 32);
-            this->lblAttemptedCreditsTitle->TabIndex = 3;
-            this->lblAttemptedCreditsTitle->Text = L"Attempted Credits";
-            // 
-            // pnlSemesterGPA
-            // 
-            this->pnlSemesterGPA->BackColor = System::Drawing::Color::White;
-            this->pnlSemesterGPA->Controls->Add(this->lblSemesterGPADesc);
-            this->pnlSemesterGPA->Controls->Add(this->lblSemesterGPAValue);
-            this->pnlSemesterGPA->Controls->Add(this->lblSemesterGPATitle);
-            this->pnlSemesterGPA->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlSemesterGPA->Location = System::Drawing::Point(0, 0);
-            this->pnlSemesterGPA->Margin = System::Windows::Forms::Padding(0, 0, 10, 0);
-            this->pnlSemesterGPA->Name = L"pnlSemesterGPA";
-            this->pnlSemesterGPA->Size = System::Drawing::Size(471, 140);
-            this->pnlSemesterGPA->TabIndex = 0;
-            // 
-            // lblSemesterGPADesc
-            // 
-            this->lblSemesterGPADesc->AutoSize = true;
-            this->lblSemesterGPADesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblSemesterGPADesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblSemesterGPADesc->Location = System::Drawing::Point(15, 105);
-            this->lblSemesterGPADesc->Name = L"lblSemesterGPADesc";
-            this->lblSemesterGPADesc->Size = System::Drawing::Size(117, 30);
-            this->lblSemesterGPADesc->TabIndex = 2;
-            this->lblSemesterGPADesc->Text = L"Out of 4.00";
-            // 
-            // lblSemesterGPAValue
-            // 
-            this->lblSemesterGPAValue->AutoSize = true;
-            this->lblSemesterGPAValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblSemesterGPAValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblSemesterGPAValue->Location = System::Drawing::Point(9, 42);
-            this->lblSemesterGPAValue->Name = L"lblSemesterGPAValue";
-            this->lblSemesterGPAValue->Size = System::Drawing::Size(130, 68);
-            this->lblSemesterGPAValue->TabIndex = 1;
-            this->lblSemesterGPAValue->Text = L"3.65";
-            // 
-            // lblSemesterGPATitle
-            // 
-            this->lblSemesterGPATitle->AutoSize = true;
-            this->lblSemesterGPATitle->Location = System::Drawing::Point(15, 10);
-            this->lblSemesterGPATitle->Name = L"lblSemesterGPATitle";
-            this->lblSemesterGPATitle->Size = System::Drawing::Size(162, 32);
-            this->lblSemesterGPATitle->TabIndex = 0;
-            this->lblSemesterGPATitle->Text = L"Semester GPA";
-            // 
-            // lblCourseResults
-            // 
-            this->lblCourseResults->AutoSize = true;
-            this->lblCourseResults->BackColor = System::Drawing::Color::Transparent;
-            this->lblCourseResults->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblCourseResults->Location = System::Drawing::Point(20, 310);
-            this->lblCourseResults->Name = L"lblCourseResults";
-            this->lblCourseResults->Size = System::Drawing::Size(252, 46);
-            this->lblCourseResults->TabIndex = 3;
-            this->lblCourseResults->Text = L"Course Results";
-            // 
-            // dgvGrades
-            // 
-            this->dgvGrades->AllowUserToAddRows = false;
-            this->dgvGrades->AllowUserToDeleteRows = false;
-            this->dgvGrades->AllowUserToResizeColumns = false;
-            dataGridViewCellStyle7->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+            this->dgvTranscript->AllowUserToAddRows = false;
+            this->dgvTranscript->AllowUserToDeleteRows = false;
+            this->dgvTranscript->AllowUserToResizeColumns = false;
+            dataGridViewCellStyle28->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
                 static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->dgvGrades->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle7;
-            this->dgvGrades->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+            this->dgvTranscript->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle28;
+            this->dgvTranscript->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
-            this->dgvGrades->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-            this->dgvGrades->BackgroundColor = System::Drawing::Color::White;
-            this->dgvGrades->BorderStyle = System::Windows::Forms::BorderStyle::None;
-            this->dgvGrades->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::SingleHorizontal;
-            this->dgvGrades->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-            dataGridViewCellStyle8->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle8->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            this->dgvTranscript->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+            this->dgvTranscript->BackgroundColor = System::Drawing::Color::White;
+            this->dgvTranscript->BorderStyle = System::Windows::Forms::BorderStyle::None;
+            this->dgvTranscript->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::SingleHorizontal;
+            this->dgvTranscript->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+            dataGridViewCellStyle29->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle29->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle8->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle29->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle8->ForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle8->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            dataGridViewCellStyle29->ForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle29->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle8->SelectionForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle8->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-            this->dgvGrades->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
-            this->dgvGrades->ColumnHeadersHeight = 40;
-            this->dgvGrades->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
-            dataGridViewCellStyle9->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle9->BackColor = System::Drawing::Color::White;
-            dataGridViewCellStyle9->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle29->SelectionForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle29->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+            this->dgvTranscript->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle29;
+            this->dgvTranscript->ColumnHeadersHeight = 40;
+            this->dgvTranscript->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
+            dataGridViewCellStyle30->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle30->BackColor = System::Drawing::Color::White;
+            dataGridViewCellStyle30->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle9->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle9->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
-                static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
-            dataGridViewCellStyle9->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+            dataGridViewCellStyle30->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle9->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-            this->dgvGrades->DefaultCellStyle = dataGridViewCellStyle9;
-            this->dgvGrades->EnableHeadersVisualStyles = false;
-            this->dgvGrades->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)), static_cast<System::Int32>(static_cast<System::Byte>(230)),
+            dataGridViewCellStyle30->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
+                static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
+            dataGridViewCellStyle30->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+                static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            dataGridViewCellStyle30->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+            this->dgvTranscript->DefaultCellStyle = dataGridViewCellStyle30;
+            this->dgvTranscript->EnableHeadersVisualStyles = false;
+            this->dgvTranscript->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)), static_cast<System::Int32>(static_cast<System::Byte>(230)),
                 static_cast<System::Int32>(static_cast<System::Byte>(230)));
-            this->dgvGrades->Location = System::Drawing::Point(20, 360);
-            this->dgvGrades->MultiSelect = false;
-            this->dgvGrades->Name = L"dgvGrades";
-            this->dgvGrades->ReadOnly = true;
-            this->dgvGrades->RowHeadersVisible = false;
-            this->dgvGrades->RowHeadersWidth = 72;
-            this->dgvGrades->RowTemplate->Height = 35;
-            this->dgvGrades->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-            this->dgvGrades->Size = System::Drawing::Size(1445, 260);
-            this->dgvGrades->TabIndex = 4;
+            this->dgvTranscript->Location = System::Drawing::Point(20, 380);
+            this->dgvTranscript->MultiSelect = false;
+            this->dgvTranscript->Name = L"dgvTranscript";
+            this->dgvTranscript->ReadOnly = true;
+            this->dgvTranscript->RowHeadersVisible = false;
+            this->dgvTranscript->RowHeadersWidth = 72;
+            this->dgvTranscript->RowTemplate->Height = 35;
+            this->dgvTranscript->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+            this->dgvTranscript->Size = System::Drawing::Size(1445, 250);
+            this->dgvTranscript->TabIndex = 6;
+            // 
+            // lblAcademicRecord
+            // 
+            this->lblAcademicRecord->AutoSize = true;
+            this->lblAcademicRecord->BackColor = System::Drawing::Color::Transparent;
+            this->lblAcademicRecord->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblAcademicRecord->Location = System::Drawing::Point(20, 330);
+            this->lblAcademicRecord->Name = L"lblAcademicRecord";
+            this->lblAcademicRecord->Size = System::Drawing::Size(294, 46);
+            this->lblAcademicRecord->TabIndex = 5;
+            this->lblAcademicRecord->Text = L"Academic Record";
+            // 
+            // tlpTranscriptSummary
+            // 
+            this->tlpTranscriptSummary->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->tlpTranscriptSummary->ColumnCount = 3;
+            this->tlpTranscriptSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                33.33F)));
+            this->tlpTranscriptSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                33.33F)));
+            this->tlpTranscriptSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                33.34F)));
+            this->tlpTranscriptSummary->Controls->Add(this->pnlTranscriptEarned, 2, 0);
+            this->tlpTranscriptSummary->Controls->Add(this->pnlTranscriptAttempted, 1, 0);
+            this->tlpTranscriptSummary->Controls->Add(this->pnlTranscriptCGPA, 0, 0);
+            this->tlpTranscriptSummary->GrowStyle = System::Windows::Forms::TableLayoutPanelGrowStyle::FixedSize;
+            this->tlpTranscriptSummary->Location = System::Drawing::Point(20, 170);
+            this->tlpTranscriptSummary->Name = L"tlpTranscriptSummary";
+            this->tlpTranscriptSummary->RowCount = 1;
+            this->tlpTranscriptSummary->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent,
+                100)));
+            this->tlpTranscriptSummary->Size = System::Drawing::Size(1445, 140);
+            this->tlpTranscriptSummary->TabIndex = 3;
+            // 
+            // pnlTranscriptEarned
+            // 
+            this->pnlTranscriptEarned->BackColor = System::Drawing::Color::White;
+            this->pnlTranscriptEarned->Controls->Add(this->lblTranscriptEarnedDesc);
+            this->pnlTranscriptEarned->Controls->Add(this->lblTranscriptEarnedValue);
+            this->pnlTranscriptEarned->Controls->Add(this->lblTranscriptEarnedTitle);
+            this->pnlTranscriptEarned->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlTranscriptEarned->Location = System::Drawing::Point(972, 0);
+            this->pnlTranscriptEarned->Margin = System::Windows::Forms::Padding(10, 0, 0, 0);
+            this->pnlTranscriptEarned->Name = L"pnlTranscriptEarned";
+            this->pnlTranscriptEarned->Size = System::Drawing::Size(473, 140);
+            this->pnlTranscriptEarned->TabIndex = 2;
+            // 
+            // lblTranscriptEarnedDesc
+            // 
+            this->lblTranscriptEarnedDesc->AutoSize = true;
+            this->lblTranscriptEarnedDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptEarnedDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblTranscriptEarnedDesc->Location = System::Drawing::Point(15, 105);
+            this->lblTranscriptEarnedDesc->Name = L"lblTranscriptEarnedDesc";
+            this->lblTranscriptEarnedDesc->Size = System::Drawing::Size(196, 30);
+            this->lblTranscriptEarnedDesc->TabIndex = 8;
+            this->lblTranscriptEarnedDesc->Text = L"Total Passed Credits";
+            // 
+            // lblTranscriptEarnedValue
+            // 
+            this->lblTranscriptEarnedValue->AutoSize = true;
+            this->lblTranscriptEarnedValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptEarnedValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblTranscriptEarnedValue->Location = System::Drawing::Point(9, 42);
+            this->lblTranscriptEarnedValue->Name = L"lblTranscriptEarnedValue";
+            this->lblTranscriptEarnedValue->Size = System::Drawing::Size(130, 68);
+            this->lblTranscriptEarnedValue->TabIndex = 7;
+            this->lblTranscriptEarnedValue->Text = L"18.5";
+            // 
+            // lblTranscriptEarnedTitle
+            // 
+            this->lblTranscriptEarnedTitle->AutoSize = true;
+            this->lblTranscriptEarnedTitle->Location = System::Drawing::Point(15, 10);
+            this->lblTranscriptEarnedTitle->Name = L"lblTranscriptEarnedTitle";
+            this->lblTranscriptEarnedTitle->Size = System::Drawing::Size(168, 32);
+            this->lblTranscriptEarnedTitle->TabIndex = 6;
+            this->lblTranscriptEarnedTitle->Text = L"Earned Credits";
+            // 
+            // pnlTranscriptAttempted
+            // 
+            this->pnlTranscriptAttempted->BackColor = System::Drawing::Color::White;
+            this->pnlTranscriptAttempted->Controls->Add(this->lblTranscriptAttemptedDesc);
+            this->pnlTranscriptAttempted->Controls->Add(this->lblTranscriptAttemptedValue);
+            this->pnlTranscriptAttempted->Controls->Add(this->lblTranscriptAttemptedTitle);
+            this->pnlTranscriptAttempted->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlTranscriptAttempted->Location = System::Drawing::Point(486, 0);
+            this->pnlTranscriptAttempted->Margin = System::Windows::Forms::Padding(5, 0, 5, 0);
+            this->pnlTranscriptAttempted->Name = L"pnlTranscriptAttempted";
+            this->pnlTranscriptAttempted->Size = System::Drawing::Size(471, 140);
+            this->pnlTranscriptAttempted->TabIndex = 1;
+            // 
+            // lblTranscriptAttemptedDesc
+            // 
+            this->lblTranscriptAttemptedDesc->AutoSize = true;
+            this->lblTranscriptAttemptedDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptAttemptedDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblTranscriptAttemptedDesc->Location = System::Drawing::Point(15, 105);
+            this->lblTranscriptAttemptedDesc->Name = L"lblTranscriptAttemptedDesc";
+            this->lblTranscriptAttemptedDesc->Size = System::Drawing::Size(200, 30);
+            this->lblTranscriptAttemptedDesc->TabIndex = 5;
+            this->lblTranscriptAttemptedDesc->Text = L"Total Graded Credits";
+            // 
+            // lblTranscriptAttemptedValue
+            // 
+            this->lblTranscriptAttemptedValue->AutoSize = true;
+            this->lblTranscriptAttemptedValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold,
+                System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
+            this->lblTranscriptAttemptedValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblTranscriptAttemptedValue->Location = System::Drawing::Point(9, 42);
+            this->lblTranscriptAttemptedValue->Name = L"lblTranscriptAttemptedValue";
+            this->lblTranscriptAttemptedValue->Size = System::Drawing::Size(130, 68);
+            this->lblTranscriptAttemptedValue->TabIndex = 4;
+            this->lblTranscriptAttemptedValue->Text = L"19.5";
+            // 
+            // lblTranscriptAttemptedTitle
+            // 
+            this->lblTranscriptAttemptedTitle->AutoSize = true;
+            this->lblTranscriptAttemptedTitle->Location = System::Drawing::Point(15, 10);
+            this->lblTranscriptAttemptedTitle->Name = L"lblTranscriptAttemptedTitle";
+            this->lblTranscriptAttemptedTitle->Size = System::Drawing::Size(209, 32);
+            this->lblTranscriptAttemptedTitle->TabIndex = 3;
+            this->lblTranscriptAttemptedTitle->Text = L"Attempted Credits";
+            // 
+            // pnlTranscriptCGPA
+            // 
+            this->pnlTranscriptCGPA->BackColor = System::Drawing::Color::White;
+            this->pnlTranscriptCGPA->Controls->Add(this->lblTranscriptCGPADesc);
+            this->pnlTranscriptCGPA->Controls->Add(this->lblTranscriptCGPAValue);
+            this->pnlTranscriptCGPA->Controls->Add(this->lblTranscriptCGPATitle);
+            this->pnlTranscriptCGPA->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlTranscriptCGPA->Location = System::Drawing::Point(0, 0);
+            this->pnlTranscriptCGPA->Margin = System::Windows::Forms::Padding(0, 0, 10, 0);
+            this->pnlTranscriptCGPA->Name = L"pnlTranscriptCGPA";
+            this->pnlTranscriptCGPA->Size = System::Drawing::Size(471, 140);
+            this->pnlTranscriptCGPA->TabIndex = 0;
+            // 
+            // lblTranscriptCGPADesc
+            // 
+            this->lblTranscriptCGPADesc->AutoSize = true;
+            this->lblTranscriptCGPADesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptCGPADesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblTranscriptCGPADesc->Location = System::Drawing::Point(15, 105);
+            this->lblTranscriptCGPADesc->Name = L"lblTranscriptCGPADesc";
+            this->lblTranscriptCGPADesc->Size = System::Drawing::Size(117, 30);
+            this->lblTranscriptCGPADesc->TabIndex = 2;
+            this->lblTranscriptCGPADesc->Text = L"Out of 4.00";
+            // 
+            // lblTranscriptCGPAValue
+            // 
+            this->lblTranscriptCGPAValue->AutoSize = true;
+            this->lblTranscriptCGPAValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptCGPAValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblTranscriptCGPAValue->Location = System::Drawing::Point(9, 42);
+            this->lblTranscriptCGPAValue->Name = L"lblTranscriptCGPAValue";
+            this->lblTranscriptCGPAValue->Size = System::Drawing::Size(130, 68);
+            this->lblTranscriptCGPAValue->TabIndex = 1;
+            this->lblTranscriptCGPAValue->Text = L"3.65";
+            // 
+            // lblTranscriptCGPATitle
+            // 
+            this->lblTranscriptCGPATitle->AutoSize = true;
+            this->lblTranscriptCGPATitle->Location = System::Drawing::Point(15, 10);
+            this->lblTranscriptCGPATitle->Name = L"lblTranscriptCGPATitle";
+            this->lblTranscriptCGPATitle->Size = System::Drawing::Size(184, 32);
+            this->lblTranscriptCGPATitle->TabIndex = 0;
+            this->lblTranscriptCGPATitle->Text = L"Cumulative GPA";
+            // 
+            // pnlTranscriptInfo
+            // 
+            this->pnlTranscriptInfo->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptNotice);
+            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptID);
+            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptProgramme);
+            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptName);
+            this->pnlTranscriptInfo->Controls->Add(this->pnlTranscriptAccent);
+            this->pnlTranscriptInfo->Location = System::Drawing::Point(20, 20);
+            this->pnlTranscriptInfo->Name = L"pnlTranscriptInfo";
+            this->pnlTranscriptInfo->Size = System::Drawing::Size(1445, 130);
+            this->pnlTranscriptInfo->TabIndex = 0;
+            // 
+            // lblTranscriptNotice
+            // 
+            this->lblTranscriptNotice->AutoSize = true;
+            this->lblTranscriptNotice->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptNotice->Location = System::Drawing::Point(1162, 10);
+            this->lblTranscriptNotice->Name = L"lblTranscriptNotice";
+            this->lblTranscriptNotice->Size = System::Drawing::Size(271, 30);
+            this->lblTranscriptNotice->TabIndex = 4;
+            this->lblTranscriptNotice->Text = L"UNOFFICIAL TRANSCRIPT";
+            // 
+            // lblTranscriptID
+            // 
+            this->lblTranscriptID->AutoSize = true;
+            this->lblTranscriptID->Location = System::Drawing::Point(20, 95);
+            this->lblTranscriptID->Name = L"lblTranscriptID";
+            this->lblTranscriptID->Size = System::Drawing::Size(243, 32);
+            this->lblTranscriptID->TabIndex = 3;
+            this->lblTranscriptID->Text = L"Student ID: 00000000";
+            // 
+            // lblTranscriptProgramme
+            // 
+            this->lblTranscriptProgramme->AutoSize = true;
+            this->lblTranscriptProgramme->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptProgramme->Location = System::Drawing::Point(21, 58);
+            this->lblTranscriptProgramme->Name = L"lblTranscriptProgramme";
+            this->lblTranscriptProgramme->Size = System::Drawing::Size(279, 37);
+            this->lblTranscriptProgramme->TabIndex = 2;
+            this->lblTranscriptProgramme->Text = L"BSc Computer Science";
+            // 
+            // lblTranscriptName
+            // 
+            this->lblTranscriptName->AutoSize = true;
+            this->lblTranscriptName->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblTranscriptName->Location = System::Drawing::Point(18, 3);
+            this->lblTranscriptName->Name = L"lblTranscriptName";
+            this->lblTranscriptName->Size = System::Drawing::Size(308, 57);
+            this->lblTranscriptName->TabIndex = 1;
+            this->lblTranscriptName->Text = L"Student Name";
+            // 
+            // pnlTranscriptAccent
+            // 
+            this->pnlTranscriptAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
+                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
+            this->pnlTranscriptAccent->Dock = System::Windows::Forms::DockStyle::Left;
+            this->pnlTranscriptAccent->Location = System::Drawing::Point(0, 0);
+            this->pnlTranscriptAccent->Name = L"pnlTranscriptAccent";
+            this->pnlTranscriptAccent->Size = System::Drawing::Size(5, 130);
+            this->pnlTranscriptAccent->TabIndex = 0;
             // 
             // pnlAttendance
             // 
@@ -1771,16 +1275,15 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlAttendance->Size = System::Drawing::Size(1465, 716);
             this->pnlAttendance->TabIndex = 3;
             this->pnlAttendance->Visible = false;
-            this->pnlAttendance->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &frmStudents::pnlAttendance_Paint);
             // 
             // dgvAttendance
             // 
             this->dgvAttendance->AllowUserToAddRows = false;
             this->dgvAttendance->AllowUserToDeleteRows = false;
             this->dgvAttendance->AllowUserToResizeColumns = false;
-            dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+            dataGridViewCellStyle31->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
                 static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->dgvAttendance->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            this->dgvAttendance->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle31;
             this->dgvAttendance->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
@@ -1789,31 +1292,31 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->dgvAttendance->BorderStyle = System::Windows::Forms::BorderStyle::None;
             this->dgvAttendance->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::SingleHorizontal;
             this->dgvAttendance->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-            dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            dataGridViewCellStyle32->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle32->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle32->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle5->ForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            dataGridViewCellStyle32->ForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle32->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle5->SelectionForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-            this->dgvAttendance->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle32->SelectionForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle32->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+            this->dgvAttendance->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle32;
             this->dgvAttendance->ColumnHeadersHeight = 40;
             this->dgvAttendance->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
-            dataGridViewCellStyle6->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle6->BackColor = System::Drawing::Color::White;
-            dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle33->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle33->BackColor = System::Drawing::Color::White;
+            dataGridViewCellStyle33->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle6->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
-                static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
-            dataGridViewCellStyle6->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+            dataGridViewCellStyle33->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle6->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-            this->dgvAttendance->DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle33->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
+                static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
+            dataGridViewCellStyle33->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+                static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            dataGridViewCellStyle33->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+            this->dgvAttendance->DefaultCellStyle = dataGridViewCellStyle33;
             this->dgvAttendance->EnableHeadersVisualStyles = false;
             this->dgvAttendance->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)), static_cast<System::Int32>(static_cast<System::Byte>(230)),
                 static_cast<System::Int32>(static_cast<System::Byte>(230)));
@@ -2043,13 +1546,14 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             // 
             this->cmbAttendanceYear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
                 static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->cmbAttendanceYear->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
             this->cmbAttendanceYear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->cmbAttendanceYear->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->cmbAttendanceYear->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
             this->cmbAttendanceYear->FormattingEnabled = true;
-            this->cmbAttendanceYear->Items->AddRange(gcnew cli::array< System::Object^  >(5) { L"2024/25", L"", L"2025/26", L"", L"2026/27" });
+            this->cmbAttendanceYear->Items->AddRange(gcnew cli::array< System::Object^  >(3) { L"2024/25", L"2025/26", L"2026/27" });
             this->cmbAttendanceYear->Location = System::Drawing::Point(20, 45);
             this->cmbAttendanceYear->Name = L"cmbAttendanceYear";
             this->cmbAttendanceYear->Size = System::Drawing::Size(230, 44);
@@ -2059,13 +1563,14 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             // 
             this->cmbAttendanceSemester->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
                 static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->cmbAttendanceSemester->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
             this->cmbAttendanceSemester->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->cmbAttendanceSemester->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->cmbAttendanceSemester->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
             this->cmbAttendanceSemester->FormattingEnabled = true;
-            this->cmbAttendanceSemester->Items->AddRange(gcnew cli::array< System::Object^  >(5) { L"Fall", L"", L"Spring", L"", L"Summer" });
+            this->cmbAttendanceSemester->Items->AddRange(gcnew cli::array< System::Object^  >(3) { L"Fall", L"Spring", L"Summer" });
             this->cmbAttendanceSemester->Location = System::Drawing::Point(300, 45);
             this->cmbAttendanceSemester->Name = L"cmbAttendanceSemester";
             this->cmbAttendanceSemester->Size = System::Drawing::Size(200, 44);
@@ -2093,334 +1598,759 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->lblAttendanceYear->TabIndex = 1;
             this->lblAttendanceYear->Text = L"Academic Year";
             // 
-            // pnlTranscript
+            // pnlGrades
             // 
-            this->pnlTranscript->AutoScroll = true;
-            this->pnlTranscript->Controls->Add(this->lblTranscriptDisclaimer);
-            this->pnlTranscript->Controls->Add(this->dgvTranscript);
-            this->pnlTranscript->Controls->Add(this->lblAcademicRecord);
-            this->pnlTranscript->Controls->Add(this->tlpTranscriptSummary);
-            this->pnlTranscript->Controls->Add(this->pnlTranscriptInfo);
-            this->pnlTranscript->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlTranscript->Location = System::Drawing::Point(0, 0);
-            this->pnlTranscript->Name = L"pnlTranscript";
-            this->pnlTranscript->Size = System::Drawing::Size(1465, 716);
-            this->pnlTranscript->TabIndex = 4;
-            this->pnlTranscript->Visible = false;
+            this->pnlGrades->AutoScroll = true;
+            this->pnlGrades->Controls->Add(this->dgvGrades);
+            this->pnlGrades->Controls->Add(this->lblCourseResults);
+            this->pnlGrades->Controls->Add(this->tlpGradesSummary);
+            this->pnlGrades->Controls->Add(this->pnlGradesFilter);
+            this->pnlGrades->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlGrades->Location = System::Drawing::Point(0, 0);
+            this->pnlGrades->Name = L"pnlGrades";
+            this->pnlGrades->Size = System::Drawing::Size(1465, 716);
+            this->pnlGrades->TabIndex = 2;
+            this->pnlGrades->Visible = false;
             // 
-            // pnlTranscriptInfo
+            // dgvGrades
             // 
-            this->pnlTranscriptInfo->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptNotice);
-            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptID);
-            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptProgramme);
-            this->pnlTranscriptInfo->Controls->Add(this->lblTranscriptName);
-            this->pnlTranscriptInfo->Controls->Add(this->pnlTranscriptAccent);
-            this->pnlTranscriptInfo->Location = System::Drawing::Point(20, 20);
-            this->pnlTranscriptInfo->Name = L"pnlTranscriptInfo";
-            this->pnlTranscriptInfo->Size = System::Drawing::Size(1445, 130);
-            this->pnlTranscriptInfo->TabIndex = 0;
-            // 
-            // pnlTranscriptAccent
-            // 
-            this->pnlTranscriptAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
-                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
-            this->pnlTranscriptAccent->Dock = System::Windows::Forms::DockStyle::Left;
-            this->pnlTranscriptAccent->Location = System::Drawing::Point(0, 0);
-            this->pnlTranscriptAccent->Name = L"pnlTranscriptAccent";
-            this->pnlTranscriptAccent->Size = System::Drawing::Size(5, 130);
-            this->pnlTranscriptAccent->TabIndex = 0;
-            // 
-            // lblTranscriptName
-            // 
-            this->lblTranscriptName->AutoSize = true;
-            this->lblTranscriptName->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptName->Location = System::Drawing::Point(18, 3);
-            this->lblTranscriptName->Name = L"lblTranscriptName";
-            this->lblTranscriptName->Size = System::Drawing::Size(308, 57);
-            this->lblTranscriptName->TabIndex = 1;
-            this->lblTranscriptName->Text = L"Student Name";
-            // 
-            // lblTranscriptProgramme
-            // 
-            this->lblTranscriptProgramme->AutoSize = true;
-            this->lblTranscriptProgramme->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptProgramme->Location = System::Drawing::Point(21, 58);
-            this->lblTranscriptProgramme->Name = L"lblTranscriptProgramme";
-            this->lblTranscriptProgramme->Size = System::Drawing::Size(279, 37);
-            this->lblTranscriptProgramme->TabIndex = 2;
-            this->lblTranscriptProgramme->Text = L"BSc Computer Science";
-            // 
-            // lblTranscriptID
-            // 
-            this->lblTranscriptID->AutoSize = true;
-            this->lblTranscriptID->Location = System::Drawing::Point(20, 95);
-            this->lblTranscriptID->Name = L"lblTranscriptID";
-            this->lblTranscriptID->Size = System::Drawing::Size(243, 32);
-            this->lblTranscriptID->TabIndex = 3;
-            this->lblTranscriptID->Text = L"Student ID: 00000000";
-            // 
-            // lblTranscriptNotice
-            // 
-            this->lblTranscriptNotice->AutoSize = true;
-            this->lblTranscriptNotice->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptNotice->Location = System::Drawing::Point(1162, 10);
-            this->lblTranscriptNotice->Name = L"lblTranscriptNotice";
-            this->lblTranscriptNotice->Size = System::Drawing::Size(271, 30);
-            this->lblTranscriptNotice->TabIndex = 4;
-            this->lblTranscriptNotice->Text = L"UNOFFICIAL TRANSCRIPT";
-            // 
-            // tlpTranscriptSummary
-            // 
-            this->tlpTranscriptSummary->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
-                | System::Windows::Forms::AnchorStyles::Right));
-            this->tlpTranscriptSummary->ColumnCount = 3;
-            this->tlpTranscriptSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                33.33F)));
-            this->tlpTranscriptSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                33.33F)));
-            this->tlpTranscriptSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
-                33.34F)));
-            this->tlpTranscriptSummary->Controls->Add(this->pnlTranscriptEarned, 2, 0);
-            this->tlpTranscriptSummary->Controls->Add(this->pnlTranscriptAttempted, 1, 0);
-            this->tlpTranscriptSummary->Controls->Add(this->pnlTranscriptCGPA, 0, 0);
-            this->tlpTranscriptSummary->GrowStyle = System::Windows::Forms::TableLayoutPanelGrowStyle::FixedSize;
-            this->tlpTranscriptSummary->Location = System::Drawing::Point(20, 170);
-            this->tlpTranscriptSummary->Name = L"tlpTranscriptSummary";
-            this->tlpTranscriptSummary->RowCount = 1;
-            this->tlpTranscriptSummary->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent,
-                100)));
-            this->tlpTranscriptSummary->Size = System::Drawing::Size(1445, 140);
-            this->tlpTranscriptSummary->TabIndex = 3;
-            // 
-            // pnlTranscriptEarned
-            // 
-            this->pnlTranscriptEarned->BackColor = System::Drawing::Color::White;
-            this->pnlTranscriptEarned->Controls->Add(this->lblTranscriptEarnedDesc);
-            this->pnlTranscriptEarned->Controls->Add(this->lblTranscriptEarnedValue);
-            this->pnlTranscriptEarned->Controls->Add(this->lblTranscriptEarnedTitle);
-            this->pnlTranscriptEarned->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlTranscriptEarned->Location = System::Drawing::Point(972, 0);
-            this->pnlTranscriptEarned->Margin = System::Windows::Forms::Padding(10, 0, 0, 0);
-            this->pnlTranscriptEarned->Name = L"pnlTranscriptEarned";
-            this->pnlTranscriptEarned->Size = System::Drawing::Size(473, 140);
-            this->pnlTranscriptEarned->TabIndex = 2;
-            // 
-            // lblTranscriptEarnedDesc
-            // 
-            this->lblTranscriptEarnedDesc->AutoSize = true;
-            this->lblTranscriptEarnedDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptEarnedDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblTranscriptEarnedDesc->Location = System::Drawing::Point(15, 105);
-            this->lblTranscriptEarnedDesc->Name = L"lblTranscriptEarnedDesc";
-            this->lblTranscriptEarnedDesc->Size = System::Drawing::Size(196, 30);
-            this->lblTranscriptEarnedDesc->TabIndex = 8;
-            this->lblTranscriptEarnedDesc->Text = L"Total Passed Credits";
-            // 
-            // lblTranscriptEarnedValue
-            // 
-            this->lblTranscriptEarnedValue->AutoSize = true;
-            this->lblTranscriptEarnedValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptEarnedValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblTranscriptEarnedValue->Location = System::Drawing::Point(9, 42);
-            this->lblTranscriptEarnedValue->Name = L"lblTranscriptEarnedValue";
-            this->lblTranscriptEarnedValue->Size = System::Drawing::Size(130, 68);
-            this->lblTranscriptEarnedValue->TabIndex = 7;
-            this->lblTranscriptEarnedValue->Text = L"18.5";
-            // 
-            // lblTranscriptEarnedTitle
-            // 
-            this->lblTranscriptEarnedTitle->AutoSize = true;
-            this->lblTranscriptEarnedTitle->Location = System::Drawing::Point(15, 10);
-            this->lblTranscriptEarnedTitle->Name = L"lblTranscriptEarnedTitle";
-            this->lblTranscriptEarnedTitle->Size = System::Drawing::Size(168, 32);
-            this->lblTranscriptEarnedTitle->TabIndex = 6;
-            this->lblTranscriptEarnedTitle->Text = L"Earned Credits";
-            // 
-            // pnlTranscriptAttempted
-            // 
-            this->pnlTranscriptAttempted->BackColor = System::Drawing::Color::White;
-            this->pnlTranscriptAttempted->Controls->Add(this->lblTranscriptAttemptedDesc);
-            this->pnlTranscriptAttempted->Controls->Add(this->lblTranscriptAttemptedValue);
-            this->pnlTranscriptAttempted->Controls->Add(this->lblTranscriptAttemptedTitle);
-            this->pnlTranscriptAttempted->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlTranscriptAttempted->Location = System::Drawing::Point(486, 0);
-            this->pnlTranscriptAttempted->Margin = System::Windows::Forms::Padding(5, 0, 5, 0);
-            this->pnlTranscriptAttempted->Name = L"pnlTranscriptAttempted";
-            this->pnlTranscriptAttempted->Size = System::Drawing::Size(471, 140);
-            this->pnlTranscriptAttempted->TabIndex = 1;
-            // 
-            // lblTranscriptAttemptedDesc
-            // 
-            this->lblTranscriptAttemptedDesc->AutoSize = true;
-            this->lblTranscriptAttemptedDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptAttemptedDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblTranscriptAttemptedDesc->Location = System::Drawing::Point(15, 105);
-            this->lblTranscriptAttemptedDesc->Name = L"lblTranscriptAttemptedDesc";
-            this->lblTranscriptAttemptedDesc->Size = System::Drawing::Size(200, 30);
-            this->lblTranscriptAttemptedDesc->TabIndex = 5;
-            this->lblTranscriptAttemptedDesc->Text = L"Total Graded Credits";
-            // 
-            // lblTranscriptAttemptedValue
-            // 
-            this->lblTranscriptAttemptedValue->AutoSize = true;
-            this->lblTranscriptAttemptedValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold,
-                System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-            this->lblTranscriptAttemptedValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblTranscriptAttemptedValue->Location = System::Drawing::Point(9, 42);
-            this->lblTranscriptAttemptedValue->Name = L"lblTranscriptAttemptedValue";
-            this->lblTranscriptAttemptedValue->Size = System::Drawing::Size(130, 68);
-            this->lblTranscriptAttemptedValue->TabIndex = 4;
-            this->lblTranscriptAttemptedValue->Text = L"19.5";
-            // 
-            // lblTranscriptAttemptedTitle
-            // 
-            this->lblTranscriptAttemptedTitle->AutoSize = true;
-            this->lblTranscriptAttemptedTitle->Location = System::Drawing::Point(15, 10);
-            this->lblTranscriptAttemptedTitle->Name = L"lblTranscriptAttemptedTitle";
-            this->lblTranscriptAttemptedTitle->Size = System::Drawing::Size(209, 32);
-            this->lblTranscriptAttemptedTitle->TabIndex = 3;
-            this->lblTranscriptAttemptedTitle->Text = L"Attempted Credits";
-            // 
-            // pnlTranscriptCGPA
-            // 
-            this->pnlTranscriptCGPA->BackColor = System::Drawing::Color::White;
-            this->pnlTranscriptCGPA->Controls->Add(this->lblTranscriptCGPADesc);
-            this->pnlTranscriptCGPA->Controls->Add(this->lblTranscriptCGPAValue);
-            this->pnlTranscriptCGPA->Controls->Add(this->lblTranscriptCGPATitle);
-            this->pnlTranscriptCGPA->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->pnlTranscriptCGPA->Location = System::Drawing::Point(0, 0);
-            this->pnlTranscriptCGPA->Margin = System::Windows::Forms::Padding(0, 0, 10, 0);
-            this->pnlTranscriptCGPA->Name = L"pnlTranscriptCGPA";
-            this->pnlTranscriptCGPA->Size = System::Drawing::Size(471, 140);
-            this->pnlTranscriptCGPA->TabIndex = 0;
-            // 
-            // lblTranscriptCGPADesc
-            // 
-            this->lblTranscriptCGPADesc->AutoSize = true;
-            this->lblTranscriptCGPADesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptCGPADesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
-                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblTranscriptCGPADesc->Location = System::Drawing::Point(15, 105);
-            this->lblTranscriptCGPADesc->Name = L"lblTranscriptCGPADesc";
-            this->lblTranscriptCGPADesc->Size = System::Drawing::Size(117, 30);
-            this->lblTranscriptCGPADesc->TabIndex = 2;
-            this->lblTranscriptCGPADesc->Text = L"Out of 4.00";
-            // 
-            // lblTranscriptCGPAValue
-            // 
-            this->lblTranscriptCGPAValue->AutoSize = true;
-            this->lblTranscriptCGPAValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->lblTranscriptCGPAValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            this->lblTranscriptCGPAValue->Location = System::Drawing::Point(9, 42);
-            this->lblTranscriptCGPAValue->Name = L"lblTranscriptCGPAValue";
-            this->lblTranscriptCGPAValue->Size = System::Drawing::Size(130, 68);
-            this->lblTranscriptCGPAValue->TabIndex = 1;
-            this->lblTranscriptCGPAValue->Text = L"3.65";
-            // 
-            // lblTranscriptCGPATitle
-            // 
-            this->lblTranscriptCGPATitle->AutoSize = true;
-            this->lblTranscriptCGPATitle->Location = System::Drawing::Point(15, 10);
-            this->lblTranscriptCGPATitle->Name = L"lblTranscriptCGPATitle";
-            this->lblTranscriptCGPATitle->Size = System::Drawing::Size(184, 32);
-            this->lblTranscriptCGPATitle->TabIndex = 0;
-            this->lblTranscriptCGPATitle->Text = L"Cumulative GPA";
-            // 
-            // dgvTranscript
-            // 
-            this->dgvTranscript->AllowUserToAddRows = false;
-            this->dgvTranscript->AllowUserToDeleteRows = false;
-            this->dgvTranscript->AllowUserToResizeColumns = false;
-            dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+            this->dgvGrades->AllowUserToAddRows = false;
+            this->dgvGrades->AllowUserToDeleteRows = false;
+            this->dgvGrades->AllowUserToResizeColumns = false;
+            dataGridViewCellStyle34->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
                 static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->dgvTranscript->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this->dgvTranscript->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+            this->dgvGrades->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle34;
+            this->dgvGrades->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
                 | System::Windows::Forms::AnchorStyles::Left)
                 | System::Windows::Forms::AnchorStyles::Right));
-            this->dgvTranscript->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-            this->dgvTranscript->BackgroundColor = System::Drawing::Color::White;
-            this->dgvTranscript->BorderStyle = System::Windows::Forms::BorderStyle::None;
-            this->dgvTranscript->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::SingleHorizontal;
-            this->dgvTranscript->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-            dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            this->dgvGrades->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+            this->dgvGrades->BackgroundColor = System::Drawing::Color::White;
+            this->dgvGrades->BorderStyle = System::Windows::Forms::BorderStyle::None;
+            this->dgvGrades->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::SingleHorizontal;
+            this->dgvGrades->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+            dataGridViewCellStyle35->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle35->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle35->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle2->ForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+            dataGridViewCellStyle35->ForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle35->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
                 static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle2->SelectionForeColor = System::Drawing::Color::White;
-            dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-            this->dgvTranscript->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this->dgvTranscript->ColumnHeadersHeight = 40;
-            this->dgvTranscript->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
-            dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle3->BackColor = System::Drawing::Color::White;
-            dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle35->SelectionForeColor = System::Drawing::Color::White;
+            dataGridViewCellStyle35->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+            this->dgvGrades->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle35;
+            this->dgvGrades->ColumnHeadersHeight = 40;
+            this->dgvGrades->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
+            dataGridViewCellStyle36->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle36->BackColor = System::Drawing::Color::White;
+            dataGridViewCellStyle36->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
-                static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
-                static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
-            dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+            dataGridViewCellStyle36->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
                 static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-            dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-            this->dgvTranscript->DefaultCellStyle = dataGridViewCellStyle3;
-            this->dgvTranscript->EnableHeadersVisualStyles = false;
-            this->dgvTranscript->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)), static_cast<System::Int32>(static_cast<System::Byte>(230)),
+            dataGridViewCellStyle36->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(235)),
+                static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(225)));
+            dataGridViewCellStyle36->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)),
+                static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            dataGridViewCellStyle36->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+            this->dgvGrades->DefaultCellStyle = dataGridViewCellStyle36;
+            this->dgvGrades->EnableHeadersVisualStyles = false;
+            this->dgvGrades->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)), static_cast<System::Int32>(static_cast<System::Byte>(230)),
                 static_cast<System::Int32>(static_cast<System::Byte>(230)));
-            this->dgvTranscript->Location = System::Drawing::Point(20, 380);
-            this->dgvTranscript->MultiSelect = false;
-            this->dgvTranscript->Name = L"dgvTranscript";
-            this->dgvTranscript->ReadOnly = true;
-            this->dgvTranscript->RowHeadersVisible = false;
-            this->dgvTranscript->RowHeadersWidth = 72;
-            this->dgvTranscript->RowTemplate->Height = 35;
-            this->dgvTranscript->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-            this->dgvTranscript->Size = System::Drawing::Size(1445, 250);
-            this->dgvTranscript->TabIndex = 6;
+            this->dgvGrades->Location = System::Drawing::Point(20, 360);
+            this->dgvGrades->MultiSelect = false;
+            this->dgvGrades->Name = L"dgvGrades";
+            this->dgvGrades->ReadOnly = true;
+            this->dgvGrades->RowHeadersVisible = false;
+            this->dgvGrades->RowHeadersWidth = 72;
+            this->dgvGrades->RowTemplate->Height = 35;
+            this->dgvGrades->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+            this->dgvGrades->Size = System::Drawing::Size(1445, 260);
+            this->dgvGrades->TabIndex = 4;
             // 
-            // lblAcademicRecord
+            // lblCourseResults
             // 
-            this->lblAcademicRecord->AutoSize = true;
-            this->lblAcademicRecord->BackColor = System::Drawing::Color::Transparent;
-            this->lblAcademicRecord->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->lblCourseResults->AutoSize = true;
+            this->lblCourseResults->BackColor = System::Drawing::Color::Transparent;
+            this->lblCourseResults->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->lblAcademicRecord->Location = System::Drawing::Point(20, 330);
-            this->lblAcademicRecord->Name = L"lblAcademicRecord";
-            this->lblAcademicRecord->Size = System::Drawing::Size(294, 46);
-            this->lblAcademicRecord->TabIndex = 5;
-            this->lblAcademicRecord->Text = L"Academic Record";
+            this->lblCourseResults->Location = System::Drawing::Point(20, 310);
+            this->lblCourseResults->Name = L"lblCourseResults";
+            this->lblCourseResults->Size = System::Drawing::Size(252, 46);
+            this->lblCourseResults->TabIndex = 3;
+            this->lblCourseResults->Text = L"Course Results";
             // 
-            // lblTranscriptDisclaimer
+            // tlpGradesSummary
             // 
-            this->lblTranscriptDisclaimer->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Bottom | System::Windows::Forms::AnchorStyles::Left));
-            this->lblTranscriptDisclaimer->AutoSize = true;
-            this->lblTranscriptDisclaimer->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Italic, System::Drawing::GraphicsUnit::Point,
+            this->tlpGradesSummary->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->tlpGradesSummary->ColumnCount = 3;
+            this->tlpGradesSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                33.33F)));
+            this->tlpGradesSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                33.33F)));
+            this->tlpGradesSummary->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                33.34F)));
+            this->tlpGradesSummary->Controls->Add(this->pnlEarnedCredits, 2, 0);
+            this->tlpGradesSummary->Controls->Add(this->pnlAttemptedCredits, 1, 0);
+            this->tlpGradesSummary->Controls->Add(this->pnlSemesterGPA, 0, 0);
+            this->tlpGradesSummary->GrowStyle = System::Windows::Forms::TableLayoutPanelGrowStyle::FixedSize;
+            this->tlpGradesSummary->Location = System::Drawing::Point(20, 150);
+            this->tlpGradesSummary->Name = L"tlpGradesSummary";
+            this->tlpGradesSummary->RowCount = 1;
+            this->tlpGradesSummary->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent, 100)));
+            this->tlpGradesSummary->Size = System::Drawing::Size(1445, 140);
+            this->tlpGradesSummary->TabIndex = 2;
+            // 
+            // pnlEarnedCredits
+            // 
+            this->pnlEarnedCredits->BackColor = System::Drawing::Color::White;
+            this->pnlEarnedCredits->Controls->Add(this->lblEarnedCreditsDesc);
+            this->pnlEarnedCredits->Controls->Add(this->lblEarnedCreditsValue);
+            this->pnlEarnedCredits->Controls->Add(this->lblEarnedCreditsTitle);
+            this->pnlEarnedCredits->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlEarnedCredits->Location = System::Drawing::Point(972, 0);
+            this->pnlEarnedCredits->Margin = System::Windows::Forms::Padding(10, 0, 0, 0);
+            this->pnlEarnedCredits->Name = L"pnlEarnedCredits";
+            this->pnlEarnedCredits->Size = System::Drawing::Size(473, 140);
+            this->pnlEarnedCredits->TabIndex = 2;
+            // 
+            // lblEarnedCreditsDesc
+            // 
+            this->lblEarnedCreditsDesc->AutoSize = true;
+            this->lblEarnedCreditsDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->lblTranscriptDisclaimer->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+            this->lblEarnedCreditsDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
                 static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
-            this->lblTranscriptDisclaimer->Location = System::Drawing::Point(230, 671);
-            this->lblTranscriptDisclaimer->Name = L"lblTranscriptDisclaimer";
-            this->lblTranscriptDisclaimer->Size = System::Drawing::Size(548, 30);
-            this->lblTranscriptDisclaimer->TabIndex = 7;
-            this->lblTranscriptDisclaimer->Text = L"For official transcripts, contact the university administration.";
+            this->lblEarnedCreditsDesc->Location = System::Drawing::Point(15, 105);
+            this->lblEarnedCreditsDesc->Name = L"lblEarnedCreditsDesc";
+            this->lblEarnedCreditsDesc->Size = System::Drawing::Size(222, 30);
+            this->lblEarnedCreditsDesc->TabIndex = 8;
+            this->lblEarnedCreditsDesc->Text = L"Succesfully Completed";
+            // 
+            // lblEarnedCreditsValue
+            // 
+            this->lblEarnedCreditsValue->AutoSize = true;
+            this->lblEarnedCreditsValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblEarnedCreditsValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblEarnedCreditsValue->Location = System::Drawing::Point(9, 42);
+            this->lblEarnedCreditsValue->Name = L"lblEarnedCreditsValue";
+            this->lblEarnedCreditsValue->Size = System::Drawing::Size(101, 68);
+            this->lblEarnedCreditsValue->TabIndex = 7;
+            this->lblEarnedCreditsValue->Text = L"3.5";
+            // 
+            // lblEarnedCreditsTitle
+            // 
+            this->lblEarnedCreditsTitle->AutoSize = true;
+            this->lblEarnedCreditsTitle->Location = System::Drawing::Point(15, 10);
+            this->lblEarnedCreditsTitle->Name = L"lblEarnedCreditsTitle";
+            this->lblEarnedCreditsTitle->Size = System::Drawing::Size(168, 32);
+            this->lblEarnedCreditsTitle->TabIndex = 6;
+            this->lblEarnedCreditsTitle->Text = L"Earned Credits";
+            // 
+            // pnlAttemptedCredits
+            // 
+            this->pnlAttemptedCredits->BackColor = System::Drawing::Color::White;
+            this->pnlAttemptedCredits->Controls->Add(this->lblAttemptedCreditsDesc);
+            this->pnlAttemptedCredits->Controls->Add(this->lblAttemptedCreditsValue);
+            this->pnlAttemptedCredits->Controls->Add(this->lblAttemptedCreditsTitle);
+            this->pnlAttemptedCredits->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlAttemptedCredits->Location = System::Drawing::Point(486, 0);
+            this->pnlAttemptedCredits->Margin = System::Windows::Forms::Padding(5, 0, 5, 0);
+            this->pnlAttemptedCredits->Name = L"pnlAttemptedCredits";
+            this->pnlAttemptedCredits->Size = System::Drawing::Size(471, 140);
+            this->pnlAttemptedCredits->TabIndex = 1;
+            // 
+            // lblAttemptedCreditsDesc
+            // 
+            this->lblAttemptedCreditsDesc->AutoSize = true;
+            this->lblAttemptedCreditsDesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblAttemptedCreditsDesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblAttemptedCreditsDesc->Location = System::Drawing::Point(15, 105);
+            this->lblAttemptedCreditsDesc->Name = L"lblAttemptedCreditsDesc";
+            this->lblAttemptedCreditsDesc->Size = System::Drawing::Size(220, 30);
+            this->lblAttemptedCreditsDesc->TabIndex = 5;
+            this->lblAttemptedCreditsDesc->Text = L"Graded Course Credits";
+            // 
+            // lblAttemptedCreditsValue
+            // 
+            this->lblAttemptedCreditsValue->AutoSize = true;
+            this->lblAttemptedCreditsValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblAttemptedCreditsValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblAttemptedCreditsValue->Location = System::Drawing::Point(9, 42);
+            this->lblAttemptedCreditsValue->Name = L"lblAttemptedCreditsValue";
+            this->lblAttemptedCreditsValue->Size = System::Drawing::Size(101, 68);
+            this->lblAttemptedCreditsValue->TabIndex = 4;
+            this->lblAttemptedCreditsValue->Text = L"3.5";
+            // 
+            // lblAttemptedCreditsTitle
+            // 
+            this->lblAttemptedCreditsTitle->AutoSize = true;
+            this->lblAttemptedCreditsTitle->Location = System::Drawing::Point(15, 10);
+            this->lblAttemptedCreditsTitle->Name = L"lblAttemptedCreditsTitle";
+            this->lblAttemptedCreditsTitle->Size = System::Drawing::Size(209, 32);
+            this->lblAttemptedCreditsTitle->TabIndex = 3;
+            this->lblAttemptedCreditsTitle->Text = L"Attempted Credits";
+            // 
+            // pnlSemesterGPA
+            // 
+            this->pnlSemesterGPA->BackColor = System::Drawing::Color::White;
+            this->pnlSemesterGPA->Controls->Add(this->lblSemesterGPADesc);
+            this->pnlSemesterGPA->Controls->Add(this->lblSemesterGPAValue);
+            this->pnlSemesterGPA->Controls->Add(this->lblSemesterGPATitle);
+            this->pnlSemesterGPA->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlSemesterGPA->Location = System::Drawing::Point(0, 0);
+            this->pnlSemesterGPA->Margin = System::Windows::Forms::Padding(0, 0, 10, 0);
+            this->pnlSemesterGPA->Name = L"pnlSemesterGPA";
+            this->pnlSemesterGPA->Size = System::Drawing::Size(471, 140);
+            this->pnlSemesterGPA->TabIndex = 0;
+            // 
+            // lblSemesterGPADesc
+            // 
+            this->lblSemesterGPADesc->AutoSize = true;
+            this->lblSemesterGPADesc->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblSemesterGPADesc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblSemesterGPADesc->Location = System::Drawing::Point(15, 105);
+            this->lblSemesterGPADesc->Name = L"lblSemesterGPADesc";
+            this->lblSemesterGPADesc->Size = System::Drawing::Size(117, 30);
+            this->lblSemesterGPADesc->TabIndex = 2;
+            this->lblSemesterGPADesc->Text = L"Out of 4.00";
+            // 
+            // lblSemesterGPAValue
+            // 
+            this->lblSemesterGPAValue->AutoSize = true;
+            this->lblSemesterGPAValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 21.85714F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblSemesterGPAValue->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblSemesterGPAValue->Location = System::Drawing::Point(9, 42);
+            this->lblSemesterGPAValue->Name = L"lblSemesterGPAValue";
+            this->lblSemesterGPAValue->Size = System::Drawing::Size(130, 68);
+            this->lblSemesterGPAValue->TabIndex = 1;
+            this->lblSemesterGPAValue->Text = L"3.65";
+            // 
+            // lblSemesterGPATitle
+            // 
+            this->lblSemesterGPATitle->AutoSize = true;
+            this->lblSemesterGPATitle->Location = System::Drawing::Point(15, 10);
+            this->lblSemesterGPATitle->Name = L"lblSemesterGPATitle";
+            this->lblSemesterGPATitle->Size = System::Drawing::Size(162, 32);
+            this->lblSemesterGPATitle->TabIndex = 0;
+            this->lblSemesterGPATitle->Text = L"Semester GPA";
+            // 
+            // pnlGradesFilter
+            // 
+            this->pnlGradesFilter->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->pnlGradesFilter->BackColor = System::Drawing::Color::White;
+            this->pnlGradesFilter->Controls->Add(this->btnViewGrades);
+            this->pnlGradesFilter->Controls->Add(this->cmbGradeYear);
+            this->pnlGradesFilter->Controls->Add(this->cmbGradeSemester);
+            this->pnlGradesFilter->Controls->Add(this->lblGradeSemester);
+            this->pnlGradesFilter->Controls->Add(this->lblGradeYear);
+            this->pnlGradesFilter->Location = System::Drawing::Point(20, 20);
+            this->pnlGradesFilter->Name = L"pnlGradesFilter";
+            this->pnlGradesFilter->Size = System::Drawing::Size(1445, 110);
+            this->pnlGradesFilter->TabIndex = 0;
+            // 
+            // btnViewGrades
+            // 
+            this->btnViewGrades->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+                static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->btnViewGrades->Cursor = System::Windows::Forms::Cursors::Hand;
+            this->btnViewGrades->FlatAppearance->BorderSize = 0;
+            this->btnViewGrades->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnViewGrades->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->btnViewGrades->ForeColor = System::Drawing::Color::White;
+            this->btnViewGrades->Location = System::Drawing::Point(542, 45);
+            this->btnViewGrades->Name = L"btnViewGrades";
+            this->btnViewGrades->Size = System::Drawing::Size(212, 40);
+            this->btnViewGrades->TabIndex = 5;
+            this->btnViewGrades->Text = L"View Grades";
+            this->btnViewGrades->UseVisualStyleBackColor = false;
+            // 
+            // cmbGradeYear
+            // 
+            this->cmbGradeYear->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->cmbGradeYear->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+            this->cmbGradeYear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->cmbGradeYear->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->cmbGradeYear->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+                static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->cmbGradeYear->FormattingEnabled = true;
+            this->cmbGradeYear->Items->AddRange(gcnew cli::array< System::Object^  >(3) { L"2024/25", L"2025/26", L"2026/27" });
+            this->cmbGradeYear->Location = System::Drawing::Point(20, 45);
+            this->cmbGradeYear->Name = L"cmbGradeYear";
+            this->cmbGradeYear->Size = System::Drawing::Size(230, 44);
+            this->cmbGradeYear->TabIndex = 4;
+            // 
+            // cmbGradeSemester
+            // 
+            this->cmbGradeSemester->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+                static_cast<System::Int32>(static_cast<System::Byte>(247)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->cmbGradeSemester->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+            this->cmbGradeSemester->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->cmbGradeSemester->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->cmbGradeSemester->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(37)), static_cast<System::Int32>(static_cast<System::Byte>(40)),
+                static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->cmbGradeSemester->FormattingEnabled = true;
+            this->cmbGradeSemester->Items->AddRange(gcnew cli::array< System::Object^  >(3) { L"Fall", L"Spring", L"Summer" });
+            this->cmbGradeSemester->Location = System::Drawing::Point(300, 45);
+            this->cmbGradeSemester->Name = L"cmbGradeSemester";
+            this->cmbGradeSemester->Size = System::Drawing::Size(200, 44);
+            this->cmbGradeSemester->TabIndex = 3;
+            // 
+            // lblGradeSemester
+            // 
+            this->lblGradeSemester->AutoSize = true;
+            this->lblGradeSemester->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblGradeSemester->Location = System::Drawing::Point(300, 10);
+            this->lblGradeSemester->Name = L"lblGradeSemester";
+            this->lblGradeSemester->Size = System::Drawing::Size(113, 32);
+            this->lblGradeSemester->TabIndex = 2;
+            this->lblGradeSemester->Text = L"Semester";
+            // 
+            // lblGradeYear
+            // 
+            this->lblGradeYear->AutoSize = true;
+            this->lblGradeYear->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblGradeYear->Location = System::Drawing::Point(20, 10);
+            this->lblGradeYear->Name = L"lblGradeYear";
+            this->lblGradeYear->Size = System::Drawing::Size(168, 32);
+            this->lblGradeYear->TabIndex = 1;
+            this->lblGradeYear->Text = L"Academic Year";
+            // 
+            // pnlBio
+            // 
+            this->pnlBio->AutoScroll = true;
+            this->pnlBio->Controls->Add(this->tlpProfileDetails);
+            this->pnlBio->Controls->Add(this->pnlProfileBanner);
+            this->pnlBio->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlBio->Location = System::Drawing::Point(0, 0);
+            this->pnlBio->Name = L"pnlBio";
+            this->pnlBio->Size = System::Drawing::Size(1465, 716);
+            this->pnlBio->TabIndex = 1;
+            this->pnlBio->Visible = false;
+            // 
+            // tlpProfileDetails
+            // 
+            this->tlpProfileDetails->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->tlpProfileDetails->ColumnCount = 2;
+            this->tlpProfileDetails->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                50)));
+            this->tlpProfileDetails->ColumnStyles->Add((gcnew System::Windows::Forms::ColumnStyle(System::Windows::Forms::SizeType::Percent,
+                50)));
+            this->tlpProfileDetails->Controls->Add(this->pnlAcademicInfo, 1, 0);
+            this->tlpProfileDetails->Controls->Add(this->pnlPersonalInfo, 0, 0);
+            this->tlpProfileDetails->GrowStyle = System::Windows::Forms::TableLayoutPanelGrowStyle::FixedSize;
+            this->tlpProfileDetails->Location = System::Drawing::Point(20, 191);
+            this->tlpProfileDetails->Name = L"tlpProfileDetails";
+            this->tlpProfileDetails->RowCount = 1;
+            this->tlpProfileDetails->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent, 50)));
+            this->tlpProfileDetails->RowStyles->Add((gcnew System::Windows::Forms::RowStyle(System::Windows::Forms::SizeType::Percent, 50)));
+            this->tlpProfileDetails->Size = System::Drawing::Size(1445, 420);
+            this->tlpProfileDetails->TabIndex = 2;
+            // 
+            // pnlAcademicInfo
+            // 
+            this->pnlAcademicInfo->BackColor = System::Drawing::Color::White;
+            this->pnlAcademicInfo->Controls->Add(this->pnlAcademicAccent);
+            this->pnlAcademicInfo->Controls->Add(this->lblEnrollmentValue);
+            this->pnlAcademicInfo->Controls->Add(this->lblAcademicHeading);
+            this->pnlAcademicInfo->Controls->Add(this->lblEnrollmentTitle);
+            this->pnlAcademicInfo->Controls->Add(this->lblProgrammeTitle);
+            this->pnlAcademicInfo->Controls->Add(this->lblYearGroupValue);
+            this->pnlAcademicInfo->Controls->Add(this->lblProgrammeValue);
+            this->pnlAcademicInfo->Controls->Add(this->lblYearGroupTitle);
+            this->pnlAcademicInfo->Controls->Add(this->lblDepartmentTitle);
+            this->pnlAcademicInfo->Controls->Add(this->lblDepartmentValue);
+            this->pnlAcademicInfo->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlAcademicInfo->Location = System::Drawing::Point(732, 0);
+            this->pnlAcademicInfo->Margin = System::Windows::Forms::Padding(10, 0, 0, 0);
+            this->pnlAcademicInfo->Name = L"pnlAcademicInfo";
+            this->pnlAcademicInfo->Size = System::Drawing::Size(713, 420);
+            this->pnlAcademicInfo->TabIndex = 1;
+            // 
+            // pnlAcademicAccent
+            // 
+            this->pnlAcademicAccent->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->pnlAcademicAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
+                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
+            this->pnlAcademicAccent->Location = System::Drawing::Point(20, 70);
+            this->pnlAcademicAccent->Name = L"pnlAcademicAccent";
+            this->pnlAcademicAccent->Size = System::Drawing::Size(682, 5);
+            this->pnlAcademicAccent->TabIndex = 17;
+            // 
+            // lblEnrollmentValue
+            // 
+            this->lblEnrollmentValue->AutoSize = true;
+            this->lblEnrollmentValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblEnrollmentValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblEnrollmentValue->Location = System::Drawing::Point(21, 365);
+            this->lblEnrollmentValue->Name = L"lblEnrollmentValue";
+            this->lblEnrollmentValue->Size = System::Drawing::Size(250, 37);
+            this->lblEnrollmentValue->TabIndex = 16;
+            this->lblEnrollmentValue->Text = L"02 September 2024";
+            // 
+            // lblAcademicHeading
+            // 
+            this->lblAcademicHeading->AutoSize = true;
+            this->lblAcademicHeading->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblAcademicHeading->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblAcademicHeading->Location = System::Drawing::Point(23, 25);
+            this->lblAcademicHeading->Name = L"lblAcademicHeading";
+            this->lblAcademicHeading->Size = System::Drawing::Size(377, 46);
+            this->lblAcademicHeading->TabIndex = 1;
+            this->lblAcademicHeading->Text = L"Academic Information";
+            // 
+            // lblEnrollmentTitle
+            // 
+            this->lblEnrollmentTitle->AutoSize = true;
+            this->lblEnrollmentTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblEnrollmentTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblEnrollmentTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblEnrollmentTitle->Location = System::Drawing::Point(23, 335);
+            this->lblEnrollmentTitle->Name = L"lblEnrollmentTitle";
+            this->lblEnrollmentTitle->Size = System::Drawing::Size(163, 30);
+            this->lblEnrollmentTitle->TabIndex = 15;
+            this->lblEnrollmentTitle->Text = L"Enrollment Date";
+            // 
+            // lblProgrammeTitle
+            // 
+            this->lblProgrammeTitle->AutoSize = true;
+            this->lblProgrammeTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblProgrammeTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblProgrammeTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblProgrammeTitle->Location = System::Drawing::Point(23, 75);
+            this->lblProgrammeTitle->Name = L"lblProgrammeTitle";
+            this->lblProgrammeTitle->Size = System::Drawing::Size(121, 30);
+            this->lblProgrammeTitle->TabIndex = 9;
+            this->lblProgrammeTitle->Text = L"Programme";
+            // 
+            // lblYearGroupValue
+            // 
+            this->lblYearGroupValue->AutoSize = true;
+            this->lblYearGroupValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblYearGroupValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblYearGroupValue->Location = System::Drawing::Point(21, 288);
+            this->lblYearGroupValue->Name = L"lblYearGroupValue";
+            this->lblYearGroupValue->Size = System::Drawing::Size(175, 37);
+            this->lblYearGroupValue->TabIndex = 14;
+            this->lblYearGroupValue->Text = L"Class of 2028";
+            // 
+            // lblProgrammeValue
+            // 
+            this->lblProgrammeValue->AutoSize = true;
+            this->lblProgrammeValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblProgrammeValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblProgrammeValue->Location = System::Drawing::Point(17, 115);
+            this->lblProgrammeValue->Name = L"lblProgrammeValue";
+            this->lblProgrammeValue->Size = System::Drawing::Size(279, 37);
+            this->lblProgrammeValue->TabIndex = 10;
+            this->lblProgrammeValue->Text = L"BSc Computer Science";
+            // 
+            // lblYearGroupTitle
+            // 
+            this->lblYearGroupTitle->AutoSize = true;
+            this->lblYearGroupTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblYearGroupTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblYearGroupTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblYearGroupTitle->Location = System::Drawing::Point(23, 258);
+            this->lblYearGroupTitle->Name = L"lblYearGroupTitle";
+            this->lblYearGroupTitle->Size = System::Drawing::Size(115, 30);
+            this->lblYearGroupTitle->TabIndex = 13;
+            this->lblYearGroupTitle->Text = L"Year Group";
+            // 
+            // lblDepartmentTitle
+            // 
+            this->lblDepartmentTitle->AutoSize = true;
+            this->lblDepartmentTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblDepartmentTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblDepartmentTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblDepartmentTitle->Location = System::Drawing::Point(23, 171);
+            this->lblDepartmentTitle->Name = L"lblDepartmentTitle";
+            this->lblDepartmentTitle->Size = System::Drawing::Size(124, 30);
+            this->lblDepartmentTitle->TabIndex = 11;
+            this->lblDepartmentTitle->Text = L"Department";
+            // 
+            // lblDepartmentValue
+            // 
+            this->lblDepartmentValue->AutoSize = true;
+            this->lblDepartmentValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblDepartmentValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblDepartmentValue->Location = System::Drawing::Point(21, 201);
+            this->lblDepartmentValue->Name = L"lblDepartmentValue";
+            this->lblDepartmentValue->Size = System::Drawing::Size(530, 37);
+            this->lblDepartmentValue->TabIndex = 12;
+            this->lblDepartmentValue->Text = L"Computer Science and Information Systems";
+            // 
+            // pnlPersonalInfo
+            // 
+            this->pnlPersonalInfo->BackColor = System::Drawing::Color::White;
+            this->pnlPersonalInfo->Controls->Add(this->pnlPersonalAccent);
+            this->pnlPersonalInfo->Controls->Add(this->lblContactValue);
+            this->pnlPersonalInfo->Controls->Add(this->lblContactTitle);
+            this->pnlPersonalInfo->Controls->Add(this->lblEmailValue);
+            this->pnlPersonalInfo->Controls->Add(this->lblEmailTitle);
+            this->pnlPersonalInfo->Controls->Add(this->lblDOBValue);
+            this->pnlPersonalInfo->Controls->Add(this->lblDOBTitle);
+            this->pnlPersonalInfo->Controls->Add(this->lblFullNameValue);
+            this->pnlPersonalInfo->Controls->Add(this->lblFullNameTitle);
+            this->pnlPersonalInfo->Controls->Add(this->lblPersonalHeading);
+            this->pnlPersonalInfo->Dock = System::Windows::Forms::DockStyle::Fill;
+            this->pnlPersonalInfo->Location = System::Drawing::Point(0, 10);
+            this->pnlPersonalInfo->Margin = System::Windows::Forms::Padding(0, 10, 0, 0);
+            this->pnlPersonalInfo->Name = L"pnlPersonalInfo";
+            this->pnlPersonalInfo->Size = System::Drawing::Size(722, 410);
+            this->pnlPersonalInfo->TabIndex = 0;
+            // 
+            // pnlPersonalAccent
+            // 
+            this->pnlPersonalAccent->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->pnlPersonalAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
+                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
+            this->pnlPersonalAccent->Location = System::Drawing::Point(20, 60);
+            this->pnlPersonalAccent->Name = L"pnlPersonalAccent";
+            this->pnlPersonalAccent->Size = System::Drawing::Size(682, 5);
+            this->pnlPersonalAccent->TabIndex = 9;
+            // 
+            // lblContactValue
+            // 
+            this->lblContactValue->AutoSize = true;
+            this->lblContactValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblContactValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblContactValue->Location = System::Drawing::Point(21, 355);
+            this->lblContactValue->Name = L"lblContactValue";
+            this->lblContactValue->Size = System::Drawing::Size(245, 37);
+            this->lblContactValue->TabIndex = 8;
+            this->lblContactValue->Text = L"+233 XX XXX XXXX";
+            // 
+            // lblContactTitle
+            // 
+            this->lblContactTitle->AutoSize = true;
+            this->lblContactTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblContactTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblContactTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblContactTitle->Location = System::Drawing::Point(23, 325);
+            this->lblContactTitle->Name = L"lblContactTitle";
+            this->lblContactTitle->Size = System::Drawing::Size(167, 30);
+            this->lblContactTitle->TabIndex = 7;
+            this->lblContactTitle->Text = L"Contact Number";
+            // 
+            // lblEmailValue
+            // 
+            this->lblEmailValue->AutoSize = true;
+            this->lblEmailValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblEmailValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblEmailValue->Location = System::Drawing::Point(21, 278);
+            this->lblEmailValue->Name = L"lblEmailValue";
+            this->lblEmailValue->Size = System::Drawing::Size(289, 37);
+            this->lblEmailValue->TabIndex = 6;
+            this->lblEmailValue->Text = L"student@example.com";
+            // 
+            // lblEmailTitle
+            // 
+            this->lblEmailTitle->AutoSize = true;
+            this->lblEmailTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblEmailTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblEmailTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblEmailTitle->Location = System::Drawing::Point(23, 248);
+            this->lblEmailTitle->Name = L"lblEmailTitle";
+            this->lblEmailTitle->Size = System::Drawing::Size(143, 30);
+            this->lblEmailTitle->TabIndex = 5;
+            this->lblEmailTitle->Text = L"Email Address";
+            // 
+            // lblDOBValue
+            // 
+            this->lblDOBValue->AutoSize = true;
+            this->lblDOBValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblDOBValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblDOBValue->Location = System::Drawing::Point(21, 191);
+            this->lblDOBValue->Name = L"lblDOBValue";
+            this->lblDOBValue->Size = System::Drawing::Size(211, 37);
+            this->lblDOBValue->TabIndex = 4;
+            this->lblDOBValue->Text = L"01 January 2026";
+            // 
+            // lblDOBTitle
+            // 
+            this->lblDOBTitle->AutoSize = true;
+            this->lblDOBTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblDOBTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblDOBTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblDOBTitle->Location = System::Drawing::Point(20, 161);
+            this->lblDOBTitle->Name = L"lblDOBTitle";
+            this->lblDOBTitle->Size = System::Drawing::Size(131, 30);
+            this->lblDOBTitle->TabIndex = 3;
+            this->lblDOBTitle->Text = L"Date of Birth";
+            // 
+            // lblFullNameValue
+            // 
+            this->lblFullNameValue->AutoSize = true;
+            this->lblFullNameValue->BackColor = System::Drawing::Color::Transparent;
+            this->lblFullNameValue->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblFullNameValue->Location = System::Drawing::Point(21, 105);
+            this->lblFullNameValue->Name = L"lblFullNameValue";
+            this->lblFullNameValue->Size = System::Drawing::Size(186, 37);
+            this->lblFullNameValue->TabIndex = 2;
+            this->lblFullNameValue->Text = L"Student Name";
+            // 
+            // lblFullNameTitle
+            // 
+            this->lblFullNameTitle->AutoSize = true;
+            this->lblFullNameTitle->BackColor = System::Drawing::Color::Transparent;
+            this->lblFullNameTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblFullNameTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblFullNameTitle->Location = System::Drawing::Point(23, 75);
+            this->lblFullNameTitle->Name = L"lblFullNameTitle";
+            this->lblFullNameTitle->Size = System::Drawing::Size(107, 30);
+            this->lblFullNameTitle->TabIndex = 1;
+            this->lblFullNameTitle->Text = L"Full Name";
+            // 
+            // lblPersonalHeading
+            // 
+            this->lblPersonalHeading->AutoSize = true;
+            this->lblPersonalHeading->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14.14286F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblPersonalHeading->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+                static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblPersonalHeading->Location = System::Drawing::Point(20, 15);
+            this->lblPersonalHeading->Name = L"lblPersonalHeading";
+            this->lblPersonalHeading->Size = System::Drawing::Size(360, 46);
+            this->lblPersonalHeading->TabIndex = 0;
+            this->lblPersonalHeading->Text = L"Personal Information";
+            // 
+            // pnlProfileBanner
+            // 
+            this->pnlProfileBanner->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Left)
+                | System::Windows::Forms::AnchorStyles::Right));
+            this->pnlProfileBanner->AutoSize = true;
+            this->pnlProfileBanner->BackColor = System::Drawing::Color::White;
+            this->pnlProfileBanner->Controls->Add(this->lblProfileStatus);
+            this->pnlProfileBanner->Controls->Add(this->lblProfileID);
+            this->pnlProfileBanner->Controls->Add(this->lblProfileProgramme);
+            this->pnlProfileBanner->Controls->Add(this->lblProfileName);
+            this->pnlProfileBanner->Controls->Add(this->picProfile);
+            this->pnlProfileBanner->Controls->Add(this->pnlProfileAccent);
+            this->pnlProfileBanner->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11.14286F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->pnlProfileBanner->Location = System::Drawing::Point(20, 20);
+            this->pnlProfileBanner->Name = L"pnlProfileBanner";
+            this->pnlProfileBanner->Size = System::Drawing::Size(1461, 150);
+            this->pnlProfileBanner->TabIndex = 1;
+            // 
+            // lblProfileStatus
+            // 
+            this->lblProfileStatus->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+            this->lblProfileStatus->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(230)),
+                static_cast<System::Int32>(static_cast<System::Byte>(240)), static_cast<System::Int32>(static_cast<System::Byte>(232)));
+            this->lblProfileStatus->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblProfileStatus->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(55)), static_cast<System::Int32>(static_cast<System::Byte>(105)),
+                static_cast<System::Int32>(static_cast<System::Byte>(73)));
+            this->lblProfileStatus->Location = System::Drawing::Point(1294, 25);
+            this->lblProfileStatus->Name = L"lblProfileStatus";
+            this->lblProfileStatus->Size = System::Drawing::Size(100, 35);
+            this->lblProfileStatus->TabIndex = 5;
+            this->lblProfileStatus->Text = L"Active";
+            this->lblProfileStatus->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+            // 
+            // lblProfileID
+            // 
+            this->lblProfileID->AutoSize = true;
+            this->lblProfileID->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.857143F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblProfileID->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(110)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+                static_cast<System::Int32>(static_cast<System::Byte>(110)));
+            this->lblProfileID->Location = System::Drawing::Point(145, 109);
+            this->lblProfileID->Name = L"lblProfileID";
+            this->lblProfileID->Size = System::Drawing::Size(243, 32);
+            this->lblProfileID->TabIndex = 4;
+            this->lblProfileID->Text = L"Student ID: 00000000";
+            // 
+            // lblProfileProgramme
+            // 
+            this->lblProfileProgramme->AutoSize = true;
+            this->lblProfileProgramme->Location = System::Drawing::Point(144, 72);
+            this->lblProfileProgramme->Name = L"lblProfileProgramme";
+            this->lblProfileProgramme->Size = System::Drawing::Size(279, 37);
+            this->lblProfileProgramme->TabIndex = 3;
+            this->lblProfileProgramme->Text = L"BSc Computer Science";
+            // 
+            // lblProfileName
+            // 
+            this->lblProfileName->AutoSize = true;
+            this->lblProfileName->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->lblProfileName->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+                static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->lblProfileName->Location = System::Drawing::Point(140, 15);
+            this->lblProfileName->Name = L"lblProfileName";
+            this->lblProfileName->Size = System::Drawing::Size(308, 57);
+            this->lblProfileName->TabIndex = 2;
+            this->lblProfileName->Text = L"Student Name";
+            // 
+            // picProfile
+            // 
+            this->picProfile->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->picProfile->Location = System::Drawing::Point(20, 25);
+            this->picProfile->Name = L"picProfile";
+            this->picProfile->Size = System::Drawing::Size(100, 100);
+            this->picProfile->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+            this->picProfile->TabIndex = 1;
+            this->picProfile->TabStop = false;
+            // 
+            // pnlProfileAccent
+            // 
+            this->pnlProfileAccent->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(212)),
+                static_cast<System::Int32>(static_cast<System::Byte>(168)), static_cast<System::Int32>(static_cast<System::Byte>(85)));
+            this->pnlProfileAccent->Dock = System::Windows::Forms::DockStyle::Left;
+            this->pnlProfileAccent->Location = System::Drawing::Point(0, 0);
+            this->pnlProfileAccent->Name = L"pnlProfileAccent";
+            this->pnlProfileAccent->Size = System::Drawing::Size(5, 150);
+            this->pnlProfileAccent->TabIndex = 0;
             // 
             // frmStudents
             // 
@@ -2446,20 +2376,6 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlHeader->PerformLayout();
             this->pnlContent->ResumeLayout(false);
             this->pnlContent->PerformLayout();
-            this->pnlGrades->ResumeLayout(false);
-            this->pnlGrades->PerformLayout();
-            this->pnlGradesFilter->ResumeLayout(false);
-            this->pnlGradesFilter->PerformLayout();
-            this->pnlBio->ResumeLayout(false);
-            this->pnlBio->PerformLayout();
-            this->tlpProfileDetails->ResumeLayout(false);
-            this->pnlAcademicInfo->ResumeLayout(false);
-            this->pnlAcademicInfo->PerformLayout();
-            this->pnlPersonalInfo->ResumeLayout(false);
-            this->pnlPersonalInfo->PerformLayout();
-            this->pnlProfileBanner->ResumeLayout(false);
-            this->pnlProfileBanner->PerformLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->EndInit();
             this->pnlOverview->ResumeLayout(false);
             this->pnlOverview->PerformLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvCurrentCourses))->EndInit();
@@ -2473,14 +2389,18 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlWelcome->ResumeLayout(false);
             this->pnlWelcome->PerformLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picStudent))->EndInit();
-            this->tlpGradesSummary->ResumeLayout(false);
-            this->pnlEarnedCredits->ResumeLayout(false);
-            this->pnlEarnedCredits->PerformLayout();
-            this->pnlAttemptedCredits->ResumeLayout(false);
-            this->pnlAttemptedCredits->PerformLayout();
-            this->pnlSemesterGPA->ResumeLayout(false);
-            this->pnlSemesterGPA->PerformLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->EndInit();
+            this->pnlTranscript->ResumeLayout(false);
+            this->pnlTranscript->PerformLayout();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvTranscript))->EndInit();
+            this->tlpTranscriptSummary->ResumeLayout(false);
+            this->pnlTranscriptEarned->ResumeLayout(false);
+            this->pnlTranscriptEarned->PerformLayout();
+            this->pnlTranscriptAttempted->ResumeLayout(false);
+            this->pnlTranscriptAttempted->PerformLayout();
+            this->pnlTranscriptCGPA->ResumeLayout(false);
+            this->pnlTranscriptCGPA->PerformLayout();
+            this->pnlTranscriptInfo->ResumeLayout(false);
+            this->pnlTranscriptInfo->PerformLayout();
             this->pnlAttendance->ResumeLayout(false);
             this->pnlAttendance->PerformLayout();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvAttendance))->EndInit();
@@ -2493,60 +2413,102 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->pnlOverallAttendance->PerformLayout();
             this->pnlAttendanceFilter->ResumeLayout(false);
             this->pnlAttendanceFilter->PerformLayout();
-            this->pnlTranscript->ResumeLayout(false);
-            this->pnlTranscript->PerformLayout();
-            this->pnlTranscriptInfo->ResumeLayout(false);
-            this->pnlTranscriptInfo->PerformLayout();
-            this->tlpTranscriptSummary->ResumeLayout(false);
-            this->pnlTranscriptEarned->ResumeLayout(false);
-            this->pnlTranscriptEarned->PerformLayout();
-            this->pnlTranscriptAttempted->ResumeLayout(false);
-            this->pnlTranscriptAttempted->PerformLayout();
-            this->pnlTranscriptCGPA->ResumeLayout(false);
-            this->pnlTranscriptCGPA->PerformLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvTranscript))->EndInit();
+            this->pnlGrades->ResumeLayout(false);
+            this->pnlGrades->PerformLayout();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvGrades))->EndInit();
+            this->tlpGradesSummary->ResumeLayout(false);
+            this->pnlEarnedCredits->ResumeLayout(false);
+            this->pnlEarnedCredits->PerformLayout();
+            this->pnlAttemptedCredits->ResumeLayout(false);
+            this->pnlAttemptedCredits->PerformLayout();
+            this->pnlSemesterGPA->ResumeLayout(false);
+            this->pnlSemesterGPA->PerformLayout();
+            this->pnlGradesFilter->ResumeLayout(false);
+            this->pnlGradesFilter->PerformLayout();
+            this->pnlBio->ResumeLayout(false);
+            this->pnlBio->PerformLayout();
+            this->tlpProfileDetails->ResumeLayout(false);
+            this->pnlAcademicInfo->ResumeLayout(false);
+            this->pnlAcademicInfo->PerformLayout();
+            this->pnlPersonalInfo->ResumeLayout(false);
+            this->pnlPersonalInfo->PerformLayout();
+            this->pnlProfileBanner->ResumeLayout(false);
+            this->pnlProfileBanner->PerformLayout();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->picProfile))->EndInit();
             this->ResumeLayout(false);
 
         }
 #pragma endregion
+        private: void ShowPage(Panel^ page, Button^ activeButton,
+            String^ title, String^ subtitle) {
 
-       
+            // Hide all content pages
+            pnlOverview->Hide();
+            pnlBio->Hide();
+            pnlGrades->Hide();
+            pnlAttendance->Hide();
+            pnlTranscript->Hide();
 
-        
+            // Reset navigation button colours
+            Color normalColor = Color::FromArgb(101, 29, 50);
 
-        
-    private: System::Void btnOverview_Click(System::Object^ sender, System::EventArgs^ e) {
-    }
-private: System::Void lblPortal_Click(System::Object^ sender, System::EventArgs^ e) {
+            btnOverview->BackColor = normalColor;
+            btnBio->BackColor = normalColor;
+            btnGrades->BackColor = normalColor;
+            btnAttendance->BackColor = normalColor;
+            btnTranscript->BackColor = normalColor;
+
+            // Display the selected page
+            page->Show();
+            page->BringToFront();
+
+            // Highlight the selected navigation button
+            activeButton->BackColor = Color::FromArgb(133, 67, 88);
+
+            // Update the header
+            lblPageTitle->Text = title;
+            lblAcademicPeriod->Text = subtitle;
+        }
+
+     //OVERVIEW
+    //OVERVIEW
+private: System::Void btnOverview_Click(System::Object^ sender, System::EventArgs^ e) {
+    ShowPage(pnlOverview, btnOverview,
+        "Student Overview",
+        "Academic Year 2026/27 - Fall Semester");
 }
+
+       //ATTENDANCE BUTTON
 private: System::Void btnAttendance_Click(System::Object^ sender, System::EventArgs^ e) {
+    ShowPage(pnlAttendance, btnAttendance,
+        "Attendance",
+        "View your course attendance records");
 }
+
+       //LOGOUT BUTTON
 private: System::Void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
     this->Close();
 }
-private: System::Void lblPageTitle_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void lblStudentInfo_Click(System::Object^ sender, System::EventArgs^ e) {
+
+       //PROFILE BUTTON
+private: System::Void btnBio_Click(System::Object^ sender, System::EventArgs^ e) {
+    ShowPage(pnlBio, btnBio,
+        "My Profile",
+        "Personal and academic information");
 }
 
-private: System::Void pnlOverview_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
-}
-private: System::Void lblCGPADesc_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void lblCreditsTitle_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void panel1_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
-}
-private: System::Void tlpProfileDetails_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
-}
-private: System::Void label1_Click(System::Object^ sender, System::EventArgs^ e) {
-}
-private: System::Void label8_Click(System::Object^ sender, System::EventArgs^ e) {
+       // MY GRADES BUTTON
+private: System::Void btnGrades_Click(System::Object^ sender, System::EventArgs^ e) {
+    ShowPage(pnlGrades, btnGrades,
+        "My Grades",
+        "View your academic performance");
 }
 
-private: System::Void panel1_Paint_1(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
-}
-private: System::Void pnlAttendance_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+       //TRANSCRIPT BUTTON
+private: System::Void btnTranscript_Click(System::Object^ sender, System::EventArgs^ e) {
+    ShowPage(pnlTranscript, btnTranscript,
+        "Academic Transcript",
+        "Consolidated academic record");
 }
 };
 }
