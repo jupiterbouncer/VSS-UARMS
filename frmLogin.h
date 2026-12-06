@@ -341,14 +341,14 @@ namespace VSSUARMS {
 			}
 		}
 		else if (session->Role == "Admin") {
-			UARMS::frmAdmin^ frmAdministrator = gcnew UARMS::frmAdmin(session);
+			UARMS::frmAdmin^ adminForm = gcnew UARMS::frmAdmin();
 			this->Hide();
 
 			try {
-				frmAdministrator->ShowDialog();
+				adminForm->ShowDialog();
 			}
 			finally {
-				delete frmAdministrator;
+				delete adminForm;
 				this->Show();
 			}
 		}

@@ -24,6 +24,15 @@ namespace UARMS {
 			//
 			//TODO: Add the constructor code here
 			//
+			pnlPeople = gcnew Panel();
+
+			pnlPeople->Dock = DockStyle::Fill;
+			pnlPeople->AutoScroll = true;
+			pnlPeople->BackColor = Color::FromArgb(248, 247, 244);
+
+			pnlContent->Controls->Add(pnlPeople);
+
+			pnlPeople->Hide();
 			this->Load += gcnew EventHandler(this, &frmAdmin::frmAdmin_Load);
 			btnOverview->Click += gcnew EventHandler(this, &frmAdmin::btnOverview_Click);
 			btnCourses->Click += gcnew EventHandler(this, &frmAdmin::btnCourses_Click);
@@ -49,6 +58,17 @@ namespace UARMS {
 
 			btnClearDepartment->Click += gcnew EventHandler(
 				this, &frmAdmin::btnClearDepartment_Click);
+			btnStudents->Click += gcnew EventHandler(
+				this, &frmAdmin::btnStudents_Click);
+
+			btnFaculty->Click += gcnew EventHandler(
+				this, &frmAdmin::btnFaculty_Click);
+
+			btnAddStudent->Click += gcnew EventHandler(
+				this, &frmAdmin::btnStudents_Click);
+
+			btnAddFaculty->Click += gcnew EventHandler(
+				this, &frmAdmin::btnFaculty_Click);
 
 			dgvDepartments->CellClick += gcnew DataGridViewCellEventHandler(
 				this, &frmAdmin::dgvDepartments_CellClick);
@@ -969,6 +989,22 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 		private:
 			Form^ activeForm;
 			int selectedDepartmentID = 0;
+			Panel^ pnlPeople;
+
+			DataGridView^ dgvManagement;
+			ComboBox^ cmbManagementGroup;
+			ComboBox^ cmbStudentStatus;
+
+			TextBox^ txtManagementSearch;
+
+			System::Collections::Generic::Dictionary<String^, TextBox^>^ fields;
+
+			int selectedRecordID = 0;
+			int managementMode = 0;
+
+			// 0 = Programmes
+			// 1 = Students
+			// 2 = Faculty
 			void OpenForm(Form^ childForm)
 			{
 				if (activeForm != nullptr)
@@ -977,6 +1013,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				pnlOverview->Hide();
 				pnlDepartments->Hide();
 				pnlProgrammes->Hide();
+				pnlPeople->Hide();
 
 				activeForm = childForm;
 				childForm->TopLevel = false;
@@ -1093,6 +1130,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				pnlOverview->Hide();
 				pnlDepartments->Hide();
 				pnlProgrammes->Hide();
+				pnlPeople->Hide();
 
 				page->Show();
 				page->BringToFront();
@@ -1108,7 +1146,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 
 			System::Void btnProgrammes_Click(Object^ sender, EventArgs^ e)
 			{
-				ShowPanel(pnlProgrammes, btnProgrammes);
+				OpenManagementPage(0);
 			}
 			void LoadDepartments()
 			{
@@ -1350,8 +1388,875 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 					conn->Close();
 				}
 			}
+			void AddLabel(Panel^ panel, String^ text, int x, int y)
+			{
+				Label^ label = gcnew Label();
 
+				label->Text = text;
+				label->AutoSize = true;
+				label->Location = Point(x, y);
+				label->ForeColor = Color::FromArgb(37, 40, 50);
 
+				panel->Controls->Add(label);
+			}
+
+			TextBox^ AddTextBox(Panel^ panel, int x, int y, int width)
+			{
+				TextBox^ box = gcnew TextBox();
+
+				box->Location = Point(x, y);
+				box->Size = Drawing::Size(width, 30);
+
+				panel->Controls->Add(box);
+
+				return box;
+			}
+
+			Button^ AddButton(Panel^ panel, String^ text,
+				int x, int y, EventHandler^ handler)
+			{
+				Button^ button = gcnew Button();
+
+				button->Text = text;
+				button->Location = Point(x, y);
+				button->Size = Drawing::Size(105, 38);
+				button->BackColor = Color::FromArgb(101, 29, 50);
+				button->ForeColor = Color::White;
+				button->FlatStyle = FlatStyle::Flat;
+				button->FlatAppearance->BorderSize = 0;
+				button->UseVisualStyleBackColor = false;
+				button->Cursor = Cursors::Hand;
+
+				button->Click += handler;
+
+				panel->Controls->Add(button);
+
+				return button;
+			}
+
+			DataGridView^ AddGrid(Panel^ panel, int x, int y, int height)
+			{
+				DataGridView^ grid = gcnew DataGridView();
+
+				grid->Location = Point(x, y);
+				grid->Size = Drawing::Size(900, height);
+				grid->BackgroundColor = Color::White;
+				grid->ReadOnly = true;
+				grid->MultiSelect = false;
+				grid->RowHeadersVisible = false;
+				grid->AllowUserToAddRows = false;
+				grid->AllowUserToDeleteRows = false;
+
+				grid->SelectionMode =
+					DataGridViewSelectionMode::FullRowSelect;
+
+				grid->AutoSizeColumnsMode =
+					DataGridViewAutoSizeColumnsMode::Fill;
+
+				grid->EnableHeadersVisualStyles = false;
+
+				grid->ColumnHeadersDefaultCellStyle->BackColor =
+					Color::FromArgb(101, 29, 50);
+
+				grid->ColumnHeadersDefaultCellStyle->ForeColor =
+					Color::White;
+
+				grid->Anchor = AnchorStyles::Top |
+					AnchorStyles::Bottom |
+					AnchorStyles::Left |
+					AnchorStyles::Right;
+
+				panel->Controls->Add(grid);
+
+				return grid;
+			}
+
+			void AddField(Panel^ panel, String^ name,
+				String^ label, int x, int y, int width)
+			{
+				AddLabel(panel, label, x, y);
+
+				fields[name] = AddTextBox(panel, x, y + 27, width);
+			}
+
+			String^ FieldValue(String^ name)
+			{
+				return fields[name]->Text->Trim();
+			}
+			DataTable^ ReadRecords(MySqlCommand^ cmd)
+			{
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					cmd->Connection = conn;
+
+					MySqlDataAdapter^ adapter =
+						gcnew MySqlDataAdapter(cmd);
+
+					DataTable^ dt = gcnew DataTable();
+
+					adapter->Fill(dt);
+
+					return dt;
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+
+			int ExecuteCommand(MySqlCommand^ cmd)
+			{
+				MySqlConnection^ conn = DBConnection::GetConnection();
+
+				try
+				{
+					cmd->Connection = conn;
+					conn->Open();
+
+					return cmd->ExecuteNonQuery();
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+			void BuildManagementPage(Panel^ panel, int mode)
+			{
+				while (panel->Controls->Count > 0)
+				{
+					Control^ control = panel->Controls[0];
+
+					panel->Controls->Remove(control);
+					delete control;
+				}
+
+				managementMode = mode;
+				selectedRecordID = 0;
+
+				fields = gcnew System::Collections::Generic::
+					Dictionary<String^, TextBox^>();
+
+				panel->BackColor = Color::FromArgb(248, 247, 244);
+				panel->AutoScroll = true;
+
+				cmbStudentStatus = nullptr;
+
+				if (mode == 0)
+				{
+					AddField(panel, "Name", "Programme name", 24, 20, 420);
+					AddField(panel, "Code", "Programme code", 470, 20, 250);
+
+					AddField(panel, "Type", "Programme type", 24, 95, 180);
+					AddField(panel, "Credits", "Required credits", 670, 95, 180);
+
+					AddLabel(panel, "Department", 230, 95);
+
+					cmbManagementGroup = gcnew ComboBox();
+
+					cmbManagementGroup->Location = Point(230, 122);
+					cmbManagementGroup->Size = Drawing::Size(400, 30);
+				}
+				else
+				{
+					AddField(panel, "FirstName", "First name", 24, 15, 260);
+					AddField(panel, "LastName", "Last name", 310, 15, 260);
+
+					AddField(panel, "Number",
+						mode == 1 ? "Student ID" : "Staff ID",
+						596, 15, 260);
+
+					AddField(panel, "Email", "Email", 24, 85, 260);
+					AddField(panel, "Contact", "Contact", 310, 85, 260);
+
+					AddField(panel, "DOB", "DOB (YYYY-MM-DD)", 596, 85, 260);
+
+					AddLabel(panel,
+						mode == 1 ? "Programme" : "Department",
+						24, 155);
+
+					cmbManagementGroup = gcnew ComboBox();
+
+					cmbManagementGroup->Location = Point(24, 182);
+					cmbManagementGroup->Size = Drawing::Size(260, 30);
+
+					if (mode == 1)
+					{
+						AddField(panel, "YearGroup", "Year group",
+							310, 155, 260);
+
+						AddField(panel, "EnrollmentDate",
+							"Enrollment date (YYYY-MM-DD)", 24, 225, 260);
+
+						fields["EnrollmentDate"]->Text =
+							DateTime::Today.ToString("yyyy-MM-dd");
+
+						AddLabel(panel, "Status", 596, 155);
+
+						cmbStudentStatus = gcnew ComboBox();
+
+						cmbStudentStatus->Location = Point(596, 182);
+						cmbStudentStatus->Size = Drawing::Size(260, 30);
+
+						cmbStudentStatus->DropDownStyle =
+							ComboBoxStyle::DropDownList;
+
+						cmbStudentStatus->Items->AddRange(
+							gcnew array<Object^>{
+							"Active", "Deferred",
+								"Withdrawn", "Graduated"
+						});
+
+						cmbStudentStatus->SelectedIndex = 0;
+
+						panel->Controls->Add(cmbStudentStatus);
+					}
+					else
+					{
+						AddField(panel, "Rank", "Rank", 310, 155, 260);
+					}
+				}
+
+				cmbManagementGroup->DropDownStyle =
+					ComboBoxStyle::DropDownList;
+
+				panel->Controls->Add(cmbManagementGroup);
+
+				int buttonY = mode == 0 ? 190 : 305;
+
+				AddButton(panel, "Save", 24, buttonY,
+					gcnew EventHandler(this, &frmAdmin::ManagementSave));
+
+				AddButton(panel, "Update", 140, buttonY,
+					gcnew EventHandler(this, &frmAdmin::ManagementUpdate));
+
+				AddButton(panel, "Delete", 256, buttonY,
+					gcnew EventHandler(this, &frmAdmin::ManagementDelete));
+
+				AddButton(panel, "Clear", 372, buttonY,
+					gcnew EventHandler(this, &frmAdmin::ManagementClear));
+
+				txtManagementSearch =
+					AddTextBox(panel, 24, buttonY + 60, 300);
+
+				AddButton(panel, "Find", 340, buttonY + 55,
+					gcnew EventHandler(this, &frmAdmin::ManagementFind));
+
+				int gridY = buttonY + 110;
+
+				dgvManagement = AddGrid(
+					panel, 24, gridY, 630 - gridY);
+
+				dgvManagement->CellClick +=
+					gcnew DataGridViewCellEventHandler(
+						this, &frmAdmin::ManagementCellClick);
+			}
+			void LoadManagementGroups()
+			{
+				String^ query;
+
+				if (managementMode == 1)
+					query = "SELECT ProgrammeID AS GroupID, Name FROM Programmes";
+				else
+					query = "SELECT DepartmentID AS GroupID, Name FROM Departments";
+
+				cmbManagementGroup->DataSource =
+					ReadRecords(gcnew MySqlCommand(query));
+
+				cmbManagementGroup->DisplayMember = "Name";
+				cmbManagementGroup->ValueMember = "GroupID";
+				cmbManagementGroup->SelectedIndex = -1;
+			}
+
+			void LoadManagementRecords(String^ search)
+			{
+				String^ query;
+
+				if (managementMode == 0)
+				{
+					query =
+						"SELECT p.ProgrammeID AS ID, p.Name, "
+						"p.ProgrammeCode AS Code, p.ProgrammeType AS Type, "
+						"p.RequiredCredits AS Credits, "
+						"p.DepartmentID AS GroupID, d.Name AS Department "
+						"FROM Programmes p "
+						"JOIN Departments d ON p.DepartmentID = d.DepartmentID "
+						"WHERE p.Name LIKE @search OR p.ProgrammeCode LIKE @search";
+				}
+				else if (managementMode == 1)
+				{
+					query =
+						"SELECT p.ID, s.StudentID AS Number, "
+						"p.FirstName, p.LastName, p.Email, p.Contact, "
+						"DATE_FORMAT(p.DOB, '%Y-%m-%d') AS DOB, "
+						"s.ProgrammeID AS GroupID, pr.Name AS Programme, "
+						"s.YearGroup, s.Status, "
+						"DATE_FORMAT(s.EnrollmentDate, '%Y-%m-%d') AS EnrollmentDate "
+						"FROM Persons p "
+						"JOIN Students s ON p.ID = s.ID "
+						"JOIN Programmes pr ON s.ProgrammeID = pr.ProgrammeID "
+						"WHERE p.FirstName LIKE @search "
+						"OR p.LastName LIKE @search OR s.StudentID LIKE @search";
+				}
+				else
+				{
+					query =
+						"SELECT p.ID, f.StaffID AS Number, "
+						"p.FirstName, p.LastName, p.Email, p.Contact, "
+						"DATE_FORMAT(p.DOB, '%Y-%m-%d') AS DOB, "
+						"f.DepartmentID AS GroupID, d.Name AS Department, f.Rank "
+						"FROM Persons p "
+						"JOIN Faculty f ON p.ID = f.ID "
+						"JOIN Departments d ON f.DepartmentID = d.DepartmentID "
+						"WHERE p.FirstName LIKE @search "
+						"OR p.LastName LIKE @search OR f.StaffID LIKE @search";
+				}
+
+				MySqlCommand^ cmd = gcnew MySqlCommand(query);
+
+				cmd->Parameters->AddWithValue(
+					"@search", "%" + search + "%");
+
+				selectedRecordID = 0;
+
+				dgvManagement->DataSource = ReadRecords(cmd);
+
+				dgvManagement->Columns["ID"]->Visible = false;
+				dgvManagement->Columns["GroupID"]->Visible = false;
+
+				dgvManagement->ClearSelection();
+			}
+			void ClearManagementFields()
+			{
+				selectedRecordID = 0;
+
+				for each (TextBox ^ box in fields->Values)
+					box->Clear();
+
+				cmbManagementGroup->SelectedIndex = -1;
+
+				if (managementMode == 1)
+				{
+					cmbStudentStatus->SelectedIndex = 0;
+
+					fields["EnrollmentDate"]->Text =
+						DateTime::Today.ToString("yyyy-MM-dd");
+				}
+
+				dgvManagement->ClearSelection();
+			}
+
+			System::Void ManagementCellClick(
+				Object^ sender, DataGridViewCellEventArgs^ e)
+			{
+				if (e->RowIndex < 0)
+					return;
+
+				DataGridViewRow^ row = dgvManagement->Rows[e->RowIndex];
+
+				selectedRecordID =
+					Convert::ToInt32(row->Cells["ID"]->Value);
+
+				for each (String ^ key in fields->Keys)
+				{
+					fields[key]->Text =
+						Convert::ToString(row->Cells[key]->Value);
+				}
+
+				cmbManagementGroup->SelectedValue =
+					row->Cells["GroupID"]->Value;
+
+				if (managementMode == 1)
+				{
+					cmbStudentStatus->SelectedItem =
+						Convert::ToString(row->Cells["Status"]->Value);
+				}
+			}
+
+			System::Void ManagementClear(Object^ sender, EventArgs^ e)
+			{
+				try
+				{
+					ClearManagementFields();
+					txtManagementSearch->Clear();
+
+					LoadManagementRecords("");
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+			}
+
+			System::Void ManagementFind(Object^ sender, EventArgs^ e)
+			{
+				try
+				{
+					ClearManagementFields();
+
+					LoadManagementRecords(
+						txtManagementSearch->Text->Trim());
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+			}
+			void SaveProgrammeRecord(bool updating)
+			{
+				if (FieldValue("Name") == "" ||
+					FieldValue("Code") == "" ||
+					FieldValue("Type") == "")
+				{
+					throw gcnew Exception("Complete all required fields.");
+				}
+
+				Decimal credits;
+				Object^ creditValue = DBNull::Value;
+
+				if (FieldValue("Credits") != "")
+				{
+					if (!Decimal::TryParse(FieldValue("Credits"), credits) ||
+						credits <= Decimal(0) ||
+						credits > Decimal(999999) / Decimal(100))
+					{
+						throw gcnew Exception("Enter valid required credits.");
+					}
+
+					creditValue = credits;
+				}
+
+				String^ query;
+
+				if (updating)
+				{
+					query =
+						"UPDATE Programmes SET Name = @name, "
+						"ProgrammeCode = @code, ProgrammeType = @type, "
+						"DepartmentID = @group, RequiredCredits = @credits "
+						"WHERE ProgrammeID = @id";
+				}
+				else
+				{
+					query =
+						"INSERT INTO Programmes "
+						"(Name, ProgrammeCode, ProgrammeType, "
+						"DepartmentID, RequiredCredits) "
+						"VALUES (@name, @code, @type, @group, @credits)";
+				}
+
+				MySqlCommand^ cmd = gcnew MySqlCommand(query);
+
+				cmd->Parameters->AddWithValue("@name", FieldValue("Name"));
+				cmd->Parameters->AddWithValue("@code", FieldValue("Code"));
+				cmd->Parameters->AddWithValue("@type", FieldValue("Type"));
+				cmd->Parameters->AddWithValue("@credits", creditValue);
+
+				cmd->Parameters->AddWithValue(
+					"@group", cmbManagementGroup->SelectedValue);
+
+				if (updating)
+					cmd->Parameters->AddWithValue("@id", selectedRecordID);
+
+				ExecuteCommand(cmd);
+			}
+			void SavePersonRecord(bool updating)
+			{
+				if (FieldValue("FirstName") == "" ||
+					FieldValue("LastName") == "" ||
+					FieldValue("Email") == "" ||
+					FieldValue("Number") == "")
+				{
+					throw gcnew Exception("Complete all required fields.");
+				}
+
+				Object^ dobValue = DBNull::Value;
+				DateTime dob;
+
+				if (FieldValue("DOB") != "")
+				{
+					if (!DateTime::TryParseExact(
+						FieldValue("DOB"), "yyyy-MM-dd",
+						System::Globalization::CultureInfo::InvariantCulture,
+						System::Globalization::DateTimeStyles::None, dob) ||
+						dob.Date > DateTime::Today)
+					{
+						throw gcnew Exception("Enter a valid date of birth.");
+					}
+
+					dobValue = dob.Date;
+				}
+
+				int year = 0;
+				DateTime enrollment;
+
+				if (managementMode == 1)
+				{
+					if (!Int32::TryParse(FieldValue("YearGroup"), year) ||
+						year < 1900 || year > 2200)
+					{
+						throw gcnew Exception("Enter a valid year group.");
+					}
+
+					if (!DateTime::TryParseExact(
+						FieldValue("EnrollmentDate"), "yyyy-MM-dd",
+						System::Globalization::CultureInfo::InvariantCulture,
+						System::Globalization::DateTimeStyles::None, enrollment))
+					{
+						throw gcnew Exception("Enter a valid enrollment date.");
+					}
+				}
+				else if (FieldValue("Rank") == "")
+				{
+					throw gcnew Exception("Enter faculty rank.");
+				}
+
+				MySqlConnection^ conn = DBConnection::GetConnection();
+				MySqlTransaction^ transaction = nullptr;
+
+				try
+				{
+					conn->Open();
+
+					transaction = conn->BeginTransaction();
+
+					String^ query;
+
+					if (updating)
+					{
+						query =
+							"UPDATE Persons SET FirstName = @first, "
+							"LastName = @last, Email = @email, "
+							"Contact = @contact, DOB = @dob "
+							"WHERE ID = @id AND Role = @role";
+					}
+					else
+					{
+						query =
+							"INSERT INTO Persons "
+							"(FirstName, LastName, Email, Contact, DOB, Role) "
+							"VALUES (@first, @last, @email, @contact, @dob, @role)";
+					}
+
+					MySqlCommand^ cmd =
+						gcnew MySqlCommand(query, conn, transaction);
+
+					cmd->Parameters->AddWithValue(
+						"@first", FieldValue("FirstName"));
+
+					cmd->Parameters->AddWithValue(
+						"@last", FieldValue("LastName"));
+
+					cmd->Parameters->AddWithValue(
+						"@email", FieldValue("Email"));
+
+					cmd->Parameters->AddWithValue(
+						"@contact", FieldValue("Contact"));
+
+					cmd->Parameters->AddWithValue("@dob", dobValue);
+
+					cmd->Parameters->AddWithValue(
+						"@role", managementMode == 1 ? "Student" : "Faculty");
+
+					if (updating)
+						cmd->Parameters->AddWithValue("@id", selectedRecordID);
+
+					cmd->ExecuteNonQuery();
+
+					int id = updating
+						? selectedRecordID
+						: Convert::ToInt32(cmd->LastInsertedId);
+
+					if (managementMode == 1)
+					{
+						if (updating)
+						{
+							query =
+								"UPDATE Students SET StudentID = @number, "
+								"ProgrammeID = @group, YearGroup = @year, "
+								"EnrollmentDate = @enrollment, Status = @status "
+								"WHERE ID = @id";
+						}
+						else
+						{
+							query =
+								"INSERT INTO Students "
+								"(ID, StudentID, ProgrammeID, YearGroup, "
+								"EnrollmentDate, Status) "
+								"VALUES (@id, @number, @group, @year, "
+								"@enrollment, @status)";
+						}
+					}
+					else
+					{
+						if (updating)
+						{
+							query =
+								"UPDATE Faculty SET StaffID = @number, "
+								"DepartmentID = @group, Rank = @rank "
+								"WHERE ID = @id";
+						}
+						else
+						{
+							query =
+								"INSERT INTO Faculty "
+								"(ID, StaffID, DepartmentID, Rank) "
+								"VALUES (@id, @number, @group, @rank)";
+						}
+					}
+
+					MySqlCommand^ details =
+						gcnew MySqlCommand(query, conn, transaction);
+
+					details->Parameters->AddWithValue("@id", id);
+
+					details->Parameters->AddWithValue(
+						"@number", FieldValue("Number"));
+
+					details->Parameters->AddWithValue(
+						"@group", cmbManagementGroup->SelectedValue);
+
+					if (managementMode == 1)
+					{
+						details->Parameters->AddWithValue("@year", year);
+
+						details->Parameters->AddWithValue(
+							"@enrollment", enrollment.Date);
+
+						details->Parameters->AddWithValue(
+							"@status", cmbStudentStatus->SelectedItem);
+					}
+					else
+					{
+						details->Parameters->AddWithValue(
+							"@rank", FieldValue("Rank"));
+					}
+
+					details->ExecuteNonQuery();
+
+					transaction->Commit();
+					transaction = nullptr;
+				}
+				catch (Exception^)
+				{
+					if (transaction != nullptr)
+					{
+						try { transaction->Rollback(); }
+						catch (Exception^) {}
+					}
+
+					throw;
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+			void SaveManagementRecord(bool updating)
+			{
+				if (updating && selectedRecordID == 0)
+				{
+					MessageBox::Show("Select a record first.");
+					return;
+				}
+
+				if (cmbManagementGroup->SelectedIndex == -1)
+				{
+					MessageBox::Show("Select a department or programme.");
+					return;
+				}
+
+				try
+				{
+					if (managementMode == 0)
+						SaveProgrammeRecord(updating);
+					else
+						SavePersonRecord(updating);
+
+					MessageBox::Show("Record saved successfully.");
+
+					ClearManagementFields();
+					txtManagementSearch->Clear();
+
+					LoadManagementRecords("");
+				}
+				catch (MySqlException^ ex)
+				{
+					if (ex->Number == 1062)
+						MessageBox::Show("A record with these details already exists.");
+					else
+						MessageBox::Show(ex->Message);
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+			}
+
+			System::Void ManagementSave(Object^ sender, EventArgs^ e)
+			{
+				SaveManagementRecord(false);
+			}
+
+			System::Void ManagementUpdate(Object^ sender, EventArgs^ e)
+			{
+				SaveManagementRecord(true);
+			}
+			void DeletePersonRecord()
+			{
+				MySqlConnection^ conn = DBConnection::GetConnection();
+				MySqlTransaction^ transaction = nullptr;
+
+				try
+				{
+					conn->Open();
+
+					transaction = conn->BeginTransaction();
+
+					MySqlCommand^ cmd =
+						gcnew MySqlCommand("", conn, transaction);
+
+					cmd->Parameters->AddWithValue("@id", selectedRecordID);
+
+					cmd->CommandText =
+						"DELETE FROM Users WHERE PersonID = @id";
+
+					cmd->ExecuteNonQuery();
+
+					cmd->CommandText = managementMode == 1
+						? "DELETE FROM Students WHERE ID = @id"
+						: "DELETE FROM Faculty WHERE ID = @id";
+
+					if (cmd->ExecuteNonQuery() == 0)
+						throw gcnew Exception("Record not found.");
+
+					cmd->CommandText =
+						"DELETE FROM Persons WHERE ID = @id";
+
+					cmd->ExecuteNonQuery();
+
+					transaction->Commit();
+					transaction = nullptr;
+				}
+				catch (Exception^)
+				{
+					if (transaction != nullptr)
+					{
+						try { transaction->Rollback(); }
+						catch (Exception^) {}
+					}
+
+					throw;
+				}
+				finally
+				{
+					conn->Close();
+				}
+			}
+
+			System::Void ManagementDelete(Object^ sender, EventArgs^ e)
+			{
+				if (selectedRecordID == 0)
+				{
+					MessageBox::Show("Select a record first.");
+					return;
+				}
+
+				if (MessageBox::Show(
+					"Are you sure you want to delete this record?",
+					"Confirm deletion",
+					MessageBoxButtons::YesNo,
+					MessageBoxIcon::Warning) !=
+					System::Windows::Forms::DialogResult::Yes)
+				{
+					return;
+				}
+
+				try
+				{
+					if (managementMode == 0)
+					{
+						MySqlCommand^ cmd = gcnew MySqlCommand(
+							"DELETE FROM Programmes WHERE ProgrammeID = @id");
+
+						cmd->Parameters->AddWithValue("@id", selectedRecordID);
+
+						if (ExecuteCommand(cmd) == 0)
+							throw gcnew Exception("Record not found.");
+					}
+					else
+					{
+						DeletePersonRecord();
+					}
+
+					MessageBox::Show("Record deleted successfully.");
+
+					ClearManagementFields();
+					txtManagementSearch->Clear();
+
+					LoadManagementRecords("");
+				}
+				catch (MySqlException^ ex)
+				{
+					if (ex->Number == 1451)
+						MessageBox::Show("Other academic records depend on this record.");
+					else
+						MessageBox::Show(ex->Message);
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+			}
+			void OpenManagementPage(int mode)
+			{
+				Panel^ page;
+				Button^ button;
+
+				if (mode == 0)
+				{
+					page = pnlProgrammes;
+					button = btnProgrammes;
+				}
+				else
+				{
+					page = pnlPeople;
+					button = mode == 1 ? btnStudents : btnFaculty;
+				}
+
+				pnlContent->SuspendLayout();
+				page->SuspendLayout();
+				page->Hide();
+
+				try
+				{
+					BuildManagementPage(page, mode);
+
+					LoadManagementGroups();
+					LoadManagementRecords("");
+				}
+				catch (Exception^ ex)
+				{
+					MessageBox::Show(ex->Message);
+				}
+				finally
+				{
+					page->ResumeLayout(true);
+					ShowPanel(page, button);
+					pnlContent->ResumeLayout(true);
+				}
+			}
+
+			System::Void btnStudents_Click(Object^ sender, EventArgs^ e)
+			{
+				OpenManagementPage(1);
+			}
+
+			System::Void btnFaculty_Click(Object^ sender, EventArgs^ e)
+			{
+				OpenManagementPage(2);
+			}
 			System::Void frmAdmin_Load(Object^ sender, EventArgs^ e)
 			{
 				LoadOverview();
