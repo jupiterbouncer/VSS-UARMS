@@ -165,17 +165,11 @@
     <ClInclude Include="frmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="frmMain.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
     <ClInclude Include="frmStudents.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="UserSession.h" />
     <ClInclude Include="frmFacultyDashboard.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
-    <ClInclude Include="frmStudentDashboard.h">
       <FileType>CppForm</FileType>
     </ClInclude>
   </ItemGroup>
@@ -190,9 +184,6 @@
       <DependentUpon>frmLogin.h</DependentUpon>
       <LogicalName>VSSUARMS.frmLogIn.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmMain.resx">
-      <DependentUpon>frmMain.h</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frmStudents.resx">
       <DependentUpon>frmStudents.h</DependentUpon>
     </EmbeddedResource>
@@ -202,9 +193,6 @@
     <EmbeddedResource Include="frmFacultyDashboard.resx">
       <DependentUpon>frmFacultyDashboard.h</DependentUpon>
       <LogicalName>VSSUARMS.frmFacultyDashboard.resources</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmStudentDashboard.resx">
-      <DependentUpon>frmStudentDashboard.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

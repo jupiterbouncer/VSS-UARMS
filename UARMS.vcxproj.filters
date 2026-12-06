@@ -24,22 +24,19 @@
     <ClInclude Include="frmEnrollment.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="frmMain.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="frmCourses.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DBConnection.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="frmStudentDashboard.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="frmFacultyDashboard.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="UserSession.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="frmAdmin.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -68,6 +65,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="frmStudentDashboard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="frmAdmin.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

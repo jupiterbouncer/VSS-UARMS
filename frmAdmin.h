@@ -170,8 +170,9 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmAdmin::typeid));
 			this->pnlSidebar = (gcnew System::Windows::Forms::Panel());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
 			this->btnCourses = (gcnew System::Windows::Forms::Button());
@@ -189,6 +190,16 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblPageTitle = (gcnew System::Windows::Forms::Label());
 			this->pnlContent = (gcnew System::Windows::Forms::Panel());
 			this->pnlDepartments = (gcnew System::Windows::Forms::Panel());
+			this->dgvDepartments = (gcnew System::Windows::Forms::DataGridView());
+			this->btnFindDepartment = (gcnew System::Windows::Forms::Button());
+			this->txtFindDepartment = (gcnew System::Windows::Forms::TextBox());
+			this->btnClearDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnDeleteDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnUpdateDepartment = (gcnew System::Windows::Forms::Button());
+			this->btnSaveDepartment = (gcnew System::Windows::Forms::Button());
+			this->txtDepartmentName = (gcnew System::Windows::Forms::TextBox());
+			this->lblDepartmentName = (gcnew System::Windows::Forms::Label());
+			this->lblDepartmentHeading = (gcnew System::Windows::Forms::Label());
 			this->pnlProgrammes = (gcnew System::Windows::Forms::Panel());
 			this->pnlOverview = (gcnew System::Windows::Forms::Panel());
 			this->lblStudentRecords = (gcnew System::Windows::Forms::Label());
@@ -212,27 +223,17 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblStudentsTitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewTitle = (gcnew System::Windows::Forms::Label());
-			this->lblDepartmentHeading = (gcnew System::Windows::Forms::Label());
-			this->lblDepartmentName = (gcnew System::Windows::Forms::Label());
-			this->txtDepartmentName = (gcnew System::Windows::Forms::TextBox());
-			this->btnSaveDepartment = (gcnew System::Windows::Forms::Button());
-			this->btnUpdateDepartment = (gcnew System::Windows::Forms::Button());
-			this->btnDeleteDepartment = (gcnew System::Windows::Forms::Button());
-			this->btnClearDepartment = (gcnew System::Windows::Forms::Button());
-			this->txtFindDepartment = (gcnew System::Windows::Forms::TextBox());
-			this->btnFindDepartment = (gcnew System::Windows::Forms::Button());
-			this->dgvDepartments = (gcnew System::Windows::Forms::DataGridView());
 			this->pnlSidebar->SuspendLayout();
 			this->pnlHeader->SuspendLayout();
 			this->pnlContent->SuspendLayout();
 			this->pnlDepartments->SuspendLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->BeginInit();
 			this->pnlOverview->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvStudentRecords))->BeginInit();
 			this->pnlCourseCount->SuspendLayout();
 			this->pnlDepartmentCount->SuspendLayout();
 			this->pnlFacultyCount->SuspendLayout();
 			this->pnlStudentCount->SuspendLayout();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pnlSidebar
@@ -252,7 +253,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlSidebar->Location = System::Drawing::Point(0, 0);
 			this->pnlSidebar->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
 			this->pnlSidebar->Name = L"pnlSidebar";
-			this->pnlSidebar->Size = System::Drawing::Size(220, 750);
+			this->pnlSidebar->Size = System::Drawing::Size(220, 749);
 			this->pnlSidebar->TabIndex = 1;
 			// 
 			// btnLogout
@@ -263,7 +264,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->btnLogout->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnLogout->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
 			this->btnLogout->ForeColor = System::Drawing::Color::White;
-			this->btnLogout->Location = System::Drawing::Point(12, 540);
+			this->btnLogout->Location = System::Drawing::Point(12, 539);
 			this->btnLogout->Name = L"btnLogout";
 			this->btnLogout->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
 			this->btnLogout->Size = System::Drawing::Size(196, 42);
@@ -371,7 +372,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(85)));
 			this->lblAdmin->Location = System::Drawing::Point(23, 78);
 			this->lblAdmin->Name = L"lblAdmin";
-			this->lblAdmin->Size = System::Drawing::Size(130, 20);
+			this->lblAdmin->Size = System::Drawing::Size(104, 15);
 			this->lblAdmin->TabIndex = 8;
 			this->lblAdmin->Text = L"ADMINISTRATION";
 			// 
@@ -383,7 +384,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblBrand->ForeColor = System::Drawing::Color::White;
 			this->lblBrand->Location = System::Drawing::Point(20, 20);
 			this->lblBrand->Name = L"lblBrand";
-			this->lblBrand->Size = System::Drawing::Size(156, 54);
+			this->lblBrand->Size = System::Drawing::Size(127, 45);
 			this->lblBrand->TabIndex = 7;
 			this->lblBrand->Text = L"UARMS";
 			// 
@@ -454,7 +455,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblPageSubtitle->ForeColor = System::Drawing::Color::DimGray;
 			this->lblPageSubtitle->Location = System::Drawing::Point(26, 44);
 			this->lblPageSubtitle->Name = L"lblPageSubtitle";
-			this->lblPageSubtitle->Size = System::Drawing::Size(175, 20);
+			this->lblPageSubtitle->Size = System::Drawing::Size(141, 15);
 			this->lblPageSubtitle->TabIndex = 1;
 			this->lblPageSubtitle->Text = L"University Administration";
 			// 
@@ -466,7 +467,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblPageTitle->Location = System::Drawing::Point(24, 5);
 			this->lblPageTitle->Name = L"lblPageTitle";
-			this->lblPageTitle->Size = System::Drawing::Size(140, 41);
+			this->lblPageTitle->Size = System::Drawing::Size(113, 32);
 			this->lblPageTitle->TabIndex = 0;
 			this->lblPageTitle->Text = L"Overview";
 			// 
@@ -481,7 +482,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlContent->Location = System::Drawing::Point(220, 75);
 			this->pnlContent->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
 			this->pnlContent->Name = L"pnlContent";
-			this->pnlContent->Size = System::Drawing::Size(980, 675);
+			this->pnlContent->Size = System::Drawing::Size(980, 674);
 			this->pnlContent->TabIndex = 3;
 			// 
 			// pnlDepartments
@@ -500,8 +501,147 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlDepartments->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlDepartments->Location = System::Drawing::Point(0, 0);
 			this->pnlDepartments->Name = L"pnlDepartments";
-			this->pnlDepartments->Size = System::Drawing::Size(980, 675);
+			this->pnlDepartments->Size = System::Drawing::Size(980, 674);
 			this->pnlDepartments->TabIndex = 26;
+			// 
+			// dgvDepartments
+			// 
+			this->dgvDepartments->AllowUserToAddRows = false;
+			this->dgvDepartments->AllowUserToDeleteRows = false;
+			this->dgvDepartments->AllowUserToResizeRows = false;
+			this->dgvDepartments->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
+				| System::Windows::Forms::AnchorStyles::Left)
+				| System::Windows::Forms::AnchorStyles::Right));
+			this->dgvDepartments->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->dgvDepartments->BackgroundColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvDepartments->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+			this->dgvDepartments->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->dgvDepartments->EnableHeadersVisualStyles = false;
+			this->dgvDepartments->Location = System::Drawing::Point(24, 280);
+			this->dgvDepartments->MultiSelect = false;
+			this->dgvDepartments->Name = L"dgvDepartments";
+			this->dgvDepartments->ReadOnly = true;
+			this->dgvDepartments->RowHeadersVisible = false;
+			this->dgvDepartments->RowHeadersWidth = 51;
+			this->dgvDepartments->RowTemplate->Height = 24;
+			this->dgvDepartments->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvDepartments->Size = System::Drawing::Size(900, 349);
+			this->dgvDepartments->TabIndex = 29;
+			// 
+			// btnFindDepartment
+			// 
+			this->btnFindDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnFindDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnFindDepartment->FlatAppearance->BorderSize = 0;
+			this->btnFindDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnFindDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnFindDepartment->Location = System::Drawing::Point(340, 220);
+			this->btnFindDepartment->Name = L"btnFindDepartment";
+			this->btnFindDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnFindDepartment->TabIndex = 28;
+			this->btnFindDepartment->Text = L"Find";
+			this->btnFindDepartment->UseVisualStyleBackColor = false;
+			// 
+			// txtFindDepartment
+			// 
+			this->txtFindDepartment->Location = System::Drawing::Point(24, 225);
+			this->txtFindDepartment->Name = L"txtFindDepartment";
+			this->txtFindDepartment->Size = System::Drawing::Size(300, 25);
+			this->txtFindDepartment->TabIndex = 27;
+			// 
+			// btnClearDepartment
+			// 
+			this->btnClearDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnClearDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnClearDepartment->FlatAppearance->BorderSize = 0;
+			this->btnClearDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnClearDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnClearDepartment->Location = System::Drawing::Point(372, 155);
+			this->btnClearDepartment->Name = L"btnClearDepartment";
+			this->btnClearDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnClearDepartment->TabIndex = 26;
+			this->btnClearDepartment->Text = L"Clear";
+			this->btnClearDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnDeleteDepartment
+			// 
+			this->btnDeleteDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnDeleteDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnDeleteDepartment->FlatAppearance->BorderSize = 0;
+			this->btnDeleteDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnDeleteDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnDeleteDepartment->Location = System::Drawing::Point(256, 155);
+			this->btnDeleteDepartment->Name = L"btnDeleteDepartment";
+			this->btnDeleteDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnDeleteDepartment->TabIndex = 25;
+			this->btnDeleteDepartment->Text = L"Delete";
+			this->btnDeleteDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnUpdateDepartment
+			// 
+			this->btnUpdateDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnUpdateDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnUpdateDepartment->FlatAppearance->BorderSize = 0;
+			this->btnUpdateDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnUpdateDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnUpdateDepartment->Location = System::Drawing::Point(140, 155);
+			this->btnUpdateDepartment->Name = L"btnUpdateDepartment";
+			this->btnUpdateDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnUpdateDepartment->TabIndex = 24;
+			this->btnUpdateDepartment->Text = L"Update";
+			this->btnUpdateDepartment->UseVisualStyleBackColor = false;
+			// 
+			// btnSaveDepartment
+			// 
+			this->btnSaveDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
+				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnSaveDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnSaveDepartment->FlatAppearance->BorderSize = 0;
+			this->btnSaveDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnSaveDepartment->ForeColor = System::Drawing::Color::White;
+			this->btnSaveDepartment->Location = System::Drawing::Point(24, 155);
+			this->btnSaveDepartment->Name = L"btnSaveDepartment";
+			this->btnSaveDepartment->Size = System::Drawing::Size(105, 38);
+			this->btnSaveDepartment->TabIndex = 23;
+			this->btnSaveDepartment->Text = L"Save";
+			this->btnSaveDepartment->UseVisualStyleBackColor = false;
+			// 
+			// txtDepartmentName
+			// 
+			this->txtDepartmentName->Location = System::Drawing::Point(24, 105);
+			this->txtDepartmentName->Name = L"txtDepartmentName";
+			this->txtDepartmentName->Size = System::Drawing::Size(450, 25);
+			this->txtDepartmentName->TabIndex = 2;
+			// 
+			// lblDepartmentName
+			// 
+			this->lblDepartmentName->AutoSize = true;
+			this->lblDepartmentName->Location = System::Drawing::Point(24, 75);
+			this->lblDepartmentName->Name = L"lblDepartmentName";
+			this->lblDepartmentName->Size = System::Drawing::Size(121, 19);
+			this->lblDepartmentName->TabIndex = 1;
+			this->lblDepartmentName->Text = L"Department name";
+			// 
+			// lblDepartmentHeading
+			// 
+			this->lblDepartmentHeading->AutoSize = true;
+			this->lblDepartmentHeading->Location = System::Drawing::Point(24, 15);
+			this->lblDepartmentHeading->Name = L"lblDepartmentHeading";
+			this->lblDepartmentHeading->Size = System::Drawing::Size(168, 19);
+			this->lblDepartmentHeading->TabIndex = 0;
+			this->lblDepartmentHeading->Text = L"Department management";
 			// 
 			// pnlProgrammes
 			// 
@@ -509,7 +649,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlProgrammes->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlProgrammes->Location = System::Drawing::Point(0, 0);
 			this->pnlProgrammes->Name = L"pnlProgrammes";
-			this->pnlProgrammes->Size = System::Drawing::Size(980, 675);
+			this->pnlProgrammes->Size = System::Drawing::Size(980, 674);
 			this->pnlProgrammes->TabIndex = 0;
 			// 
 			// pnlOverview
@@ -531,7 +671,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlOverview->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pnlOverview->Location = System::Drawing::Point(0, 0);
 			this->pnlOverview->Name = L"pnlOverview";
-			this->pnlOverview->Size = System::Drawing::Size(980, 675);
+			this->pnlOverview->Size = System::Drawing::Size(980, 674);
 			this->pnlOverview->TabIndex = 0;
 			// 
 			// lblStudentRecords
@@ -542,7 +682,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(40)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblStudentRecords->Location = System::Drawing::Point(24, 340);
 			this->lblStudentRecords->Name = L"lblStudentRecords";
-			this->lblStudentRecords->Size = System::Drawing::Size(182, 32);
+			this->lblStudentRecords->Size = System::Drawing::Size(144, 25);
 			this->lblStudentRecords->TabIndex = 2;
 			this->lblStudentRecords->Text = L"Student records";
 			// 
@@ -575,7 +715,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->dgvStudentRecords->RowHeadersWidth = 51;
 			this->dgvStudentRecords->RowTemplate->Height = 24;
 			this->dgvStudentRecords->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvStudentRecords->Size = System::Drawing::Size(900, 250);
+			this->dgvStudentRecords->Size = System::Drawing::Size(900, 249);
 			this->dgvStudentRecords->TabIndex = 25;
 			// 
 			// btnAddCourse
@@ -646,7 +786,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblQuickActions->Location = System::Drawing::Point(24, 235);
 			this->lblQuickActions->Name = L"lblQuickActions";
-			this->lblQuickActions->Size = System::Drawing::Size(160, 32);
+			this->lblQuickActions->Size = System::Drawing::Size(127, 25);
 			this->lblQuickActions->TabIndex = 2;
 			this->lblQuickActions->Text = L"Quick Actions";
 			// 
@@ -669,7 +809,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblCourseCount->Location = System::Drawing::Point(12, 43);
 			this->lblCourseCount->Name = L"lblCourseCount";
-			this->lblCourseCount->Size = System::Drawing::Size(52, 62);
+			this->lblCourseCount->Size = System::Drawing::Size(42, 51);
 			this->lblCourseCount->TabIndex = 1;
 			this->lblCourseCount->Text = L"0";
 			// 
@@ -680,7 +820,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->label8->Location = System::Drawing::Point(12, 12);
 			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(70, 23);
+			this->label8->Size = System::Drawing::Size(58, 19);
 			this->label8->TabIndex = 0;
 			this->label8->Text = L"Courses";
 			// 
@@ -703,7 +843,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblDepartmentCount->Location = System::Drawing::Point(12, 43);
 			this->lblDepartmentCount->Name = L"lblDepartmentCount";
-			this->lblDepartmentCount->Size = System::Drawing::Size(52, 62);
+			this->lblDepartmentCount->Size = System::Drawing::Size(42, 51);
 			this->lblDepartmentCount->TabIndex = 1;
 			this->lblDepartmentCount->Text = L"0";
 			// 
@@ -714,7 +854,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->label4->Location = System::Drawing::Point(12, 12);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(109, 23);
+			this->label4->Size = System::Drawing::Size(89, 19);
 			this->label4->TabIndex = 0;
 			this->label4->Text = L"Departments";
 			// 
@@ -737,7 +877,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblFacultyCount->Location = System::Drawing::Point(12, 43);
 			this->lblFacultyCount->Name = L"lblFacultyCount";
-			this->lblFacultyCount->Size = System::Drawing::Size(52, 62);
+			this->lblFacultyCount->Size = System::Drawing::Size(42, 51);
 			this->lblFacultyCount->TabIndex = 1;
 			this->lblFacultyCount->Text = L"0";
 			// 
@@ -748,7 +888,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->label2->Location = System::Drawing::Point(12, 12);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(101, 23);
+			this->label2->Size = System::Drawing::Size(82, 19);
 			this->label2->TabIndex = 0;
 			this->label2->Text = L"Total faculty";
 			// 
@@ -771,7 +911,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblStudentCount->Location = System::Drawing::Point(12, 43);
 			this->lblStudentCount->Name = L"lblStudentCount";
-			this->lblStudentCount->Size = System::Drawing::Size(52, 62);
+			this->lblStudentCount->Size = System::Drawing::Size(42, 51);
 			this->lblStudentCount->TabIndex = 1;
 			this->lblStudentCount->Text = L"0";
 			// 
@@ -782,7 +922,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblStudentsTitle->Location = System::Drawing::Point(12, 12);
 			this->lblStudentsTitle->Name = L"lblStudentsTitle";
-			this->lblStudentsTitle->Size = System::Drawing::Size(116, 23);
+			this->lblStudentsTitle->Size = System::Drawing::Size(95, 19);
 			this->lblStudentsTitle->TabIndex = 0;
 			this->lblStudentsTitle->Text = L"Total students";
 			// 
@@ -792,7 +932,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->lblOverviewSubtitle->ForeColor = System::Drawing::Color::DimGray;
 			this->lblOverviewSubtitle->Location = System::Drawing::Point(26, 58);
 			this->lblOverviewSubtitle->Name = L"lblOverviewSubtitle";
-			this->lblOverviewSubtitle->Size = System::Drawing::Size(286, 23);
+			this->lblOverviewSubtitle->Size = System::Drawing::Size(228, 19);
 			this->lblOverviewSubtitle->TabIndex = 16;
 			this->lblOverviewSubtitle->Text = L"Academic records and management";
 			// 
@@ -804,160 +944,22 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
 			this->lblOverviewTitle->Location = System::Drawing::Point(24, 15);
 			this->lblOverviewTitle->Name = L"lblOverviewTitle";
-			this->lblOverviewTitle->Size = System::Drawing::Size(273, 41);
+			this->lblOverviewTitle->Size = System::Drawing::Size(221, 32);
 			this->lblOverviewTitle->TabIndex = 15;
 			this->lblOverviewTitle->Text = L"University overview";
 			// 
-			// lblDepartmentHeading
-			// 
-			this->lblDepartmentHeading->AutoSize = true;
-			this->lblDepartmentHeading->Location = System::Drawing::Point(24, 15);
-			this->lblDepartmentHeading->Name = L"lblDepartmentHeading";
-			this->lblDepartmentHeading->Size = System::Drawing::Size(209, 23);
-			this->lblDepartmentHeading->TabIndex = 0;
-			this->lblDepartmentHeading->Text = L"Department management";
-			// 
-			// lblDepartmentName
-			// 
-			this->lblDepartmentName->AutoSize = true;
-			this->lblDepartmentName->Location = System::Drawing::Point(24, 75);
-			this->lblDepartmentName->Name = L"lblDepartmentName";
-			this->lblDepartmentName->Size = System::Drawing::Size(150, 23);
-			this->lblDepartmentName->TabIndex = 1;
-			this->lblDepartmentName->Text = L"Department name";
-			// 
-			// txtDepartmentName
-			// 
-			this->txtDepartmentName->Location = System::Drawing::Point(24, 105);
-			this->txtDepartmentName->Name = L"txtDepartmentName";
-			this->txtDepartmentName->Size = System::Drawing::Size(450, 30);
-			this->txtDepartmentName->TabIndex = 2;
-			// 
-			// btnSaveDepartment
-			// 
-			this->btnSaveDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->btnSaveDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnSaveDepartment->FlatAppearance->BorderSize = 0;
-			this->btnSaveDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnSaveDepartment->ForeColor = System::Drawing::Color::White;
-			this->btnSaveDepartment->Location = System::Drawing::Point(24, 155);
-			this->btnSaveDepartment->Name = L"btnSaveDepartment";
-			this->btnSaveDepartment->Size = System::Drawing::Size(105, 38);
-			this->btnSaveDepartment->TabIndex = 23;
-			this->btnSaveDepartment->Text = L"Save";
-			this->btnSaveDepartment->UseVisualStyleBackColor = false;
-			// 
-			// btnUpdateDepartment
-			// 
-			this->btnUpdateDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->btnUpdateDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnUpdateDepartment->FlatAppearance->BorderSize = 0;
-			this->btnUpdateDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnUpdateDepartment->ForeColor = System::Drawing::Color::White;
-			this->btnUpdateDepartment->Location = System::Drawing::Point(140, 155);
-			this->btnUpdateDepartment->Name = L"btnUpdateDepartment";
-			this->btnUpdateDepartment->Size = System::Drawing::Size(105, 38);
-			this->btnUpdateDepartment->TabIndex = 24;
-			this->btnUpdateDepartment->Text = L"Update";
-			this->btnUpdateDepartment->UseVisualStyleBackColor = false;
-			// 
-			// btnDeleteDepartment
-			// 
-			this->btnDeleteDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->btnDeleteDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnDeleteDepartment->FlatAppearance->BorderSize = 0;
-			this->btnDeleteDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnDeleteDepartment->ForeColor = System::Drawing::Color::White;
-			this->btnDeleteDepartment->Location = System::Drawing::Point(256, 155);
-			this->btnDeleteDepartment->Name = L"btnDeleteDepartment";
-			this->btnDeleteDepartment->Size = System::Drawing::Size(105, 38);
-			this->btnDeleteDepartment->TabIndex = 25;
-			this->btnDeleteDepartment->Text = L"Delete";
-			this->btnDeleteDepartment->UseVisualStyleBackColor = false;
-			// 
-			// btnClearDepartment
-			// 
-			this->btnClearDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->btnClearDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnClearDepartment->FlatAppearance->BorderSize = 0;
-			this->btnClearDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnClearDepartment->ForeColor = System::Drawing::Color::White;
-			this->btnClearDepartment->Location = System::Drawing::Point(372, 155);
-			this->btnClearDepartment->Name = L"btnClearDepartment";
-			this->btnClearDepartment->Size = System::Drawing::Size(105, 38);
-			this->btnClearDepartment->TabIndex = 26;
-			this->btnClearDepartment->Text = L"Clear";
-			this->btnClearDepartment->UseVisualStyleBackColor = false;
-			// 
-			// txtFindDepartment
-			// 
-			this->txtFindDepartment->Location = System::Drawing::Point(24, 225);
-			this->txtFindDepartment->Name = L"txtFindDepartment";
-			this->txtFindDepartment->Size = System::Drawing::Size(300, 30);
-			this->txtFindDepartment->TabIndex = 27;
-			// 
-			// btnFindDepartment
-			// 
-			this->btnFindDepartment->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->btnFindDepartment->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnFindDepartment->FlatAppearance->BorderSize = 0;
-			this->btnFindDepartment->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnFindDepartment->ForeColor = System::Drawing::Color::White;
-			this->btnFindDepartment->Location = System::Drawing::Point(340, 220);
-			this->btnFindDepartment->Name = L"btnFindDepartment";
-			this->btnFindDepartment->Size = System::Drawing::Size(105, 38);
-			this->btnFindDepartment->TabIndex = 28;
-			this->btnFindDepartment->Text = L"Find";
-			this->btnFindDepartment->UseVisualStyleBackColor = false;
-			// 
-			// dgvDepartments
-			// 
-			this->dgvDepartments->AllowUserToAddRows = false;
-			this->dgvDepartments->AllowUserToDeleteRows = false;
-			this->dgvDepartments->AllowUserToResizeRows = false;
-			this->dgvDepartments->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
-				| System::Windows::Forms::AnchorStyles::Left)
-				| System::Windows::Forms::AnchorStyles::Right));
-			this->dgvDepartments->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->dgvDepartments->BackgroundColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)),
-				static_cast<System::Int32>(static_cast<System::Byte>(29)), static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::White;
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->dgvDepartments->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-			this->dgvDepartments->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvDepartments->EnableHeadersVisualStyles = false;
-			this->dgvDepartments->Location = System::Drawing::Point(24, 280);
-			this->dgvDepartments->MultiSelect = false;
-			this->dgvDepartments->Name = L"dgvDepartments";
-			this->dgvDepartments->ReadOnly = true;
-			this->dgvDepartments->RowHeadersVisible = false;
-			this->dgvDepartments->RowHeadersWidth = 51;
-			this->dgvDepartments->RowTemplate->Height = 24;
-			this->dgvDepartments->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dgvDepartments->Size = System::Drawing::Size(900, 350);
-			this->dgvDepartments->TabIndex = 29;
-			// 
 			// frmAdmin
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(9, 23);
+			this->AutoScaleDimensions = System::Drawing::SizeF(7, 17);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->ClientSize = System::Drawing::Size(1200, 750);
+			this->ClientSize = System::Drawing::Size(1200, 749);
 			this->Controls->Add(this->pnlContent);
 			this->Controls->Add(this->pnlHeader);
 			this->Controls->Add(this->pnlSidebar);
 			this->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Margin = System::Windows::Forms::Padding(3, 4, 3, 4);
 			this->MinimumSize = System::Drawing::Size(1000, 650);
 			this->Name = L"frmAdmin";
@@ -970,6 +972,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlContent->ResumeLayout(false);
 			this->pnlDepartments->ResumeLayout(false);
 			this->pnlDepartments->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->EndInit();
 			this->pnlOverview->ResumeLayout(false);
 			this->pnlOverview->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvStudentRecords))->EndInit();
@@ -981,7 +984,6 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 			this->pnlFacultyCount->PerformLayout();
 			this->pnlStudentCount->ResumeLayout(false);
 			this->pnlStudentCount->PerformLayout();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvDepartments))->EndInit();
 			this->ResumeLayout(false);
 
 		}
