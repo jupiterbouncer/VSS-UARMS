@@ -3,6 +3,10 @@
 #include "UserSession.h"
 #include "frmFacultyDashboard.h"
 #include "frmStudents.h"
+#include "frmAdmin.h"
+#include "Classes/Student.h"
+#include "Classes/Faculty.h"
+#include "Classes/Admin.h"
 
 namespace VSSUARMS {
 
@@ -207,38 +211,87 @@ namespace VSSUARMS {
 			MySqlCommand^ sqlCmd = gcnew MySqlCommand();
 			MySqlDataReader^ sqlDR = nullptr;
 			UserSession^ session = nullptr;
-			String^ hash;
 
 			try {
 				sqlConn->Open();
 				sqlCmd->Connection = sqlConn;
 				sqlCmd->CommandText =
 					"SELECT p.ID, CONCAT(p.FirstName, ' ', p.LastName) AS FullName, "
-					"p.Role, u.PasswordHash FROM Users u JOIN Persons p ON p.ID = u.PersonID "
+					"p.Role, p.DOB, p.Contact, p.Email, u.PasswordHash, "
+					"s.StudentID, s.YearGroup, s.ProgrammeID, "
+					"f.StaffID AS FacultyStaffID, f.Rank, f.DepartmentID, "
+					"a.StaffID AS AdminStaffID, a.Role AS AdminRole "
+					"FROM Users u "
+					"INNER JOIN Persons p ON p.ID = u.PersonID "
+					"LEFT JOIN Students s ON s.ID = p.ID "
+					"LEFT JOIN Faculty f ON f.ID = p.ID "
+					"LEFT JOIN Admins a ON a.ID = p.ID "
 					"WHERE u.Username = @username AND u.IsActive = 1 AND ("
-					"(p.Role = 'Faculty' AND EXISTS (SELECT 1 FROM Faculty f WHERE f.ID = p.ID)) OR "
-					"(p.Role = 'Admin' AND EXISTS (SELECT 1 FROM Admins a WHERE a.ID = p.ID)) OR "
-					"(p.Role = 'Student' AND EXISTS (SELECT 1 FROM Students s WHERE s.ID = p.ID AND s.Status <> 'Withdrawn')))";
+					"(p.Role = 'Faculty' AND f.ID IS NOT NULL) OR "
+					"(p.Role = 'Admin' AND a.ID IS NOT NULL) OR "
+					"(p.Role = 'Student' AND s.ID IS NOT NULL "
+					"AND s.Status <> 'Withdrawn'))";
+
 				sqlCmd->Parameters->AddWithValue("@username", username);
 				sqlDR = sqlCmd->ExecuteReader();
 
 				if (sqlDR->Read()) {
-					hash = sqlDR["PasswordHash"]->ToString();
-					session = gcnew UserSession(Convert::ToInt32(sqlDR["ID"]),
-						sqlDR["FullName"]->ToString(), sqlDR["Role"]->ToString());
+					String^ hash = sqlDR["PasswordHash"]->ToString();
+
+					if (!VerifyPassword(password, hash))
+						return nullptr;
+
+					int id = Convert::ToInt32(sqlDR["ID"]);
+					String^ name = sqlDR["FullName"]->ToString();
+					String^ role = sqlDR["Role"]->ToString();
+					String^ contact = sqlDR["Contact"]->ToString();
+					String^ email = sqlDR["Email"]->ToString();
+
+					DateTime dob = DateTime::MinValue;
+
+					if (!Convert::IsDBNull(sqlDR["DOB"]))
+						dob = Convert::ToDateTime(sqlDR["DOB"]);
+
+					UARMS::Person^ person = nullptr;
+
+					if (role == "Student") {
+						person = gcnew UARMS::Student(
+							id, name, dob, contact, email,
+							sqlDR["StudentID"]->ToString(),
+							Convert::ToInt32(sqlDR["YearGroup"]),
+							Convert::ToInt32(sqlDR["ProgrammeID"])
+						);
+					}
+					else if (role == "Faculty") {
+						person = gcnew UARMS::Faculty(
+							id, name, dob, contact, email,
+							sqlDR["FacultyStaffID"]->ToString(),
+							sqlDR["Rank"]->ToString(),
+							Convert::ToInt32(sqlDR["DepartmentID"])
+						);
+					}
+					else if (role == "Admin") {
+						person = gcnew UARMS::Admin(
+							id, name, dob, contact, email,
+							sqlDR["AdminStaffID"]->ToString(),
+							sqlDR["AdminRole"]->ToString()
+						);
+					}
+
+					if (person != nullptr)
+						session = gcnew UserSession(person, role);
 				}
 			}
 			finally {
 				if (sqlDR != nullptr)
 					sqlDR->Close();
+
 				sqlConn->Close();
 				delete sqlCmd;
 				delete sqlConn;
 			}
 
-			if (session != nullptr && VerifyPassword(password, hash))
-				return session;
-			return nullptr;
+			return session;
 		}
 
 	private: System::Void chkShowPassword_CheckedChanged(System::Object^ sender, System::EventArgs^ e) {
@@ -288,8 +341,16 @@ namespace VSSUARMS {
 			}
 		}
 		else if (session->Role == "Admin") {
-			//TODO: Open admin dashboard
-			MessageBox::Show("Admin dashboard not yet connected.");
+			UARMS::frmAdmin^ adminForm = gcnew UARMS::frmAdmin(session);
+			this->Hide();
+
+			try {
+				adminForm->ShowDialog();
+			}
+			finally {
+				delete adminForm;
+				this->Show();
+			}
 		}
 		else if (session->Role == "Student") {
 			frmStudents^ frmStudent = gcnew frmStudents(session);

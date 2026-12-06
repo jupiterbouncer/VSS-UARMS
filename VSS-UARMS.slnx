@@ -4,8 +4,7 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="UARMS.vcxproj">
-    <Platform Solution="*|Archx86" Project="Win32" />
-    <Platform Solution="Debug|x64" Project="Win32" />
+  <Project Path="VSS-UARMS.vcxproj" Id="9445844d-48ed-a1b6-f3b4-c311c5956c0f">
+    <Platform Solution="*|Archx86" Project="x64" />
   </Project>
 </Solution>

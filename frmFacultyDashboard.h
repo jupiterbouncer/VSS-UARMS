@@ -539,10 +539,33 @@ namespace VSSUARMS {
 				"JOIN Departments d ON d.DepartmentID=f.DepartmentID WHERE f.ID=@faculty", 0, false, DateTime::Today, true);
 		}
 
+		String^ GetLetterGrade(Decimal score)
+		{
+			if (score >= Decimal(85))
+				return "A+";
+			else if (score >= Decimal(80))
+				return "A";
+			else if (score >= Decimal(75))
+				return "B+";
+			else if (score >= Decimal(70))
+				return "B";
+			else if (score >= Decimal(65))
+				return "C+";
+			else if (score >= Decimal(60))
+				return "C";
+			else if (score >= Decimal(55))
+				return "D";
+			else
+				return "F";
+		}
+
 		void SaveGrade(int offeringID, int enrollmentID, Decimal score, String^ letter)
 		{
 			if (score < Decimal::Zero || score > Decimal(100) || String::IsNullOrWhiteSpace(letter))
 				throw gcnew ArgumentException("Enter a score from 0 to 100 and a grade.");
+
+			if (letter != GetLetterGrade(score))
+				throw gcnew ArgumentException("The correct grade for this score is " + GetLetterGrade(score));
 
 			MySqlConnection^ sqlConn = DBConnection::GetConnection();
 			MySqlCommand^ sqlCmd = gcnew MySqlCommand();
@@ -650,16 +673,18 @@ namespace VSSUARMS {
 				if (tabs->SelectedTab == tabBio) {
 					DataTable^ sqlDT = Bio();
 					txtBio->Clear();
+
 					if (sqlDT->Rows->Count > 0) {
 						DataRow^ row = sqlDT->Rows[0];
-						txtBio->Text = "Name: " + row["FullName"]->ToString() +
-							"\r\nStaff ID: " + row["StaffID"]->ToString() +
-							"\r\nRank: " + row["Rank"]->ToString() +
+
+						txtBio->Text = session->GetDetails() +
 							"\r\nDepartment: " + row["Department"]->ToString() +
 							"\r\nEmail: " + row["Email"]->ToString() +
 							"\r\nContact: " + row["Contact"]->ToString();
+
 						if (!Convert::IsDBNull(row["DOB"]))
-							txtBio->AppendText("\r\nDate of birth: " + Convert::ToDateTime(row["DOB"]).ToShortDateString());
+							txtBio->AppendText("\r\nDate of birth: " +
+								Convert::ToDateTime(row["DOB"]).ToShortDateString());
 					}
 				}
 				else if (offeringID != 0) {

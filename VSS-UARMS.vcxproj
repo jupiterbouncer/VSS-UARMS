@@ -125,43 +125,44 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data.Entity">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.entity.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.data.entity.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Debugger">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Debugger.VisualStudio">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.VisualStudio.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Debugger.VisualStudio.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Parser">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Parser.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\MySql.Parser.dll</HintPath>
     </Reference>
     <Reference Include="MySql.VisualStudio">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.visualstudio.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.visualstudio.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Web">
-      <HintPath>..\..\..\Downloads\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.web.dll</HintPath>
+      <HintPath>..\..\..\..\mysql-for-visualstudio-2.0.5-noinstall\v46\mysql.web.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DBConnection.h" />
+    <ClInclude Include="frmAdmin.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="frmCourses.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmEnrollment.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="frmLogIn.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
-    <ClInclude Include="frmMain.h">
+    <ClInclude Include="frmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="frmStudents.h">
@@ -171,17 +172,25 @@
     <ClInclude Include="frmFacultyDashboard.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmAccounts.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="Classes\Person.h" />
+    <ClInclude Include="Classes\Student.h" />
+    <ClInclude Include="Classes\Faculty.h" />
+    <ClInclude Include="Classes\Admin.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmAdmin.resx">
+      <DependentUpon>frmAdmin.h</DependentUpon>
+      <LogicalName>UARMS.frmAdmin.resources</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmEnrollment.resx">
       <DependentUpon>frmEnrollment.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogIn.resx">
-      <DependentUpon>frmLogIn.h</DependentUpon>
+      <DependentUpon>frmLogin.h</DependentUpon>
       <LogicalName>VSSUARMS.frmLogIn.resources</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frmMain.resx">
-      <DependentUpon>frmMain.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmStudents.resx">
       <DependentUpon>frmStudents.h</DependentUpon>
@@ -195,6 +204,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="frmAdmin.cpp" />
     <ClCompile Include="VSSUARMS.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
