@@ -163,6 +163,7 @@ private: System::Windows::Forms::Panel^ pnlProgrammes;
 	private: System::Windows::Forms::Button^ btnFindDepartment;
 	private: System::Windows::Forms::DataGridView^ dgvDepartments;
 private: System::Windows::Forms::Button^ btnAccounts;
+private: System::Windows::Forms::Button^ btnReports;
 
 
 	protected:
@@ -188,6 +189,7 @@ private: System::Windows::Forms::Button^ btnAccounts;
 			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmAdmin::typeid));
 			this->pnlSidebar = (gcnew System::Windows::Forms::Panel());
+			this->btnAccounts = (gcnew System::Windows::Forms::Button());
 			this->btnLogout = (gcnew System::Windows::Forms::Button());
 			this->btnCourses = (gcnew System::Windows::Forms::Button());
 			this->btnFaculty = (gcnew System::Windows::Forms::Button());
@@ -237,7 +239,7 @@ private: System::Windows::Forms::Button^ btnAccounts;
 			this->lblStudentsTitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewSubtitle = (gcnew System::Windows::Forms::Label());
 			this->lblOverviewTitle = (gcnew System::Windows::Forms::Label());
-			this->btnAccounts = (gcnew System::Windows::Forms::Button());
+			this->btnReports = (gcnew System::Windows::Forms::Button());
 			this->pnlSidebar->SuspendLayout();
 			this->pnlHeader->SuspendLayout();
 			this->pnlContent->SuspendLayout();
@@ -255,6 +257,7 @@ private: System::Windows::Forms::Button^ btnAccounts;
 			// 
 			this->pnlSidebar->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->pnlSidebar->Controls->Add(this->btnReports);
 			this->pnlSidebar->Controls->Add(this->btnAccounts);
 			this->pnlSidebar->Controls->Add(this->btnLogout);
 			this->pnlSidebar->Controls->Add(this->btnCourses);
@@ -271,6 +274,25 @@ private: System::Windows::Forms::Button^ btnAccounts;
 			this->pnlSidebar->Name = L"pnlSidebar";
 			this->pnlSidebar->Size = System::Drawing::Size(220, 749);
 			this->pnlSidebar->TabIndex = 1;
+			// 
+			// btnAccounts
+			// 
+			this->btnAccounts->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->btnAccounts->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnAccounts->FlatAppearance->BorderSize = 0;
+			this->btnAccounts->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnAccounts->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
+			this->btnAccounts->ForeColor = System::Drawing::Color::White;
+			this->btnAccounts->Location = System::Drawing::Point(12, 403);
+			this->btnAccounts->Name = L"btnAccounts";
+			this->btnAccounts->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
+			this->btnAccounts->Size = System::Drawing::Size(196, 42);
+			this->btnAccounts->TabIndex = 15;
+			this->btnAccounts->Text = L"Accounts";
+			this->btnAccounts->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
+			this->btnAccounts->UseVisualStyleBackColor = false;
+			this->btnAccounts->Click += gcnew System::EventHandler(this, &frmAdmin::btnAccounts_Click);
 			// 
 			// btnLogout
 			// 
@@ -964,24 +986,24 @@ private: System::Windows::Forms::Button^ btnAccounts;
 			this->lblOverviewTitle->TabIndex = 15;
 			this->lblOverviewTitle->Text = L"University overview";
 			// 
-			// btnAccounts
+			// btnReports
 			// 
-			this->btnAccounts->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+			this->btnReports->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->btnAccounts->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnAccounts->FlatAppearance->BorderSize = 0;
-			this->btnAccounts->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->btnAccounts->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
-			this->btnAccounts->ForeColor = System::Drawing::Color::White;
-			this->btnAccounts->Location = System::Drawing::Point(12, 403);
-			this->btnAccounts->Name = L"btnAccounts";
-			this->btnAccounts->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
-			this->btnAccounts->Size = System::Drawing::Size(196, 42);
-			this->btnAccounts->TabIndex = 15;
-			this->btnAccounts->Text = L"Accounts";
-			this->btnAccounts->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
-			this->btnAccounts->UseVisualStyleBackColor = false;
-			this->btnAccounts->Click += gcnew System::EventHandler(this, &frmAdmin::btnAccounts_Click);
+			this->btnReports->Cursor = System::Windows::Forms::Cursors::Hand;
+			this->btnReports->FlatAppearance->BorderSize = 0;
+			this->btnReports->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->btnReports->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11));
+			this->btnReports->ForeColor = System::Drawing::Color::White;
+			this->btnReports->Location = System::Drawing::Point(12, 451);
+			this->btnReports->Name = L"btnReports";
+			this->btnReports->Padding = System::Windows::Forms::Padding(12, 0, 0, 0);
+			this->btnReports->Size = System::Drawing::Size(196, 42);
+			this->btnReports->TabIndex = 16;
+			this->btnReports->Text = L"Reports";
+			this->btnReports->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
+			this->btnReports->UseVisualStyleBackColor = false;
+			this->btnReports->Click += gcnew System::EventHandler(this, &frmAdmin::btnReports_Click);
 			// 
 			// frmAdmin
 			// 
@@ -2298,7 +2320,37 @@ private: System::Windows::Forms::Button^ btnAccounts;
 			{
 				LoadOverview();
 			}
-	private: System::Void btnAccounts_Click(System::Object^ sender, System::EventArgs^ e) {
+private:
+	ComboBox^ cmbReportStudent;
+	DataGridView^ dgvReportTranscript;
+
+	System::Void ReportStudentChanged(Object^ sender, EventArgs^ e)
+	{
+		if (cmbReportStudent->SelectedIndex == -1)
+			return;
+
+		try
+		{
+			MySqlCommand^ cmd = gcnew MySqlCommand(
+				"SELECT AcademicYear, Semester, CourseCode, "
+				"CourseName, Credits, Score, Letter, GradePoint "
+				"FROM vw_transcript WHERE PersonID = @id "
+				"ORDER BY AcademicYear, "
+				"FIELD(Semester, 'Fall', 'Spring', 'Summer'), "
+				"CourseCode");
+
+			cmd->Parameters->AddWithValue(
+				"@id", cmbReportStudent->SelectedValue);
+
+			dgvReportTranscript->DataSource = ReadRecords(cmd);
+		}
+		catch (Exception^ ex)
+		{
+			MessageBox::Show(ex->Message);
+		}
+	}
+
+private: System::Void btnAccounts_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (session == nullptr || session->Role != "Admin")
 			return;
 
@@ -2315,5 +2367,89 @@ private: System::Windows::Forms::Button^ btnAccounts;
 		   private: System::Void btnLogout_Click(System::Object^ sender, System::EventArgs^ e) {
 			   this->Close();
 		   }
+private: System::Void btnReports_Click(System::Object^ sender, System::EventArgs^ e) {
+
+	if (session == nullptr || session->Role != "Admin")
+		return;
+
+	Form^ reportForm = gcnew Form();
+
+	reportForm->Text = "Academic Reports";
+	reportForm->ClientSize = Drawing::Size(900, 520);
+	reportForm->StartPosition = FormStartPosition::CenterParent;
+	reportForm->BackColor = Color::FromArgb(248, 247, 244);
+	reportForm->Font = gcnew Drawing::Font("Segoe UI", 10);
+
+	TabControl^ tabs = gcnew TabControl();
+	tabs->Dock = DockStyle::Fill;
+
+	TabPage^ transcript = gcnew TabPage("Transcript");
+	TabPage^ graduation = gcnew TabPage("Graduating List");
+
+	cmbReportStudent = gcnew ComboBox();
+	cmbReportStudent->Dock = DockStyle::Top;
+	cmbReportStudent->DropDownStyle = ComboBoxStyle::DropDownList;
+
+	dgvReportTranscript = gcnew DataGridView();
+	dgvReportTranscript->Dock = DockStyle::Fill;
+	dgvReportTranscript->ReadOnly = true;
+	dgvReportTranscript->AllowUserToAddRows = false;
+	dgvReportTranscript->AutoSizeColumnsMode =
+		DataGridViewAutoSizeColumnsMode::Fill;
+	dgvReportTranscript->BackgroundColor = Color::White;
+
+	DataGridView^ dgvGraduation = gcnew DataGridView();
+	dgvGraduation->Dock = DockStyle::Fill;
+	dgvGraduation->ReadOnly = true;
+	dgvGraduation->AllowUserToAddRows = false;
+	dgvGraduation->AutoSizeColumnsMode =
+		DataGridViewAutoSizeColumnsMode::Fill;
+	dgvGraduation->BackgroundColor = Color::White;
+
+	transcript->Controls->Add(dgvReportTranscript);
+	transcript->Controls->Add(cmbReportStudent);
+	graduation->Controls->Add(dgvGraduation);
+
+	tabs->TabPages->Add(transcript);
+	tabs->TabPages->Add(graduation);
+	reportForm->Controls->Add(tabs);
+
+	try
+	{
+		cmbReportStudent->DisplayMember = "Student";
+		cmbReportStudent->ValueMember = "PersonID";
+
+		cmbReportStudent->DataSource = ReadRecords(
+			gcnew MySqlCommand(
+				"SELECT PersonID, CONCAT(StudentID, ' - ', "
+				"StudentName, ' | CGPA: ', "
+				"COALESCE(ROUND(CGPA, 2), 'N/A')) AS Student "
+				"FROM vw_student_cgpa ORDER BY StudentName"));
+
+		dgvGraduation->DataSource = ReadRecords(
+			gcnew MySqlCommand(
+				"SELECT StudentID, StudentName, Programme, "
+				"CGPA, EarnedCredits, GraduatingClass "
+				"FROM vw_graduation_candidates "
+				"ORDER BY StudentName"));
+
+		cmbReportStudent->SelectedIndexChanged +=
+			gcnew EventHandler(this, &frmAdmin::ReportStudentChanged);
+
+		ReportStudentChanged(nullptr, EventArgs::Empty);
+
+		reportForm->ShowDialog(this);
+	}
+	catch (Exception^ ex)
+	{
+		MessageBox::Show(ex->Message);
+	}
+	finally
+	{
+		delete reportForm;
+		cmbReportStudent = nullptr;
+		dgvReportTranscript = nullptr;
+	}
+}
 };
 }

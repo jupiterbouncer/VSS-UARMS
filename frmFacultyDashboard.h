@@ -554,9 +554,11 @@ namespace VSSUARMS {
 			else if (score >= Decimal(60))
 				return "C";
 			else if (score >= Decimal(55))
+				return "D+";
+			else if (score >= Decimal(50))
 				return "D";
 			else
-				return "F";
+				return "E";
 		}
 
 		void SaveGrade(int offeringID, int enrollmentID, Decimal score, String^ letter)

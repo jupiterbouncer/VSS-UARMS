@@ -41,6 +41,7 @@ namespace VSSUARMS {
 
 #pragma region Windows Form Designer generated code
         void InitializeComponent(void) {
+            System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(frmAccounts::typeid));
             this->lblPerson = (gcnew System::Windows::Forms::Label());
             this->cmbPerson = (gcnew System::Windows::Forms::ComboBox());
             this->lblUsername = (gcnew System::Windows::Forms::Label());
@@ -50,83 +51,87 @@ namespace VSSUARMS {
             this->btnSave = (gcnew System::Windows::Forms::Button());
             this->btnRefresh = (gcnew System::Windows::Forms::Button());
             this->SuspendLayout();
-            //
+            // 
             // lblPerson
-            //
+            // 
             this->lblPerson->AutoSize = true;
-            this->lblPerson->Text = L"Person:";
             this->lblPerson->Location = System::Drawing::Point(20, 20);
             this->lblPerson->Name = L"lblPerson";
+            this->lblPerson->Size = System::Drawing::Size(53, 19);
             this->lblPerson->TabIndex = 0;
-            //
+            this->lblPerson->Text = L"Person:";
+            // 
             // cmbPerson
-            //
+            // 
+            this->cmbPerson->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
+            this->cmbPerson->FormattingEnabled = true;
             this->cmbPerson->Location = System::Drawing::Point(140, 20);
             this->cmbPerson->Name = L"cmbPerson";
             this->cmbPerson->Size = System::Drawing::Size(370, 25);
             this->cmbPerson->TabIndex = 1;
-            this->cmbPerson->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
-            this->cmbPerson->FormattingEnabled = true;
-            //
+            // 
             // lblUsername
-            //
+            // 
             this->lblUsername->AutoSize = true;
-            this->lblUsername->Text = L"Username:";
             this->lblUsername->Location = System::Drawing::Point(20, 60);
             this->lblUsername->Name = L"lblUsername";
+            this->lblUsername->Size = System::Drawing::Size(74, 19);
             this->lblUsername->TabIndex = 2;
-            //
+            this->lblUsername->Text = L"Username:";
+            // 
             // txtUsername
-            //
+            // 
             this->txtUsername->Location = System::Drawing::Point(140, 60);
+            this->txtUsername->MaxLength = 100;
             this->txtUsername->Name = L"txtUsername";
             this->txtUsername->Size = System::Drawing::Size(250, 25);
             this->txtUsername->TabIndex = 3;
-            this->txtUsername->MaxLength = 100;
-            //
+            // 
             // lblPassword
-            //
+            // 
             this->lblPassword->AutoSize = true;
-            this->lblPassword->Text = L"Password:";
             this->lblPassword->Location = System::Drawing::Point(20, 100);
             this->lblPassword->Name = L"lblPassword";
+            this->lblPassword->Size = System::Drawing::Size(70, 19);
             this->lblPassword->TabIndex = 4;
-            //
+            this->lblPassword->Text = L"Password:";
+            // 
             // txtPassword
-            //
+            // 
             this->txtPassword->Location = System::Drawing::Point(140, 100);
+            this->txtPassword->MaxLength = 256;
             this->txtPassword->Name = L"txtPassword";
             this->txtPassword->Size = System::Drawing::Size(250, 25);
             this->txtPassword->TabIndex = 5;
             this->txtPassword->UseSystemPasswordChar = true;
-            this->txtPassword->MaxLength = 256;
-            //
+            // 
             // btnSave
-            //
-            this->btnSave->Text = L"Create account";
+            // 
+            this->btnSave->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(101)), static_cast<System::Int32>(static_cast<System::Byte>(29)),
+                static_cast<System::Int32>(static_cast<System::Byte>(50)));
+            this->btnSave->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnSave->ForeColor = System::Drawing::Color::White;
             this->btnSave->Location = System::Drawing::Point(140, 145);
             this->btnSave->Name = L"btnSave";
             this->btnSave->Size = System::Drawing::Size(135, 32);
             this->btnSave->TabIndex = 6;
-            this->btnSave->BackColor = System::Drawing::Color::FromArgb(101, 29, 50);
-            this->btnSave->ForeColor = System::Drawing::Color::White;
-            this->btnSave->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnSave->Text = L"Create account";
             this->btnSave->UseVisualStyleBackColor = false;
             this->btnSave->Click += gcnew System::EventHandler(this, &frmAccounts::btnSave_Click);
-            //
+            // 
             // btnRefresh
-            //
-            this->btnRefresh->Text = L"Refresh";
+            // 
             this->btnRefresh->Location = System::Drawing::Point(285, 145);
             this->btnRefresh->Name = L"btnRefresh";
             this->btnRefresh->Size = System::Drawing::Size(100, 32);
             this->btnRefresh->TabIndex = 7;
+            this->btnRefresh->Text = L"Refresh";
             this->btnRefresh->Click += gcnew System::EventHandler(this, &frmAccounts::btnRefresh_Click);
-            //
+            // 
             // frmAccounts
-            //
-            this->BackColor = System::Drawing::Color::FromArgb(248, 247, 244);
-            this->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+            // 
+            this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(247)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
             this->ClientSize = System::Drawing::Size(540, 205);
             this->Controls->Add(this->lblPerson);
             this->Controls->Add(this->cmbPerson);
@@ -136,11 +141,14 @@ namespace VSSUARMS {
             this->Controls->Add(this->txtPassword);
             this->Controls->Add(this->btnSave);
             this->Controls->Add(this->btnRefresh);
+            this->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10));
+            this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
             this->Name = L"frmAccounts";
             this->Text = L"Create Account";
             this->Load += gcnew System::EventHandler(this, &frmAccounts::frmAccounts_Load);
             this->ResumeLayout(false);
             this->PerformLayout();
+
         }
 #pragma endregion
 

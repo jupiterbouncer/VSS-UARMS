@@ -1,65 +1,74 @@
 # VSS-UARMS
 
-University Academic Record Management System (UARMS) - CS313 Intermediate Computer Programming final project.
+University Academic Record Management System built as part of our CS313 (Intermediate Computer Programming) final project at Ashesi University.
 
-A Visual C++/CLI Windows Forms application backed by MySQL/MariaDB. It centralises student records, course registration, grades, attendance and academic reports using three role-based portals.
+The application brings student records, course registration, grades and attendance into one system. Each user has access to a different portal based on their role.
 
 ## Features
 
-| Role | Functionality |
-| --- | --- |
-| Admin | University overview, management of academic records and courses, creation of student and faculty login accounts, reporting |
-| Faculty | Assigned courses, student rosters, final grades, attendance and personal profile |
-| Student | Personal academic information, course registration and dropping, grades, attendance and transcript |
+| Admin | Faculty | Student |
+| --- | --- | --- |
+| Manage departments, programmes and courses | View assigned courses and students | View personal and academic information |
+| Manage student and faculty records | Record scores and final grades | Register and drop courses |
+| Create login accounts | Record attendance | View grades, GPA, CGPA and attendance |
+| View transcripts and graduating lists | View personal information | View academic transcript |
 
-## Application structure
+## Implementation
 
-- `VSSUARMS.cpp` — entry point
-- `frmLogin.h` — authentication and role-based navigation
-- `UserSession.h` — authenticated user's identity and role
-- `Classes/` — `Person`, `Student`, `Faculty` and `Admin` classes
-- `DBConnection.h` — shared database connection
-- `frmAdmin.h` — administration dashboard
-- `frmAccounts.h` — creation of login accounts for existing student and faculty records
-- `frmCourses.h` — course records and logical deletion (deactivation)
-- `frmEnrollment.h` — student course registration and dropping
-- `frmFacultyDashboard.h` — faculty portal
-- `frmStudents.h` — student portal
-- `database/` — database schema, sample records and verification queries
+The application was developed using C++/CLI, Windows Forms, Visual Studio and MariaDB with the MySQL Connector/NET.
 
-## Database
+The `Person` class serves as the base class for `Student`, `Faculty` and `Admin`. Each derived class overrides `GetDetails()`. On login, an object of the appropriate class is created and stored in `UserSession` through a `Person^` reference. This is where inheritance, abstraction, encapsulation and polymorphism come together in the application.
 
-The application uses the `uarms` database. For a fresh demonstration database, import `database/schema.sql` followed by `database/seed_data.sql`. The consolidated schema includes Attendance. The older attendance migration can still be retained for existing databases; do not re-import the full schema into an already populated database.
+## Project structure
 
-The database has 17 tables and six views. Academic reports use `vw_transcript`, `vw_semester_gpa`, `vw_student_cgpa`, `vw_graduation_candidates` and `vw_fee_balances`. `vw_passed_courses` supports earned-credit calculations.
+```
+VSS-UARMS/
+├── Classes/
+├── database/
+├── assets/
+├── DBConnection.h
+├── UserSession.h
+├── frmLogin.h
+├── frmAdmin.h
+├── frmAccounts.h
+├── frmCourses.h
+├── frmEnrollment.h
+├── frmFacultyDashboard.h
+├── frmStudents.h
+├── VSSUARMS.cpp
+└── VSS-UARMS.slnx
+```
 
-Courses are deactivated instead of permanently deleted to preserve linked academic records. Student registration is based on the latest offering period and the programme-course mappings. Faculty grade writes use transactions to keep grades and completed enrollment status consistent.
+## Running the application
 
-## Demo accounts
+1. Start the MySQL or MariaDB server.
+2. For a fresh database, import `database/schema.sql`, followed by `database/seed_data.sql`.
+3. Check the connection settings in `DBConnection.h`. The default database is `uarms` on `localhost:3306`. The username and password can also be set using `UARMS_DB_USER` and `UARMS_DB_PASSWORD`.
+4. Open `VSS-UARMS.slnx` in Visual Studio, build and run the application.
+
+Do not reimport the schema into an existing database unless you intend to reset it.
+
+### Demo accounts
 
 | Role | Username |
 | --- | --- |
-| Administrator | `admin.demo` |
+| Admin | `admin.demo` |
 | Faculty | `faculty.demo` |
 | Student | `student.demo` |
-| Inactive account (access should be rejected) | `withdrawn.demo` |
+| Inactive student | `withdrawn.demo` |
 
-The seeded demonstration password is `UarmsDemo!2026`. All demonstration records are fictional. Passwords are stored as salted PBKDF2-SHA256 hashes.
+The password for all seeded demo accounts is `UarmsDemo!2026`. The inactive student account should be denied access.
 
-## Object-oriented design
+## Database
 
-`Student`, `Faculty` and `Admin` inherit from the abstract `Person` class. Their fields are accessed through properties, and each class overrides `GetDetails()`. The login form creates the correct derived object and passes it through `UserSession`, which holds a `Person^` reference. This demonstrates inheritance, encapsulation, abstraction and runtime polymorphism.
+The database consists of 17 tables and six views. The views handle transcript records, semester GPA, CGPA, earned credits, graduation eligibility and fee balances.
 
-## Demonstration
+Grades use the A+ to E grading scale. GPA and CGPA are calculated using course credits and grade points. Courses are deactivated rather than deleted to preserve existing academic records. Passwords are stored as salted PBKDF2-SHA256 hashes.
 
-1. Log in as an administrator and view the overview. Create a login account for an existing person, if needed.
-2. Log in as a student and register or drop an available course.
-3. Log in as faculty and view the assigned class roster. Record attendance and a final grade.
-4. Log in as the student again and verify the recorded academic data. Use the transcript and GPA views to check the results.
-5. Verify role restrictions and logout for all three roles.
+The database contains sample records for demonstration. Programme credit requirements and degree classification thresholds are simplified for the project.
 
-The score-to-letter boundaries, grade points, programme mappings and degree classification thresholds are demonstration rules.
+## Testing
 
-## Project documentation
+The main integration test is to register for a course as a student, record attendance and a final grade as the assigned lecturer, and verify the updated records in both the student and admin portals.
 
-The submission includes the final UML use-case and class diagrams, database ERD, source files, SQL scripts and a brief project report.
+`database/integration_checks.sql` contains queries for checking these records directly in the database.

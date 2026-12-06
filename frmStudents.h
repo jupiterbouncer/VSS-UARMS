@@ -1929,6 +1929,7 @@ private: System::Windows::Forms::Label^ lblTranscriptDisclaimer;
             this->btnViewAttendance->TabIndex = 5;
             this->btnViewAttendance->Text = L"View Attendance";
             this->btnViewAttendance->UseVisualStyleBackColor = false;
+            this->btnViewAttendance->Click += gcnew System::EventHandler(this, &frmStudents::btnViewAttendance_Click);
             // 
             // cmbAttendanceYear
             // 
@@ -3561,8 +3562,7 @@ private: System::Void btnRegistration_Click(System::Object^ sender, System::Even
     if (session == nullptr || session->Role != "Student")
         return;
 
-    frmEnrollment^ frmRegistration =
-        gcnew frmEnrollment(session);
+    frmEnrollment^ frmRegistration = gcnew frmEnrollment(session);
 
     try {
         frmRegistration->ShowDialog(this);
@@ -3570,6 +3570,8 @@ private: System::Void btnRegistration_Click(System::Object^ sender, System::Even
     finally {
         delete frmRegistration;
     }
+
+    btnOverview_Click(sender, e);
 }
 
 

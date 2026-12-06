@@ -181,6 +181,9 @@
     <ClInclude Include="Classes\Admin.h" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmAccounts.resx">
+      <DependentUpon>frmAccounts.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.h</DependentUpon>
       <LogicalName>UARMS.frmAdmin.resources</LogicalName>
@@ -194,6 +197,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmStudents.resx">
       <DependentUpon>frmStudents.h</DependentUpon>
+      <LogicalName>VSSUARMS.frmStudents.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="frmCourses.resx">
       <DependentUpon>frmCourses.h</DependentUpon>
