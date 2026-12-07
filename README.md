@@ -29,6 +29,7 @@ VSS-UARMS/
 ├── database/
 ├── assets/
 ├── diagrams/
+├── report/
 ├── DBConnection.h
 ├── UserSession.h
 ├── frmLogin.h
@@ -46,7 +47,7 @@ VSS-UARMS/
 ## Running the application
 
 1. Start the MySQL or MariaDB server.
-2. For a fresh database, import `database/schema.sql`, followed by `database/seed_data.sql`.
+2. For a fresh database, import `database/uarms.sql`.
 3. Check the connection settings in `DBConnection.h`. The default database is `uarms` on `localhost:3306`. The username and password can also be set using `UARMS_DB_USER` and `UARMS_DB_PASSWORD`.
 4. Open `VSS-UARMS.slnx` in Visual Studio, build and run the application.
 
