@@ -734,7 +734,7 @@ CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY INVOKER VIEW 
 DROP TABLE IF EXISTS `vw_passed_courses`;
 
 DROP VIEW IF EXISTS `vw_passed_courses`;
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY INVOKER VIEW `vw_passed_courses`  AS SELECT `vw_transcript`.`PersonID` AS `PersonID`, `vw_transcript`.`CourseID` AS `CourseID`, max(`vw_transcript`.`Credits`) AS `EarnedCredits` FROM `vw_transcript` WHERE `vw_transcript`.`IsPass` = 1 GROUP BY `vw_transcript`.`PersonID`, `vw_transcript`.`CourseID` ;
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY INVOKER VIEW `vw_passed_courses`  AS SELECT `vw_transcript`.`PersonID` AS `PersonID`, `vw_transcript`.`CourseID` AS `CourseID`, max(`vw_transcript`.`Credits`) AS `EarnedCredits` FROM `vw_transcript` WHERE `vw_transcript`.`IsPass` = 1 AND `vw_transcript`.`GradePoint` >= 1.50  GROUP BY `vw_transcript`.`PersonID`, `vw_transcript`.`CourseID` ;
 
 -- --------------------------------------------------------
 
