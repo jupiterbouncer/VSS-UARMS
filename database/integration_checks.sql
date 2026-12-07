@@ -35,3 +35,16 @@ SELECT StudentID, StudentName, Programme, CGPA, EarnedCredits, GraduatingClass
 FROM vw_graduation_candidates ORDER BY StudentName;
 SELECT StudentID, AcademicYear, Semester, Description, Amount, AmountPaid, Balance, Status
 FROM vw_fee_balances ORDER BY StudentID, AcademicYear, Semester;
+
+-- 6. Grade and enrollment consistency.
+SELECT e.EnrollmentID, e.Status, g.Letter
+FROM Enrollments e
+LEFT JOIN Grades g ON g.EnrollmentID = e.EnrollmentID
+WHERE (e.Status = 'Completed' AND g.EnrollmentID IS NULL)
+   OR (e.Status <> 'Completed' AND g.EnrollmentID IS NOT NULL);
+
+-- 7. Verify database objects.
+SELECT TABLE_TYPE, COUNT(*) AS Total
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'uarms'
+GROUP BY TABLE_TYPE;
