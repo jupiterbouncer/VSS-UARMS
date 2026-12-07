@@ -21,6 +21,23 @@ namespace VSSUARMS {
 		UserSession^ session;
 		int facultyID = 0;
 		bool loading;
+		Panel^ facultyHeader;
+		String^ activePage;
+		Panel^ pnlFacultyOverview;
+		Panel^ pnlScores;
+		Panel^ pnlFacultyAttendance;
+		Panel^ pnlRoster;
+		Panel^ pnlFacultyBio;
+		Panel^ pnlGradeActions;
+		Panel^ pnlAttendanceActions;
+		Panel^ cardOfferings;
+		Panel^ cardStudents;
+		Panel^ cardGrades;
+		Label^ lblOfferingCount;
+		Label^ lblRosterCount;
+		Label^ lblGradeCount;
+		Label^ lblRosterHeading;
+		DataGridView^ gridOverview;
 
 	private: System::Windows::Forms::Label^ lblHeading;
 	private: System::Windows::Forms::Label^ lblWelcome;
@@ -39,6 +56,7 @@ namespace VSSUARMS {
 	private: System::Windows::Forms::Label^ lblGrade;
 	private: System::Windows::Forms::ComboBox^ cmbGrade;
 	private: System::Windows::Forms::Button^ btnSaveGrade;
+	private: System::Windows::Forms::Button^ btnDeleteGrade;
 	private: System::Windows::Forms::Label^ lblDate;
 	private: System::Windows::Forms::DateTimePicker^ dtAttendance;
 	private: System::Windows::Forms::DataGridView^ gridAttendance;
@@ -52,6 +70,7 @@ namespace VSSUARMS {
 		frmFacultyDashboard(void)
 		{
 			InitializeComponent();
+			StyleFacultyDashboard();
 			//
 			//TODO: Add the constructor code here
 			//
@@ -61,6 +80,16 @@ namespace VSSUARMS {
 		{
 			this->session = session;
 			InitializeComponent();
+			StyleFacultyDashboard();
+		}
+
+		void Navigate(String^ page)
+		{
+			if (session == nullptr || session->Role != "Faculty")
+				return;
+			if (page == "Refresh") LoadData();
+			else if (page == "Overview" || page == "Scores" || page == "Attendance" ||
+				page == "Students" || page == "Profile") ShowFacultyPage(page);
 		}
 
 	protected:
@@ -103,6 +132,7 @@ namespace VSSUARMS {
 			this->lblGrade = (gcnew System::Windows::Forms::Label());
 			this->cmbGrade = (gcnew System::Windows::Forms::ComboBox());
 			this->btnSaveGrade = (gcnew System::Windows::Forms::Button());
+			this->btnDeleteGrade = (gcnew System::Windows::Forms::Button());
 			this->tabAttendance = (gcnew System::Windows::Forms::TabPage());
 			this->lblDate = (gcnew System::Windows::Forms::Label());
 			this->dtAttendance = (gcnew System::Windows::Forms::DateTimePicker());
@@ -206,6 +236,7 @@ namespace VSSUARMS {
 			this->tabScores->Controls->Add(this->lblGrade);
 			this->tabScores->Controls->Add(this->cmbGrade);
 			this->tabScores->Controls->Add(this->btnSaveGrade);
+			this->tabScores->Controls->Add(this->btnDeleteGrade);
 			this->tabScores->Location = System::Drawing::Point(4, 22);
 			this->tabScores->Name = L"tabScores";
 			this->tabScores->Padding = System::Windows::Forms::Padding(3);
@@ -276,6 +307,18 @@ namespace VSSUARMS {
 			this->btnSaveGrade->Text = L"Save grade";
 			this->btnSaveGrade->UseVisualStyleBackColor = false;
 			this->btnSaveGrade->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnSaveGrade_Click);
+			//
+			// btnDeleteGrade
+			//
+			this->btnDeleteGrade->BackColor = System::Drawing::Color::FromArgb(101, 29, 50);
+			this->btnDeleteGrade->ForeColor = System::Drawing::Color::White;
+			this->btnDeleteGrade->Location = System::Drawing::Point(536, 336);
+			this->btnDeleteGrade->Name = L"btnDeleteGrade";
+			this->btnDeleteGrade->Size = System::Drawing::Size(124, 32);
+			this->btnDeleteGrade->TabIndex = 17;
+			this->btnDeleteGrade->Text = L"Delete grade";
+			this->btnDeleteGrade->UseVisualStyleBackColor = false;
+			this->btnDeleteGrade->Click += gcnew System::EventHandler(this, &frmFacultyDashboard::btnDeleteGrade_Click);
 			// 
 			// tabAttendance
 			// 
@@ -447,6 +490,266 @@ namespace VSSUARMS {
 #pragma endregion
 
 	private:
+		void StyleFacultyButton(Button^ button)
+		{
+			button->FlatStyle = FlatStyle::Flat;
+			button->FlatAppearance->BorderSize = 0;
+			button->BackColor = Color::FromArgb(101, 29, 50);
+			button->ForeColor = Color::White;
+			button->Font = gcnew Drawing::Font("Segoe UI", 10);
+			button->UseVisualStyleBackColor = false;
+			button->Cursor = Cursors::Hand;
+		}
+
+		void StyleFacultyGrid(DataGridView^ grid)
+		{
+			grid->BackgroundColor = Color::White;
+			grid->BorderStyle = BorderStyle::None;
+			grid->RowHeadersVisible = false;
+			grid->EnableHeadersVisualStyles = false;
+			grid->ColumnHeadersDefaultCellStyle->BackColor = Color::FromArgb(101, 29, 50);
+			grid->ColumnHeadersDefaultCellStyle->ForeColor = Color::White;
+			grid->ColumnHeadersDefaultCellStyle->Font = gcnew Drawing::Font("Segoe UI", 10, FontStyle::Bold);
+			grid->ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode::DisableResizing;
+			grid->ColumnHeadersHeight = 38;
+			grid->ColumnHeadersDefaultCellStyle->WrapMode = DataGridViewTriState::True;
+			grid->DefaultCellStyle->Font = gcnew Drawing::Font("Segoe UI", 10);
+			grid->DefaultCellStyle->SelectionBackColor = Color::FromArgb(232, 213, 220);
+			grid->DefaultCellStyle->SelectionForeColor = Color::FromArgb(37, 40, 50);
+			grid->AlternatingRowsDefaultCellStyle->BackColor = Color::FromArgb(248, 247, 244);
+			grid->RowTemplate->Height = 32;
+			grid->GridColor = Color::FromArgb(229, 226, 223);
+		}
+
+		Panel^ MakePage(TabPage^ tab)
+		{
+			Panel^ page = gcnew Panel();
+			page->BackColor = this->BackColor;
+			while (tab->Controls->Count > 0)
+				page->Controls->Add(tab->Controls[0]);
+			this->Controls->Add(page);
+			page->Hide();
+			return page;
+		}
+
+		Label^ MakeLabel(String^ text, float size, bool bold)
+		{
+			Label^ label = gcnew Label();
+			label->Text = text;
+			label->AutoSize = true;
+			label->Font = gcnew Drawing::Font("Segoe UI", size, bold ? FontStyle::Bold : FontStyle::Regular);
+			label->ForeColor = Color::FromArgb(37, 40, 50);
+			return label;
+		}
+
+		Panel^ MakeCard(String^ text, Label^% value)
+		{
+			Panel^ card = gcnew Panel();
+			card->BackColor = Color::White;
+			Panel^ accent = gcnew Panel();
+			accent->Dock = DockStyle::Left;
+			accent->Width = 4;
+			accent->BackColor = Color::FromArgb(101, 29, 50);
+			Label^ label = MakeLabel(text, 10, false);
+			label->Location = Point(18, 12);
+			value = MakeLabel("0", 25, true);
+			value->ForeColor = accent->BackColor;
+			value->Location = Point(16, 36);
+			card->Controls->Add(label);
+			card->Controls->Add(value);
+			card->Controls->Add(accent);
+			pnlFacultyOverview->Controls->Add(card);
+			return card;
+		}
+
+		void StyleFacultyDashboard()
+		{
+			this->SuspendLayout();
+			this->BackgroundImage = nullptr;
+			this->BackColor = Color::FromArgb(248, 247, 244);
+			facultyHeader = gcnew Panel();
+			facultyHeader->BackColor = Color::White;
+			facultyHeader->Controls->Add(lblHeading);
+			facultyHeader->Controls->Add(lblWelcome);
+			facultyHeader->Controls->Add(btnLogout);
+			this->Controls->Add(facultyHeader);
+			lblHeading->Font = gcnew Drawing::Font("Segoe UI", 20, FontStyle::Bold);
+			lblHeading->ForeColor = Color::FromArgb(101, 29, 50);
+			lblWelcome->Font = gcnew Drawing::Font("Segoe UI", 10);
+			lblWelcome->ForeColor = Color::FromArgb(37, 40, 50);
+
+			array<Control^>^ inputs = gcnew array<Control^>{lblOffering, cmbOffering, lblScore,
+				numScore, lblGrade, cmbGrade, lblDate, dtAttendance, lblAttendanceStatus, cmbAttendance};
+			for each (Control^ control in inputs)
+				control->Font = gcnew Drawing::Font("Segoe UI", 10);
+			StyleFacultyButton(btnLogout);
+			StyleFacultyButton(btnRefresh);
+			StyleFacultyButton(btnSaveGrade);
+			StyleFacultyButton(btnDeleteGrade);
+			btnDeleteGrade->BackColor = Color::FromArgb(133, 57, 78);
+			StyleFacultyButton(btnSaveAttendance);
+			StyleFacultyGrid(gridScores);
+			StyleFacultyGrid(gridAttendance);
+			StyleFacultyGrid(gridStudents);
+			txtBio->Font = gcnew Drawing::Font("Segoe UI", 12);
+			txtBio->BorderStyle = BorderStyle::None;
+
+			pnlScores = MakePage(tabScores);
+			pnlFacultyAttendance = MakePage(tabAttendance);
+			pnlRoster = MakePage(tabStudents);
+			pnlFacultyBio = MakePage(tabBio);
+			tabs->Hide();
+
+			pnlGradeActions = gcnew Panel();
+			pnlGradeActions->BackColor = Color::White;
+			pnlScores->Controls->Add(pnlGradeActions);
+			array<Control^>^ gradeControls = gcnew array<Control^>{lblScore, numScore, lblGrade,
+				cmbGrade, btnSaveGrade, btnDeleteGrade};
+			for each (Control^ control in gradeControls)
+				pnlGradeActions->Controls->Add(control);
+			pnlAttendanceActions = gcnew Panel();
+			pnlAttendanceActions->BackColor = Color::White;
+			pnlFacultyAttendance->Controls->Add(pnlAttendanceActions);
+			pnlAttendanceActions->Controls->Add(lblAttendanceStatus);
+			pnlAttendanceActions->Controls->Add(cmbAttendance);
+			pnlAttendanceActions->Controls->Add(btnSaveAttendance);
+
+			pnlFacultyOverview = gcnew Panel();
+			pnlFacultyOverview->BackColor = this->BackColor;
+			this->Controls->Add(pnlFacultyOverview);
+			cardOfferings = MakeCard("Assigned offerings", lblOfferingCount);
+			cardStudents = MakeCard("Students in offering", lblRosterCount);
+			cardGrades = MakeCard("Grades in offering", lblGradeCount);
+			lblRosterHeading = MakeLabel("Selected course roster", 14, true);
+			pnlFacultyOverview->Controls->Add(lblRosterHeading);
+			gridOverview = gcnew DataGridView();
+			gridOverview->ReadOnly = true;
+			gridOverview->AllowUserToAddRows = false;
+			gridOverview->AllowUserToDeleteRows = false;
+			gridOverview->MultiSelect = false;
+			gridOverview->SelectionMode = DataGridViewSelectionMode::FullRowSelect;
+			gridOverview->AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode::Fill;
+			StyleFacultyGrid(gridOverview);
+			pnlFacultyOverview->Controls->Add(gridOverview);
+
+			this->Resize += gcnew EventHandler(this, &frmFacultyDashboard::FacultyLayoutChanged);
+			ShowFacultyPage("Overview");
+			this->ResumeLayout(true);
+		}
+
+		void ShowFacultyPage(String^ page)
+		{
+			activePage = page;
+			pnlFacultyOverview->Hide();
+			pnlScores->Hide();
+			pnlFacultyAttendance->Hide();
+			pnlRoster->Hide();
+			pnlFacultyBio->Hide();
+			Panel^ selected = pnlFacultyOverview;
+			lblHeading->Text = "Faculty overview";
+			if (page == "Scores") {
+				selected = pnlScores;
+				lblHeading->Text = "Grades";
+			}
+			else if (page == "Attendance") {
+				selected = pnlFacultyAttendance;
+				lblHeading->Text = "Attendance";
+			}
+			else if (page == "Students") {
+				selected = pnlRoster;
+				lblHeading->Text = "Enrolled students";
+			}
+			else if (page == "Profile") {
+				selected = pnlFacultyBio;
+				lblHeading->Text = "My profile";
+			}
+			lblOffering->Visible = page != "Profile";
+			cmbOffering->Visible = page != "Profile";
+			btnRefresh->Visible = page != "Profile";
+			selected->Show();
+			selected->BringToFront();
+			LayoutFacultyDashboard();
+			LoadData();
+		}
+
+		void LoadFacultyOverview(int offeringID)
+		{
+			lblOfferingCount->Text = cmbOffering->Items->Count.ToString();
+			lblRosterCount->Text = "0";
+			lblGradeCount->Text = "0";
+			gridOverview->DataSource = nullptr;
+			if (offeringID == 0)
+				return;
+			DataTable^ records = Scores(offeringID);
+			int graded = 0;
+			for each (DataRow^ row in records->Rows)
+				if (!Convert::IsDBNull(row["Letter"])) graded++;
+			lblRosterCount->Text = records->Rows->Count.ToString();
+			lblGradeCount->Text = graded.ToString();
+			gridOverview->DataSource = records;
+			gridOverview->Columns["EnrollmentID"]->Visible = false;
+			gridOverview->ClearSelection();
+		}
+
+		void LayoutFacultyDashboard()
+		{
+			if (pnlFacultyOverview == nullptr)
+				return;
+			int width = this->ClientSize.Width;
+			int height = this->ClientSize.Height;
+			if (width < 700 || height < 350)
+				return;
+			facultyHeader->Bounds = Rectangle(0, 0, width, 78);
+			lblHeading->Location = Point(24, 8);
+			lblWelcome->Location = Point(27, 46);
+			btnLogout->Bounds = Rectangle(width - 134, 21, 110, 36);
+			lblOffering->Location = Point(24, 99);
+			cmbOffering->Location = Point(100, 95);
+			cmbOffering->Width = Math::Max(180, width - 254);
+			btnRefresh->Bounds = Rectangle(width - 134, 90, 110, 36);
+
+			int pageWidth = width - 48;
+			int pageHeight = height - 158;
+			Rectangle pageBounds = Rectangle(24, 138, pageWidth, pageHeight);
+			pnlFacultyOverview->Bounds = pageBounds;
+			pnlScores->Bounds = pageBounds;
+			pnlFacultyAttendance->Bounds = pageBounds;
+			pnlRoster->Bounds = pageBounds;
+			pnlFacultyBio->Bounds = Rectangle(24, 98, pageWidth, height - 118);
+			int cardWidth = (pageWidth - 24) / 3;
+			cardOfferings->Bounds = Rectangle(0, 0, cardWidth, 98);
+			cardStudents->Bounds = Rectangle(cardWidth + 12, 0, cardWidth, 98);
+			cardGrades->Bounds = Rectangle(2 * (cardWidth + 12), 0, cardWidth, 98);
+			lblRosterHeading->Location = Point(0, 114);
+			gridOverview->Bounds = Rectangle(0, 146, pageWidth, Math::Max(40, pageHeight - 146));
+
+			int actionY = Math::Max(70, pageHeight - 64);
+			gridScores->Bounds = Rectangle(0, 0, pageWidth, Math::Max(50, actionY - 12));
+			pnlGradeActions->Bounds = Rectangle(0, actionY, pageWidth, 64);
+			lblScore->Location = Point(16, 22);
+			numScore->Location = Point(115, 19);
+			lblGrade->Location = Point(231, 22);
+			cmbGrade->Location = Point(288, 19);
+			btnSaveGrade->Bounds = Rectangle(400, 14, 124, 36);
+			btnDeleteGrade->Bounds = Rectangle(536, 14, 124, 36);
+
+			lblDate->Location = Point(0, 8);
+			dtAttendance->Location = Point(56, 4);
+			gridAttendance->Bounds = Rectangle(0, 44, pageWidth, Math::Max(35, actionY - 56));
+			pnlAttendanceActions->Bounds = Rectangle(0, actionY, pageWidth, 64);
+			lblAttendanceStatus->Location = Point(16, 22);
+			cmbAttendance->Location = Point(126, 19);
+			btnSaveAttendance->Bounds = Rectangle(296, 14, 160, 36);
+			gridStudents->Bounds = Rectangle(0, 0, pageWidth, pageHeight);
+			txtBio->Bounds = Rectangle(16, 16, Math::Min(760, pageWidth - 32), Math::Min(300, pnlFacultyBio->Height - 32));
+			pnlFacultyBio->BackColor = Color::White;
+		}
+
+		System::Void FacultyLayoutChanged(Object^ sender, EventArgs^ e)
+		{
+			LayoutFacultyDashboard();
+		}
+
 		DataTable^ GetData(String^ query, int offeringID, bool useDate, DateTime date, bool useFaculty)
 		{
 			MySqlConnection^ sqlConn = DBConnection::GetConnection();
@@ -609,6 +912,41 @@ namespace VSSUARMS {
 			}
 		}
 
+		void DeleteGrade(int offeringID, int enrollmentID)
+		{
+			MySqlConnection^ sqlConn = DBConnection::GetConnection();
+			MySqlCommand^ sqlCmd = gcnew MySqlCommand();
+			MySqlTransaction^ sqlTrans = nullptr;
+
+			try {
+				sqlConn->Open();
+				sqlTrans = sqlConn->BeginTransaction();
+				sqlCmd->Connection = sqlConn;
+				sqlCmd->Transaction = sqlTrans;
+				CheckEnrollment(sqlCmd, offeringID, enrollmentID);
+
+				sqlCmd->CommandText = "DELETE FROM Grades WHERE EnrollmentID = @id AND FacultyID = @faculty";
+				sqlCmd->Parameters->Clear();
+				sqlCmd->Parameters->AddWithValue("@id", enrollmentID);
+				sqlCmd->Parameters->AddWithValue("@faculty", facultyID);
+				if (sqlCmd->ExecuteNonQuery() == 0)
+					throw gcnew InvalidOperationException("No grade to delete for this enrollment.");
+
+				sqlCmd->CommandText = "UPDATE Enrollments SET Status = 'Enrolled' WHERE EnrollmentID = @id";
+				sqlCmd->Parameters->Clear();
+				sqlCmd->Parameters->AddWithValue("@id", enrollmentID);
+				sqlCmd->ExecuteNonQuery();
+				sqlTrans->Commit();
+			}
+			finally {
+				if (sqlTrans != nullptr)
+					delete sqlTrans;
+				sqlConn->Close();
+				delete sqlCmd;
+				delete sqlConn;
+			}
+		}
+
 		void SaveAttendance(int offeringID, int enrollmentID, DateTime date, String^ status)
 		{
 			if (date.Date > DateTime::Today || (status != "Present" && status != "Absent" && status != "Late" && status != "Excused"))
@@ -672,7 +1010,10 @@ namespace VSSUARMS {
 				cmbGrade->SelectedIndex = -1;
 				cmbAttendance->SelectedIndex = -1;
 
-				if (tabs->SelectedTab == tabBio) {
+				if (activePage == "Overview") {
+					LoadFacultyOverview(offeringID);
+				}
+				else if (activePage == "Profile") {
 					DataTable^ sqlDT = Bio();
 					txtBio->Clear();
 
@@ -690,17 +1031,17 @@ namespace VSSUARMS {
 					}
 				}
 				else if (offeringID != 0) {
-					if (tabs->SelectedTab == tabScores) {
+					if (activePage == "Scores") {
 						gridScores->DataSource = Scores(offeringID);
 						gridScores->Columns["EnrollmentID"]->Visible = false;
 						gridScores->ClearSelection();
 					}
-					else if (tabs->SelectedTab == tabAttendance) {
+					else if (activePage == "Attendance") {
 						gridAttendance->DataSource = Attendance(offeringID, dtAttendance->Value.Date);
 						gridAttendance->Columns["EnrollmentID"]->Visible = false;
 						gridAttendance->ClearSelection();
 					}
-					else if (tabs->SelectedTab == tabStudents) {
+					else if (activePage == "Students") {
 						gridStudents->DataSource = Students(offeringID);
 					}
 				}
@@ -756,7 +1097,7 @@ namespace VSSUARMS {
 	}
 
 	private: System::Void dtAttendance_ValueChanged(System::Object^ sender, System::EventArgs^ e) {
-		if (tabs->SelectedTab == tabAttendance)
+		if (activePage == "Attendance")
 			LoadData();
 	}
 
@@ -799,6 +1140,26 @@ namespace VSSUARMS {
 			int enrollmentID = Convert::ToInt32(gridScores->SelectedRows[0]->Cells["EnrollmentID"]->Value);
 			SaveGrade(GetOfferingID(), enrollmentID, numScore->Value, cmbGrade->Text);
 			MessageBox::Show("Grade saved successfully.");
+			LoadData();
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show(ex->Message, "Database Error");
+		}
+	}
+
+	private: System::Void btnDeleteGrade_Click(System::Object^ sender, System::EventArgs^ e) {
+		if (session == nullptr || session->Role != "Faculty" || facultyID == 0 ||
+			GetOfferingID() == 0 || gridScores->SelectedRows->Count == 0) {
+			MessageBox::Show("Select a course and student.");
+			return;
+		}
+		if (MessageBox::Show("Delete this grade and reopen the enrollment?", "Confirm", MessageBoxButtons::YesNo) != System::Windows::Forms::DialogResult::Yes)
+			return;
+
+		try {
+			int enrollmentID = Convert::ToInt32(gridScores->SelectedRows[0]->Cells["EnrollmentID"]->Value);
+			DeleteGrade(GetOfferingID(), enrollmentID);
+			MessageBox::Show("Grade deleted successfully.");
 			LoadData();
 		}
 		catch (Exception^ ex) {

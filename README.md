@@ -9,8 +9,8 @@ The application brings student records, course registration, grades and attendan
 | Admin | Faculty | Student |
 | --- | --- | --- |
 | Manage departments, programmes and courses | View assigned courses and students | View personal and academic information |
-| Manage student and faculty records | Record scores and final grades | Register and drop courses |
-| Create login accounts | Record attendance | View grades, GPA, CGPA and attendance |
+| Manage student, faculty and admin staff records | Record, update and delete final grades | Register and drop courses |
+| Manage fees and create student/faculty login accounts | Record attendance | View grades, GPA, CGPA and attendance |
 | View transcripts and graduating lists | View personal information | View academic transcript |
 
 ## Implementation
@@ -19,18 +19,20 @@ The application was developed using C++/CLI, Windows Forms, Visual Studio and Ma
 
 The `Person` class serves as the base class for `Student`, `Faculty` and `Admin`. Each derived class overrides `GetDetails()`. On login, an object of the appropriate class is created and stored in `UserSession` through a `Person^` reference. This is where inheritance, abstraction, encapsulation and polymorphism come together in the application.
 
+After login, the main MDI form opens the appropriate dashboard. Its menus and toolbar are restricted to the authenticated role.
+
 ## Project structure
 
 ```
 VSS-UARMS/
-├── classes/
+├── Classes/
 ├── database/
 ├── assets/
-├── report/
 ├── diagrams/
 ├── DBConnection.h
 ├── UserSession.h
 ├── frmLogin.h
+├── frmMain.h
 ├── frmAdmin.h
 ├── frmAccounts.h
 ├── frmCourses.h

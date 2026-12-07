@@ -1,9 +1,7 @@
 ﻿#pragma once
 #include "DBConnection.h"
 #include "UserSession.h"
-#include "frmFacultyDashboard.h"
-#include "frmStudents.h"
-#include "frmAdmin.h"
+#include "frmMain.h"
 #include "Classes/Student.h"
 #include "Classes/Faculty.h"
 #include "Classes/Admin.h"
@@ -329,41 +327,21 @@ namespace VSSUARMS {
 			return;
 		}
 
-		if (session->Role == "Faculty") {
-			frmFacultyDashboard^ frmFaculty = gcnew frmFacultyDashboard(session);
-			this->Hide();
-			try {
-				frmFaculty->ShowDialog();
-			}
-			finally {
-				delete frmFaculty;
-				this->Show();
-			}
+		frmMain^ mainForm = gcnew frmMain(session);
+		mainForm->FormClosed += gcnew FormClosedEventHandler(this, &frmLogIn::MainFormClosed);
+		this->Hide();
+		try {
+			mainForm->Show();
 		}
-		else if (session->Role == "Admin") {
-			UARMS::frmAdmin^ adminForm = gcnew UARMS::frmAdmin(session);
-			this->Hide();
+		catch (Exception^ ex) {
+			delete mainForm;
+			this->Show();
+			MessageBox::Show(ex->Message);
+		}
+	}
 
-			try {
-				adminForm->ShowDialog();
-			}
-			finally {
-				delete adminForm;
-				this->Show();
-			}
-		}
-		else if (session->Role == "Student") {
-			frmStudents^ frmStudent = gcnew frmStudents(session);
-			this->Hide();
-
-			try {
-				frmStudent->ShowDialog();
-			}
-			finally {
-				delete frmStudent;
-				this->Show();
-			}
-		}
+	private: System::Void MainFormClosed(Object^ sender, FormClosedEventArgs^ e) {
+		this->Show();
 	}
 
 	};

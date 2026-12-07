@@ -53,6 +53,17 @@ namespace VSSUARMS {
             LoadOverviewAttendance();
         }
 
+        void Navigate(String^ page) {
+            if (session == nullptr || session->Role != "Student")
+                return;
+            if (page == "Overview") btnOverview_Click(nullptr, EventArgs::Empty);
+            else if (page == "Profile") btnBio_Click(nullptr, EventArgs::Empty);
+            else if (page == "Grades") btnGrades_Click(nullptr, EventArgs::Empty);
+            else if (page == "Attendance") btnAttendance_Click(nullptr, EventArgs::Empty);
+            else if (page == "Transcript") btnTranscript_Click(nullptr, EventArgs::Empty);
+            else if (page == "Registration") btnRegistration_Click(nullptr, EventArgs::Empty);
+        }
+
     protected:
         ~frmStudents() {
             if (components) {

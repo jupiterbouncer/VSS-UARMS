@@ -22,11 +22,30 @@ namespace UARMS {
 	{
 	private:
 		UserSession^ session;
+		Button^ btnAdminStaff;
+		Button^ btnFees;
 
 	public:
 		frmAdmin(void)
 		{
 			InitializeComponent();
+			btnAdminStaff = AddButton(pnlSidebar, "Admin staff", 12, 499,
+				gcnew EventHandler(this, &frmAdmin::btnAdminStaff_Click));
+			btnFees = AddButton(pnlSidebar, "Fees", 12, 547,
+				gcnew EventHandler(this, &frmAdmin::btnFees_Click));
+			array<Button^>^ newButtons = gcnew array<Button^>{btnAdminStaff, btnFees};
+			for each (Button^ button in newButtons)
+			{
+				button->Size = Drawing::Size(196, 42);
+				button->Font = btnCourses->Font;
+				button->Padding = btnCourses->Padding;
+				button->TextAlign = btnCourses->TextAlign;
+			}
+			btnAdminStaff->Name = "btnAdminStaff";
+			btnFees->Name = "btnFees";
+			btnLogout->Anchor = AnchorStyles::Top | AnchorStyles::Left;
+			btnLogout->Location = Point(12, 595);
+			pnlSidebar->AutoScroll = true;
 			//
 			//TODO: Add the constructor code here
 			//
@@ -89,6 +108,22 @@ namespace UARMS {
 		{
 			this->session = session;
 			lblUserName->Text = session->FullName;
+		}
+
+		void Navigate(String^ page)
+		{
+			if (session == nullptr || session->Role != "Admin")
+				return;
+			if (page == "Overview") btnOverview_Click(nullptr, EventArgs::Empty);
+			else if (page == "Departments") btnDepartments_Click(nullptr, EventArgs::Empty);
+			else if (page == "Programmes") btnProgrammes_Click(nullptr, EventArgs::Empty);
+			else if (page == "Students") btnStudents_Click(nullptr, EventArgs::Empty);
+			else if (page == "Faculty") btnFaculty_Click(nullptr, EventArgs::Empty);
+			else if (page == "Admin staff") btnAdminStaff_Click(nullptr, EventArgs::Empty);
+			else if (page == "Courses") btnCourses_Click(nullptr, EventArgs::Empty);
+			else if (page == "Fees") btnFees_Click(nullptr, EventArgs::Empty);
+			else if (page == "Accounts") btnAccounts_Click(nullptr, EventArgs::Empty);
+			else if (page == "Reports") btnReports_Click(nullptr, EventArgs::Empty);
 		}
 
 	protected:
@@ -1092,6 +1127,8 @@ private: System::Windows::Forms::Button^ btnReports;
 				btnStudents->BackColor = Color::FromArgb(101, 29, 50);
 				btnFaculty->BackColor = Color::FromArgb(101, 29, 50);
 				btnCourses->BackColor = Color::FromArgb(101, 29, 50);
+				btnAdminStaff->BackColor = Color::FromArgb(101, 29, 50);
+				btnFees->BackColor = Color::FromArgb(101, 29, 50);
 
 				selected->BackColor = Color::FromArgb(133, 57, 78);
 			}
@@ -1601,6 +1638,7 @@ private: System::Windows::Forms::Button^ btnReports;
 				panel->AutoScroll = true;
 
 				cmbStudentStatus = nullptr;
+				cmbManagementGroup = nullptr;
 
 				if (mode == 0)
 				{
@@ -1617,6 +1655,20 @@ private: System::Windows::Forms::Button^ btnReports;
 					cmbManagementGroup->Location = Point(230, 122);
 					cmbManagementGroup->Size = Drawing::Size(400, 30);
 				}
+				else if (mode == 4)
+				{
+					AddLabel(panel, "Student", 24, 15);
+					cmbManagementGroup = gcnew ComboBox();
+					cmbManagementGroup->Location = Point(24, 42);
+					cmbManagementGroup->Size = Drawing::Size(420, 30);
+					AddField(panel, "AcademicYear", "Academic year (YYYY/YYYY)", 470, 15, 200);
+					AddField(panel, "Semester", "Semester", 696, 15, 160);
+					AddField(panel, "Description", "Description", 24, 85, 420);
+					AddField(panel, "Amount", "Amount", 470, 85, 180);
+					AddField(panel, "AmountPaid", "Amount paid", 676, 85, 180);
+					AddField(panel, "Currency", "Currency", 24, 155, 160);
+					AddField(panel, "DueDate", "Due date (YYYY-MM-DD)", 210, 155, 234);
+				}
 				else
 				{
 					AddField(panel, "FirstName", "First name", 24, 15, 260);
@@ -1631,14 +1683,18 @@ private: System::Windows::Forms::Button^ btnReports;
 
 					AddField(panel, "DOB", "DOB (YYYY-MM-DD)", 596, 85, 260);
 
-					AddLabel(panel,
-						mode == 1 ? "Programme" : "Department",
-						24, 155);
+					if (mode != 3)
+					{
+						AddLabel(panel,
+							mode == 1 ? "Programme" : "Department",
+							24, 155);
 
-					cmbManagementGroup = gcnew ComboBox();
+						cmbManagementGroup = gcnew ComboBox();
 
-					cmbManagementGroup->Location = Point(24, 182);
-					cmbManagementGroup->Size = Drawing::Size(260, 30);
+						cmbManagementGroup->Location = Point(24, 182);
+						cmbManagementGroup->Size = Drawing::Size(260, 30);
+
+					}
 
 					if (mode == 1)
 					{
@@ -1671,18 +1727,23 @@ private: System::Windows::Forms::Button^ btnReports;
 
 						panel->Controls->Add(cmbStudentStatus);
 					}
+					else if (mode == 3)
+					{
+						AddField(panel, "AdminRole", "Administrative role", 24, 155, 420);
+					}
 					else
 					{
 						AddField(panel, "Rank", "Rank", 310, 155, 260);
 					}
 				}
 
-				cmbManagementGroup->DropDownStyle =
-					ComboBoxStyle::DropDownList;
+				if (cmbManagementGroup != nullptr)
+				{
+					cmbManagementGroup->DropDownStyle = ComboBoxStyle::DropDownList;
+					panel->Controls->Add(cmbManagementGroup);
+				}
 
-				panel->Controls->Add(cmbManagementGroup);
-
-				int buttonY = mode == 0 ? 190 : 305;
+				int buttonY = mode == 0 ? 190 : (mode == 1 ? 305 : 235);
 
 				AddButton(panel, "Save", 24, buttonY,
 					gcnew EventHandler(this, &frmAdmin::ManagementSave));
@@ -1713,9 +1774,15 @@ private: System::Windows::Forms::Button^ btnReports;
 			}
 			void LoadManagementGroups()
 			{
+				if (managementMode == 3)
+					return;
+
 				String^ query;
 
-				if (managementMode == 1)
+				if (managementMode == 4)
+					query = "SELECT s.ID AS GroupID, CONCAT(s.StudentID, ' - ', p.FirstName, ' ', p.LastName) AS Name "
+						"FROM Students s JOIN Persons p ON s.ID = p.ID ORDER BY p.LastName, p.FirstName";
+				else if (managementMode == 1)
 					query = "SELECT ProgrammeID AS GroupID, Name FROM Programmes";
 				else
 					query = "SELECT DepartmentID AS GroupID, Name FROM Departments";
@@ -1758,6 +1825,26 @@ private: System::Windows::Forms::Button^ btnReports;
 						"WHERE p.FirstName LIKE @search "
 						"OR p.LastName LIKE @search OR s.StudentID LIKE @search";
 				}
+				else if (managementMode == 3)
+				{
+					query =
+						"SELECT p.ID, a.StaffID AS Number, p.FirstName, p.LastName, p.Email, p.Contact, "
+						"DATE_FORMAT(p.DOB, '%Y-%m-%d') AS DOB, a.Role AS AdminRole "
+						"FROM Persons p JOIN Admins a ON p.ID = a.ID "
+						"WHERE p.FirstName LIKE @search OR p.LastName LIKE @search OR a.StaffID LIKE @search";
+				}
+				else if (managementMode == 4)
+				{
+					query =
+						"SELECT f.FeeID AS ID, f.StudentID AS GroupID, s.StudentID, "
+						"CONCAT(p.FirstName, ' ', p.LastName) AS StudentName, "
+						"f.AcademicYear, f.Semester, f.Description, f.Amount, f.AmountPaid, f.Currency, "
+						"DATE_FORMAT(f.DueDate, '%Y-%m-%d') AS DueDate, f.Balance, f.Status "
+						"FROM vw_fee_balances f JOIN Students s ON f.StudentID = s.ID "
+						"JOIN Persons p ON p.ID = s.ID "
+						"WHERE s.StudentID LIKE @search OR p.FirstName LIKE @search "
+						"OR p.LastName LIKE @search OR f.Description LIKE @search";
+				}
 				else
 				{
 					query =
@@ -1782,7 +1869,8 @@ private: System::Windows::Forms::Button^ btnReports;
 				dgvManagement->DataSource = ReadRecords(cmd);
 
 				dgvManagement->Columns["ID"]->Visible = false;
-				dgvManagement->Columns["GroupID"]->Visible = false;
+				if (dgvManagement->Columns->Contains("GroupID"))
+					dgvManagement->Columns["GroupID"]->Visible = false;
 
 				dgvManagement->ClearSelection();
 			}
@@ -1793,7 +1881,8 @@ private: System::Windows::Forms::Button^ btnReports;
 				for each (TextBox ^ box in fields->Values)
 					box->Clear();
 
-				cmbManagementGroup->SelectedIndex = -1;
+				if (cmbManagementGroup != nullptr)
+					cmbManagementGroup->SelectedIndex = -1;
 
 				if (managementMode == 1)
 				{
@@ -1801,6 +1890,12 @@ private: System::Windows::Forms::Button^ btnReports;
 
 					fields["EnrollmentDate"]->Text =
 						DateTime::Today.ToString("yyyy-MM-dd");
+				}
+
+				if (managementMode == 4)
+				{
+					fields["AmountPaid"]->Text = "0";
+					fields["Currency"]->Text = "GHS";
 				}
 
 				dgvManagement->ClearSelection();
@@ -1823,8 +1918,8 @@ private: System::Windows::Forms::Button^ btnReports;
 						Convert::ToString(row->Cells[key]->Value);
 				}
 
-				cmbManagementGroup->SelectedValue =
-					row->Cells["GroupID"]->Value;
+				if (cmbManagementGroup != nullptr)
+					cmbManagementGroup->SelectedValue = row->Cells["GroupID"]->Value;
 
 				if (managementMode == 1)
 				{
@@ -1966,9 +2061,13 @@ private: System::Windows::Forms::Button^ btnReports;
 						throw gcnew Exception("Enter a valid enrollment date.");
 					}
 				}
-				else if (FieldValue("Rank") == "")
+				else if (managementMode == 2 && FieldValue("Rank") == "")
 				{
 					throw gcnew Exception("Enter faculty rank.");
+				}
+				else if (managementMode == 3 && FieldValue("AdminRole") == "")
+				{
+					throw gcnew Exception("Enter administrative role.");
 				}
 
 				MySqlConnection^ conn = DBConnection::GetConnection();
@@ -2016,7 +2115,7 @@ private: System::Windows::Forms::Button^ btnReports;
 					cmd->Parameters->AddWithValue("@dob", dobValue);
 
 					cmd->Parameters->AddWithValue(
-						"@role", managementMode == 1 ? "Student" : "Faculty");
+						"@role", managementMode == 1 ? "Student" : (managementMode == 2 ? "Faculty" : "Admin"));
 
 					if (updating)
 						cmd->Parameters->AddWithValue("@id", selectedRecordID);
@@ -2047,6 +2146,12 @@ private: System::Windows::Forms::Button^ btnReports;
 								"@enrollment, @status)";
 						}
 					}
+					else if (managementMode == 3)
+					{
+						query = updating
+							? "UPDATE Admins SET StaffID = @number, Role = @adminRole WHERE ID = @id"
+							: "INSERT INTO Admins (ID, StaffID, Role) VALUES (@id, @number, @adminRole)";
+					}
 					else
 					{
 						if (updating)
@@ -2073,8 +2178,8 @@ private: System::Windows::Forms::Button^ btnReports;
 					details->Parameters->AddWithValue(
 						"@number", FieldValue("Number"));
 
-					details->Parameters->AddWithValue(
-						"@group", cmbManagementGroup->SelectedValue);
+					if (managementMode != 3)
+						details->Parameters->AddWithValue("@group", cmbManagementGroup->SelectedValue);
 
 					if (managementMode == 1)
 					{
@@ -2085,6 +2190,10 @@ private: System::Windows::Forms::Button^ btnReports;
 
 						details->Parameters->AddWithValue(
 							"@status", cmbStudentStatus->SelectedItem);
+					}
+					else if (managementMode == 3)
+					{
+						details->Parameters->AddWithValue("@adminRole", FieldValue("AdminRole"));
 					}
 					else
 					{
@@ -2112,6 +2221,60 @@ private: System::Windows::Forms::Button^ btnReports;
 					conn->Close();
 				}
 			}
+			void SaveFeeRecord(bool updating)
+			{
+				String^ academicYear = FieldValue("AcademicYear");
+				String^ semester = FieldValue("Semester");
+				String^ currency = FieldValue("Currency")->ToUpperInvariant();
+				Decimal amount, paid;
+				int firstYear, lastYear;
+				if (academicYear->Length != 9 || academicYear[4] != '/' ||
+					!Int32::TryParse(academicYear->Substring(0, 4), firstYear) ||
+					!Int32::TryParse(academicYear->Substring(5), lastYear) ||
+					firstYear < 1900 || lastYear != firstYear + 1)
+					throw gcnew Exception("Enter a valid academic year (YYYY/YYYY).");
+				if (semester != "Fall" && semester != "Spring" && semester != "Summer")
+					throw gcnew Exception("Semester must be Fall, Spring or Summer.");
+				if (FieldValue("Description") == "" || FieldValue("Description")->Length > 150)
+					throw gcnew Exception("Enter a description of up to 150 characters.");
+				if (!Decimal::TryParse(FieldValue("Amount"), amount) ||
+					!Decimal::TryParse(FieldValue("AmountPaid"), paid) ||
+					amount <= Decimal::Zero || paid < Decimal::Zero || paid > amount ||
+					amount >= Decimal(10000000000LL) || Decimal::Round(amount, 2) != amount || Decimal::Round(paid, 2) != paid)
+					throw gcnew Exception("Enter valid amounts with up to two decimal places.");
+				if (!System::Text::RegularExpressions::Regex::IsMatch(currency, "^[A-Z]{3}$"))
+					throw gcnew Exception("Enter a three-letter currency code, e.g. GHS.");
+
+				Object^ dueDate = DBNull::Value;
+				DateTime due;
+				if (FieldValue("DueDate") != "")
+				{
+					if (!DateTime::TryParseExact(FieldValue("DueDate"), "yyyy-MM-dd",
+						System::Globalization::CultureInfo::InvariantCulture,
+						System::Globalization::DateTimeStyles::None, due))
+						throw gcnew Exception("Enter a valid due date.");
+					dueDate = due.Date;
+				}
+
+				String^ query = updating
+					? "UPDATE Fees SET StudentID=@student, AcademicYear=@year, Semester=@semester, "
+					  "Description=@description, Amount=@amount, AmountPaid=@paid, Currency=@currency, DueDate=@due WHERE FeeID=@id"
+					: "INSERT INTO Fees (StudentID, AcademicYear, Semester, Description, Amount, AmountPaid, Currency, DueDate) "
+					  "VALUES (@student, @year, @semester, @description, @amount, @paid, @currency, @due)";
+				MySqlCommand^ cmd = gcnew MySqlCommand(query);
+				cmd->Parameters->AddWithValue("@student", cmbManagementGroup->SelectedValue);
+				cmd->Parameters->AddWithValue("@year", academicYear);
+				cmd->Parameters->AddWithValue("@semester", semester);
+				cmd->Parameters->AddWithValue("@description", FieldValue("Description"));
+				cmd->Parameters->AddWithValue("@amount", amount);
+				cmd->Parameters->AddWithValue("@paid", paid);
+				cmd->Parameters->AddWithValue("@currency", currency);
+				cmd->Parameters->AddWithValue("@due", dueDate);
+				if (updating)
+					cmd->Parameters->AddWithValue("@id", selectedRecordID);
+				ExecuteCommand(cmd);
+			}
+
 			void SaveManagementRecord(bool updating)
 			{
 				if (updating && selectedRecordID == 0)
@@ -2120,9 +2283,9 @@ private: System::Windows::Forms::Button^ btnReports;
 					return;
 				}
 
-				if (cmbManagementGroup->SelectedIndex == -1)
+				if (cmbManagementGroup != nullptr && cmbManagementGroup->SelectedIndex == -1)
 				{
-					MessageBox::Show("Select a department or programme.");
+					MessageBox::Show("Select the required department, programme or student.");
 					return;
 				}
 
@@ -2130,6 +2293,8 @@ private: System::Windows::Forms::Button^ btnReports;
 				{
 					if (managementMode == 0)
 						SaveProgrammeRecord(updating);
+					else if (managementMode == 4)
+						SaveFeeRecord(updating);
 					else
 						SavePersonRecord(updating);
 
@@ -2164,6 +2329,8 @@ private: System::Windows::Forms::Button^ btnReports;
 			}
 			void DeletePersonRecord()
 			{
+				if (managementMode == 3 && session != nullptr && selectedRecordID == session->PersonID)
+					throw gcnew Exception("You cannot delete your own administrator record.");
 				MySqlConnection^ conn = DBConnection::GetConnection();
 				MySqlTransaction^ transaction = nullptr;
 
@@ -2185,7 +2352,7 @@ private: System::Windows::Forms::Button^ btnReports;
 
 					cmd->CommandText = managementMode == 1
 						? "DELETE FROM Students WHERE ID = @id"
-						: "DELETE FROM Faculty WHERE ID = @id";
+						: (managementMode == 2 ? "DELETE FROM Faculty WHERE ID = @id" : "DELETE FROM Admins WHERE ID = @id");
 
 					if (cmd->ExecuteNonQuery() == 0)
 						throw gcnew Exception("Record not found.");
@@ -2244,6 +2411,13 @@ private: System::Windows::Forms::Button^ btnReports;
 						if (ExecuteCommand(cmd) == 0)
 							throw gcnew Exception("Record not found.");
 					}
+					else if (managementMode == 4)
+					{
+						MySqlCommand^ cmd = gcnew MySqlCommand("DELETE FROM Fees WHERE FeeID = @id");
+						cmd->Parameters->AddWithValue("@id", selectedRecordID);
+						if (ExecuteCommand(cmd) == 0)
+							throw gcnew Exception("Record not found.");
+					}
 					else
 					{
 						DeletePersonRecord();
@@ -2281,7 +2455,7 @@ private: System::Windows::Forms::Button^ btnReports;
 				else
 				{
 					page = pnlPeople;
-					button = mode == 1 ? btnStudents : btnFaculty;
+					button = mode == 1 ? btnStudents : (mode == 2 ? btnFaculty : (mode == 3 ? btnAdminStaff : btnFees));
 				}
 
 				pnlContent->SuspendLayout();
@@ -2294,6 +2468,7 @@ private: System::Windows::Forms::Button^ btnReports;
 
 					LoadManagementGroups();
 					LoadManagementRecords("");
+					ClearManagementFields();
 				}
 				catch (Exception^ ex)
 				{
@@ -2316,6 +2491,16 @@ private: System::Windows::Forms::Button^ btnReports;
 			{
 				OpenManagementPage(2);
 			}
+			System::Void btnAdminStaff_Click(Object^ sender, EventArgs^ e)
+			{
+				OpenManagementPage(3);
+			}
+
+			System::Void btnFees_Click(Object^ sender, EventArgs^ e)
+			{
+				OpenManagementPage(4);
+			}
+
 			System::Void frmAdmin_Load(Object^ sender, EventArgs^ e)
 			{
 				LoadOverview();

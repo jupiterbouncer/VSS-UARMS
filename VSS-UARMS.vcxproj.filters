@@ -27,6 +27,9 @@
     <ClInclude Include="frmEnrollment.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="frmMain.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="frmLogin.h">
       <Filter>Header Files</Filter>
     </ClInclude>

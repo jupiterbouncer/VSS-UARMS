@@ -162,6 +162,7 @@
     <ClInclude Include="frmEnrollment.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="frmMain.h" />
     <ClInclude Include="frmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
